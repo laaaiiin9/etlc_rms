@@ -7,9 +7,9 @@ namespace etlc_rms.domain.Entities.Disbursement;
 public class SupplierInvoice : BaseEntity
 {
     public string InvoiceNumber { get; set; } = string.Empty;
-    public Guid SupplierId { get; set; }
-    public Guid? PurchaseOrderId { get; set; }
-    public Guid? GoodsReceiptId { get; set; }
+    public int SupplierId { get; set; }
+    public int? PurchaseOrderId { get; set; }
+    public int? GoodsReceiptId { get; set; }
     public DateTime InvoiceDateUtc { get; set; } = DateTime.UtcNow;
     public DateTime DueDateUtc { get; set; }
     public decimal InvoicedAmount { get; set; }

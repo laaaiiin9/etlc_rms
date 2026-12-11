@@ -4,8 +4,8 @@ namespace etlc_rms.domain.Entities.Inventory;
 
 public class StockAdjustmentLine : BaseEntity
 {
-    public Guid StockAdjustmentId { get; set; }
-    public Guid ProductId { get; set; }
+    public int StockAdjustmentId { get; set; }
+    public int ProductId { get; set; }
     public decimal SystemQuantity { get; set; }
     public decimal CountedQuantity { get; set; }
     public decimal QuantityDelta { get; set; }

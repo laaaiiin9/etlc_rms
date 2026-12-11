@@ -10,7 +10,7 @@ public class StockAdjustment : BaseEntity
     public string Reason { get; set; } = string.Empty;
     public StockAdjustmentStatus Status { get; set; } = StockAdjustmentStatus.PendingApproval;
     public decimal TotalCostImpact { get; set; }
-    public Guid? ApprovedByUserId { get; set; }
+    public int? ApprovedByUserId { get; set; }
     public DateTime? ApprovedAtUtc { get; set; }
     public string? RejectionReason { get; set; }
 

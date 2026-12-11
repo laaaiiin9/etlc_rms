@@ -1,6 +1,8 @@
 using etlc_rms.infrastructure.Data;
 using etlc_rms.infrastructure.Data.Interceptors;
 using etlc_rms.infrastructure.Data.Seed;
+using etlc_rms.infrastructure.Documents;
+using etlc_rms.infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +17,11 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("Default")
             ?? throw new InvalidOperationException("Connection string 'Default' is not configured.");
+
+        services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.AddSingleton<IPasswordService, PasswordService>();
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
+        services.AddSingleton<IPdfDocumentService, PdfDocumentService>();
 
         services.AddScoped<SyncContext>();
         services.AddScoped<SyncOutboxInterceptor>();

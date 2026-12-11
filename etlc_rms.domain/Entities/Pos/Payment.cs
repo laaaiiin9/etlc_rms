@@ -5,7 +5,7 @@ namespace etlc_rms.domain.Entities.Pos;
 
 public class Payment : BaseEntity
 {
-    public Guid SaleId { get; set; }
+    public int SaleId { get; set; }
     public PaymentMethod PaymentMethod { get; set; }
     public decimal Amount { get; set; }
     public string? ReferenceNumber { get; set; }

@@ -99,7 +99,6 @@ public sealed class RmsDbSeeder
             {
                 var permission = new Permission
                 {
-                    Id = SequentialGuid.NewGuid(),
                     Code = code,
                     Module = module,
                     Name = name
@@ -129,7 +128,6 @@ public sealed class RmsDbSeeder
             {
                 var role = new Role
                 {
-                    Id = SequentialGuid.NewGuid(),
                     Name = name,
                     Description = description,
                     IsSystemRole = true
@@ -229,7 +227,6 @@ public sealed class RmsDbSeeder
                 {
                     _db.RolePermissions.Add(new RolePermission
                     {
-                        Id = SequentialGuid.NewGuid(),
                         RoleId = role.Id,
                         PermissionId = permission.Id
                     });
@@ -253,7 +250,6 @@ public sealed class RmsDbSeeder
 
         _db.StoreSettings.Add(new StoreSetting
         {
-            Id = SequentialGuid.NewGuid(),
             StoreName = "ETLC Retail Store",
             CurrencyCode = "PHP",
             CurrencySymbol = "₱",
@@ -298,7 +294,6 @@ public sealed class RmsDbSeeder
             {
                 _db.DocumentSequences.Add(new DocumentSequence
                 {
-                    Id = SequentialGuid.NewGuid(),
                     DocumentType = docType,
                     Prefix = prefix,
                     NextNumber = 1,
@@ -338,7 +333,6 @@ public sealed class RmsDbSeeder
             {
                 _db.ExpenseCategories.Add(new ExpenseCategory
                 {
-                    Id = SequentialGuid.NewGuid(),
                     Code = code,
                     Name = name,
                     Description = description,
@@ -364,7 +358,6 @@ public sealed class RmsDbSeeder
 
         _db.SyncStates.Add(new SyncState
         {
-            Id = SequentialGuid.NewGuid(),
             DeviceName = Environment.MachineName,
             LastSentSequence = 0,
             ConsecutiveFailures = 0

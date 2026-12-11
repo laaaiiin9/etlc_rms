@@ -10,7 +10,7 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
     {
         builder.ToTable("Suppliers");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.SupplierCode).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(200);
@@ -31,7 +31,7 @@ public class PurchaseOrderConfiguration : IEntityTypeConfiguration<PurchaseOrder
     {
         builder.ToTable("PurchaseOrders");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.OrderNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Subtotal).HasPrecision(18, 2);
@@ -56,7 +56,7 @@ public class PurchaseOrderLineConfiguration : IEntityTypeConfiguration<PurchaseO
     {
         builder.ToTable("PurchaseOrderLines");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.OrderedQuantity).HasPrecision(18, 3);
         builder.Property(x => x.ReceivedQuantity).HasPrecision(18, 3);
@@ -79,7 +79,7 @@ public class GoodsReceiptConfiguration : IEntityTypeConfiguration<GoodsReceipt>
     {
         builder.ToTable("GoodsReceipts");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ReceiptNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.DeliveryNoteNumber).HasMaxLength(64);
@@ -100,7 +100,7 @@ public class GoodsReceiptLineConfiguration : IEntityTypeConfiguration<GoodsRecei
     {
         builder.ToTable("GoodsReceiptLines");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.OrderedQuantity).HasPrecision(18, 3);
         builder.Property(x => x.AcceptedQuantity).HasPrecision(18, 3);

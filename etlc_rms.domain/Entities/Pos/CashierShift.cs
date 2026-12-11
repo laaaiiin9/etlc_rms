@@ -6,7 +6,7 @@ namespace etlc_rms.domain.Entities.Pos;
 public class CashierShift : BaseEntity
 {
     public string ShiftNumber { get; set; } = string.Empty;
-    public Guid CashierUserId { get; set; }
+    public int CashierUserId { get; set; }
     public DateTime OpenedAtUtc { get; set; } = DateTime.UtcNow;
     public DateTime? ClosedAtUtc { get; set; }
     public decimal OpeningCash { get; set; }

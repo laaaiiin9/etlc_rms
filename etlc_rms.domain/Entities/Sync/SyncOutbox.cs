@@ -8,7 +8,7 @@ public class SyncOutbox
     public long Sequence { get; set; }
     public Guid MessageId { get; set; } = SequentialGuid.NewGuid();
     public string EntityName { get; set; } = string.Empty;
-    public Guid EntityId { get; set; }
+    public int EntityId { get; set; }
     public SyncOperation Operation { get; set; }
     public string PayloadJson { get; set; } = string.Empty;
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;

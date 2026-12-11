@@ -4,7 +4,7 @@ namespace etlc_rms.domain.Entities.Sync;
 
 public class SyncState
 {
-    public Guid Id { get; set; } = SequentialGuid.NewGuid();
+    public int Id { get; set; }
     public string DeviceName { get; set; } = Environment.MachineName;
     public long LastSentSequence { get; set; }
     public DateTime? LastAttemptAtUtc { get; set; }

@@ -12,7 +12,7 @@ public class StoreSettingConfiguration : IEntityTypeConfiguration<StoreSetting>
     {
         builder.ToTable("StoreSettings");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.StoreName).IsRequired().HasMaxLength(200);
         builder.Property(x => x.BranchName).HasMaxLength(150);
@@ -38,7 +38,7 @@ public class DocumentSequenceConfiguration : IEntityTypeConfiguration<DocumentSe
     {
         builder.ToTable("DocumentSequences");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.DocumentType).IsRequired().HasMaxLength(64);
         builder.Property(x => x.Prefix).IsRequired().HasMaxLength(16);
@@ -53,7 +53,7 @@ public class AuditLogConfiguration : IEntityTypeConfiguration<AuditLog>
     {
         builder.ToTable("AuditLogs");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.Username).HasMaxLength(64);
         builder.Property(x => x.Action).IsRequired().HasMaxLength(100);
@@ -101,7 +101,7 @@ public class SyncStateConfiguration : IEntityTypeConfiguration<SyncState>
     {
         builder.ToTable("SyncState");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.DeviceName).IsRequired().HasMaxLength(128);
         builder.Property(x => x.LastError).HasMaxLength(1000);

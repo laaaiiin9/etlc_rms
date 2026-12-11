@@ -8,7 +8,7 @@ public class Product : BaseEntity
     public string? Barcode { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
-    public Guid CategoryId { get; set; }
+    public int CategoryId { get; set; }
     public string UnitOfMeasure { get; set; } = "PCS";
     public decimal SellingPrice { get; set; }
     public decimal AverageCost { get; set; }

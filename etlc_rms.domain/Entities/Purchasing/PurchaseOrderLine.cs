@@ -5,8 +5,8 @@ namespace etlc_rms.domain.Entities.Purchasing;
 
 public class PurchaseOrderLine : BaseEntity
 {
-    public Guid PurchaseOrderId { get; set; }
-    public Guid ProductId { get; set; }
+    public int PurchaseOrderId { get; set; }
+    public int ProductId { get; set; }
     public decimal OrderedQuantity { get; set; }
     public decimal ReceivedQuantity { get; set; }
     public decimal UnitCost { get; set; }

@@ -10,7 +10,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
     {
         builder.ToTable("Customers");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.CustomerNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.FirstName).IsRequired().HasMaxLength(100);
@@ -31,7 +31,7 @@ public class LoyaltyAccountConfiguration : IEntityTypeConfiguration<LoyaltyAccou
     {
         builder.ToTable("LoyaltyAccounts");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.PointsBalance).HasPrecision(18, 2);
         builder.Property(x => x.LifetimePointsEarned).HasPrecision(18, 2);
@@ -50,7 +50,7 @@ public class LoyaltyTransactionConfiguration : IEntityTypeConfiguration<LoyaltyT
     {
         builder.ToTable("LoyaltyTransactions");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.PointsDelta).HasPrecision(18, 2);
         builder.Property(x => x.BalanceAfter).HasPrecision(18, 2);
@@ -71,7 +71,7 @@ public class PromotionConfiguration : IEntityTypeConfiguration<Promotion>
     {
         builder.ToTable("Promotions");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.Code).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(150);

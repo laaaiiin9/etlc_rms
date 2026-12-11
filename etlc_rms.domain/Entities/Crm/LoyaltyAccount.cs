@@ -4,7 +4,7 @@ namespace etlc_rms.domain.Entities.Crm;
 
 public class LoyaltyAccount : BaseEntity
 {
-    public Guid CustomerId { get; set; }
+    public int CustomerId { get; set; }
     public decimal PointsBalance { get; set; }
     public decimal LifetimePointsEarned { get; set; }
     public decimal LifetimePointsRedeemed { get; set; }

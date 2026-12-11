@@ -9,7 +9,7 @@ public class User : BaseEntity
     public string? Email { get; set; }
     public string? Phone { get; set; }
     public string PasswordHash { get; set; } = string.Empty;
-    public Guid RoleId { get; set; }
+    public int RoleId { get; set; }
     public bool IsActive { get; set; } = true;
     public int FailedLoginAttempts { get; set; }
     public DateTime? LockoutEndUtc { get; set; }

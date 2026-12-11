@@ -10,7 +10,7 @@ public class CashierShiftConfiguration : IEntityTypeConfiguration<CashierShift>
     {
         builder.ToTable("CashierShifts");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ShiftNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.OpeningCash).HasPrecision(18, 2);
@@ -30,7 +30,7 @@ public class SaleConfiguration : IEntityTypeConfiguration<Sale>
     {
         builder.ToTable("Sales");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ReceiptNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.IdempotencyKey).IsRequired().HasMaxLength(128);
@@ -70,7 +70,7 @@ public class SaleLineConfiguration : IEntityTypeConfiguration<SaleLine>
     {
         builder.ToTable("SaleLines");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ProductNameSnapshot).IsRequired().HasMaxLength(200);
         builder.Property(x => x.Quantity).HasPrecision(18, 3);
@@ -96,7 +96,7 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
     {
         builder.ToTable("Payments");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.Amount).HasPrecision(18, 2);
         builder.Property(x => x.ReferenceNumber).HasMaxLength(128);
@@ -113,7 +113,7 @@ public class SaleReturnConfiguration : IEntityTypeConfiguration<SaleReturn>
     {
         builder.ToTable("SaleReturns");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ReturnNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Reason).IsRequired().HasMaxLength(500);
@@ -138,7 +138,7 @@ public class SaleReturnLineConfiguration : IEntityTypeConfiguration<SaleReturnLi
     {
         builder.ToTable("SaleReturnLines");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ReturnedQuantity).HasPrecision(18, 3);
         builder.Property(x => x.UnitPrice).HasPrecision(18, 2);
@@ -165,7 +165,7 @@ public class HeldSaleConfiguration : IEntityTypeConfiguration<HeldSale>
     {
         builder.ToTable("HeldSales");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ReferenceCode).IsRequired().HasMaxLength(32);
         builder.Property(x => x.CartJson).IsRequired();

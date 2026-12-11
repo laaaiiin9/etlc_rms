@@ -14,6 +14,7 @@
     <Deterministic>true</Deterministic>
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
     <RuntimeIdentifiers>win;win-x86;win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -57,21 +58,329 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Views\Shell\StartupPlaceholderForm.cs">
+    <Compile Include="Common\IModuleView.cs" />
+    <Compile Include="Common\Navigator.cs" />
+    <Compile Include="Common\Session.cs" />
+    <Compile Include="Common\Theme.cs" />
+    <Compile Include="Common\UiHelpers.cs" />
+    <Compile Include="Controls\CardPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\EmptyState.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\EmptyState.Designer.cs">
+      <DependentUpon>EmptyState.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\InputPromptDialog.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Views\Shell\StartupPlaceholderForm.Designer.cs">
-      <DependentUpon>StartupPlaceholderForm.cs</DependentUpon>
+    <Compile Include="Controls\InputPromptDialog.Designer.cs">
+      <DependentUpon>InputPromptDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\KpiCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\KpiCard.Designer.cs">
+      <DependentUpon>KpiCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\LoadingOverlay.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\LoadingOverlay.Designer.cs">
+      <DependentUpon>LoadingOverlay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PageHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\PageHeader.Designer.cs">
+      <DependentUpon>PageHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PaginationBar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\PaginationBar.Designer.cs">
+      <DependentUpon>PaginationBar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\RecordDetailDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\RecordDetailDialog.Designer.cs">
+      <DependentUpon>RecordDetailDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\RmsButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\RmsTabControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\RmsTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\RmsTextBox.Designer.cs">
+      <DependentUpon>RmsTextBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\SearchBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\SearchBox.Designer.cs">
+      <DependentUpon>SearchBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\SidebarButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\StatusBadge.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\ToastPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ToastPanel.Designer.cs">
+      <DependentUpon>ToastPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AuditApiService.cs" />
+    <Compile Include="Services\AuthApiService.cs" />
+    <Compile Include="Services\CrmApiService.cs" />
+    <Compile Include="Services\Http\ApiClient.cs" />
+    <Compile Include="Services\InventoryApiService.cs" />
+    <Compile Include="Services\PosApiService.cs" />
+    <Compile Include="Services\PurchasingApiService.cs" />
+    <Compile Include="Services\SuppliersApiService.cs" />
+    <Compile Include="Services\UsersApiService.cs" />
+    <Compile Include="Views\Audit\AuditLogsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Audit\AuditLogsView.Designer.cs">
+      <DependentUpon>AuditLogsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Auth\ChangePasswordDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Auth\ChangePasswordDialog.Designer.cs">
+      <DependentUpon>ChangePasswordDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Auth\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Auth\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Auth\SetupManagerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Auth\SetupManagerForm.Designer.cs">
+      <DependentUpon>SetupManagerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Crm\CrmView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Crm\CrmView.Designer.cs">
+      <DependentUpon>CrmView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Crm\CustomerEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Crm\CustomerEditorDialog.Designer.cs">
+      <DependentUpon>CustomerEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Inventory\CategoryEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Inventory\CategoryEditorDialog.Designer.cs">
+      <DependentUpon>CategoryEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Inventory\InventoryView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Inventory\InventoryView.Designer.cs">
+      <DependentUpon>InventoryView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Inventory\ProductEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Inventory\ProductEditorDialog.Designer.cs">
+      <DependentUpon>ProductEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Inventory\ProductsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Inventory\ProductsView.Designer.cs">
+      <DependentUpon>ProductsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Inventory\StockAdjustmentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Inventory\StockAdjustmentDialog.Designer.cs">
+      <DependentUpon>StockAdjustmentDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Pos\PaymentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Pos\PaymentDialog.Designer.cs">
+      <DependentUpon>PaymentDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Pos\PosView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Pos\PosView.Designer.cs">
+      <DependentUpon>PosView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Pos\ReceiptPreviewDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Pos\ReceiptPreviewDialog.Designer.cs">
+      <DependentUpon>ReceiptPreviewDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Purchasing\GoodsReceiptDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Purchasing\GoodsReceiptDialog.Designer.cs">
+      <DependentUpon>GoodsReceiptDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Purchasing\PurchaseOrderEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Purchasing\PurchaseOrderEditorDialog.Designer.cs">
+      <DependentUpon>PurchaseOrderEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Purchasing\PurchasingView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Purchasing\PurchasingView.Designer.cs">
+      <DependentUpon>PurchasingView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Purchasing\SupplierEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Purchasing\SupplierEditorDialog.Designer.cs">
+      <DependentUpon>SupplierEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shell\MainShellForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Shell\MainShellForm.Designer.cs">
+      <DependentUpon>MainShellForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shell\ModulePlaceholderView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Shell\ModulePlaceholderView.Designer.cs">
+      <DependentUpon>ModulePlaceholderView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Users\UserEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Users\UserEditorDialog.Designer.cs">
+      <DependentUpon>UserEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Users\UsersView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Users\UsersView.Designer.cs">
+      <DependentUpon>UsersView.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Controls\EmptyState.resx">
+      <DependentUpon>EmptyState.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\InputPromptDialog.resx">
+      <DependentUpon>InputPromptDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\KpiCard.resx">
+      <DependentUpon>KpiCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\LoadingOverlay.resx">
+      <DependentUpon>LoadingOverlay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\PageHeader.resx">
+      <DependentUpon>PageHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\PaginationBar.resx">
+      <DependentUpon>PaginationBar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\RecordDetailDialog.resx">
+      <DependentUpon>RecordDetailDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\RmsTextBox.resx">
+      <DependentUpon>RmsTextBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\SearchBox.resx">
+      <DependentUpon>SearchBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ToastPanel.resx">
+      <DependentUpon>ToastPanel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Views\Shell\StartupPlaceholderForm.resx">
-      <DependentUpon>StartupPlaceholderForm.cs</DependentUpon>
+    <EmbeddedResource Include="Views\Audit\AuditLogsView.resx">
+      <DependentUpon>AuditLogsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Auth\ChangePasswordDialog.resx">
+      <DependentUpon>ChangePasswordDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Auth\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Auth\SetupManagerForm.resx">
+      <DependentUpon>SetupManagerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Crm\CrmView.resx">
+      <DependentUpon>CrmView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Crm\CustomerEditorDialog.resx">
+      <DependentUpon>CustomerEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Inventory\CategoryEditorDialog.resx">
+      <DependentUpon>CategoryEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Inventory\InventoryView.resx">
+      <DependentUpon>InventoryView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Inventory\ProductEditorDialog.resx">
+      <DependentUpon>ProductEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Inventory\ProductsView.resx">
+      <DependentUpon>ProductsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Inventory\StockAdjustmentDialog.resx">
+      <DependentUpon>StockAdjustmentDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Pos\PaymentDialog.resx">
+      <DependentUpon>PaymentDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Pos\PosView.resx">
+      <DependentUpon>PosView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Pos\ReceiptPreviewDialog.resx">
+      <DependentUpon>ReceiptPreviewDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Purchasing\GoodsReceiptDialog.resx">
+      <DependentUpon>GoodsReceiptDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Purchasing\PurchaseOrderEditorDialog.resx">
+      <DependentUpon>PurchaseOrderEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Purchasing\PurchasingView.resx">
+      <DependentUpon>PurchasingView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Purchasing\SupplierEditorDialog.resx">
+      <DependentUpon>SupplierEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Shell\MainShellForm.resx">
+      <DependentUpon>MainShellForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Shell\ModulePlaceholderView.resx">
+      <DependentUpon>ModulePlaceholderView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Users\UserEditorDialog.resx">
+      <DependentUpon>UserEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Users\UsersView.resx">
+      <DependentUpon>UsersView.cs</DependentUpon>
     </EmbeddedResource>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -89,21 +398,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="app.manifest" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Common\" />
-    <Folder Include="Controls\" />
-    <Folder Include="Services\Http\" />
-    <Folder Include="Views\Auth\" />
-    <Folder Include="Views\Crm\" />
     <Folder Include="Views\Dashboard\" />
     <Folder Include="Views\Disbursement\" />
-    <Folder Include="Views\Inventory\" />
-    <Folder Include="Views\Pos\" />
-    <Folder Include="Views\Purchasing\" />
     <Folder Include="Views\Reports\" />
     <Folder Include="Views\Settings\" />
-    <Folder Include="Views\Users\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -5,9 +5,9 @@ namespace etlc_rms.domain.Entities.Pos;
 
 public class SaleReturnLine : BaseEntity
 {
-    public Guid SaleReturnId { get; set; }
-    public Guid SaleLineId { get; set; }
-    public Guid ProductId { get; set; }
+    public int SaleReturnId { get; set; }
+    public int SaleLineId { get; set; }
+    public int ProductId { get; set; }
     public decimal ReturnedQuantity { get; set; }
     public decimal UnitPrice { get; set; }
     public decimal UnitCost { get; set; }

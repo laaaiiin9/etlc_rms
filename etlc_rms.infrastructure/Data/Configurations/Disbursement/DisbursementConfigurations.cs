@@ -10,7 +10,7 @@ public class SupplierInvoiceConfiguration : IEntityTypeConfiguration<SupplierInv
     {
         builder.ToTable("SupplierInvoices");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.InvoiceNumber).IsRequired().HasMaxLength(64);
         builder.Property(x => x.InvoicedAmount).HasPrecision(18, 2);
@@ -43,7 +43,7 @@ public class DisbursementConfiguration : IEntityTypeConfiguration<domain.Entitie
     {
         builder.ToTable("Disbursements");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.DisbursementNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Amount).HasPrecision(18, 2);
@@ -66,7 +66,7 @@ public class ExpenseCategoryConfiguration : IEntityTypeConfiguration<ExpenseCate
     {
         builder.ToTable("ExpenseCategories");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.Code).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(128);
@@ -82,7 +82,7 @@ public class ExpenseConfiguration : IEntityTypeConfiguration<Expense>
     {
         builder.ToTable("Expenses");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ExpenseNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Amount).HasPrecision(18, 2);
@@ -110,7 +110,7 @@ public class AttachmentConfiguration : IEntityTypeConfiguration<Attachment>
     {
         builder.ToTable("Attachments");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.EntityType).IsRequired().HasMaxLength(64);
         builder.Property(x => x.FileName).IsRequired().HasMaxLength(255);

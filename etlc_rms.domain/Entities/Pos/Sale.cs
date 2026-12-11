@@ -8,10 +8,10 @@ public class Sale : BaseEntity
 {
     public string ReceiptNumber { get; set; } = string.Empty;
     public string IdempotencyKey { get; set; } = string.Empty;
-    public Guid CashierShiftId { get; set; }
-    public Guid CashierUserId { get; set; }
-    public Guid? CustomerId { get; set; }
-    public Guid? PromotionId { get; set; }
+    public int CashierShiftId { get; set; }
+    public int CashierUserId { get; set; }
+    public int? CustomerId { get; set; }
+    public int? PromotionId { get; set; }
     public DateTime SaleDateUtc { get; set; } = DateTime.UtcNow;
     public decimal Subtotal { get; set; }
     public decimal DiscountAmount { get; set; }
@@ -25,7 +25,7 @@ public class Sale : BaseEntity
     public decimal AmountTendered { get; set; }
     public decimal ChangeAmount { get; set; }
     public SaleStatus Status { get; set; } = SaleStatus.Completed;
-    public Guid? VoidedByUserId { get; set; }
+    public int? VoidedByUserId { get; set; }
     public DateTime? VoidedAtUtc { get; set; }
     public string? VoidReason { get; set; }
 

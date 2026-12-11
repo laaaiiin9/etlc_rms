@@ -5,8 +5,8 @@ namespace etlc_rms.domain.Entities.Pos;
 
 public class SaleLine : BaseEntity
 {
-    public Guid SaleId { get; set; }
-    public Guid ProductId { get; set; }
+    public int SaleId { get; set; }
+    public int ProductId { get; set; }
     public string ProductNameSnapshot { get; set; } = string.Empty;
     public decimal Quantity { get; set; }
     public decimal UnitPrice { get; set; }

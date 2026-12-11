@@ -6,7 +6,7 @@ namespace etlc_rms.domain.Entities.Purchasing;
 public class PurchaseOrder : BaseEntity
 {
     public string OrderNumber { get; set; } = string.Empty;
-    public Guid SupplierId { get; set; }
+    public int SupplierId { get; set; }
     public DateTime OrderDateUtc { get; set; } = DateTime.UtcNow;
     public DateTime? ExpectedDeliveryDateUtc { get; set; }
     public PurchaseOrderStatus Status { get; set; } = PurchaseOrderStatus.Draft;
@@ -14,9 +14,9 @@ public class PurchaseOrder : BaseEntity
     public decimal TaxAmount { get; set; }
     public decimal TotalAmount { get; set; }
     public string? Notes { get; set; }
-    public Guid? SubmittedByUserId { get; set; }
+    public int? SubmittedByUserId { get; set; }
     public DateTime? SubmittedAtUtc { get; set; }
-    public Guid? ApprovedByUserId { get; set; }
+    public int? ApprovedByUserId { get; set; }
     public DateTime? ApprovedAtUtc { get; set; }
     public string? RejectionReason { get; set; }
     public DateTime? SentAtUtc { get; set; }

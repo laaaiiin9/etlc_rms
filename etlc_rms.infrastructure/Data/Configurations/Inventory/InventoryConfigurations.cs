@@ -10,7 +10,7 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
     {
         builder.ToTable("Categories");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.Code).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(128);
@@ -26,7 +26,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {
         builder.ToTable("Products");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.ProductCode).IsRequired().HasMaxLength(64);
         builder.Property(x => x.Barcode).HasMaxLength(64);
@@ -52,7 +52,7 @@ public class StockBalanceConfiguration : IEntityTypeConfiguration<StockBalance>
     {
         builder.ToTable("StockBalances");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.QuantityOnHand).HasPrecision(18, 3);
         builder.Property(x => x.AverageUnitCost).HasPrecision(18, 2);
@@ -71,7 +71,7 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
     {
         builder.ToTable("StockMovements");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.QuantityDelta).HasPrecision(18, 3);
         builder.Property(x => x.QuantityAfter).HasPrecision(18, 3);
@@ -95,7 +95,7 @@ public class StockAdjustmentConfiguration : IEntityTypeConfiguration<StockAdjust
     {
         builder.ToTable("StockAdjustments");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.AdjustmentNumber).IsRequired().HasMaxLength(32);
         builder.Property(x => x.Reason).IsRequired().HasMaxLength(500);
@@ -112,7 +112,7 @@ public class StockAdjustmentLineConfiguration : IEntityTypeConfiguration<StockAd
     {
         builder.ToTable("StockAdjustmentLines");
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Id).UseIdentityColumn();
 
         builder.Property(x => x.SystemQuantity).HasPrecision(18, 3);
         builder.Property(x => x.CountedQuantity).HasPrecision(18, 3);
