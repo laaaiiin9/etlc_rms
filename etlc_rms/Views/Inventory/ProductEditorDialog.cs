@@ -30,9 +30,7 @@ namespace etlc_rms.Views.Inventory
             if (_editing != null)
             {
                 Text = "Edit Product";
-                lblTitle.Text = "Edit Product";
-                txtCode.InputText = _editing.ProductCode;
-                txtBarcode.InputText = _editing.Barcode ?? string.Empty;
+                lblTitle.Text = "Edit Product #" + _editing.Id;
                 txtName.InputText = _editing.Name;
                 SelectUnit(_editing.UnitOfMeasure);
                 cmbCategory.SelectedValue = _editing.CategoryId;
@@ -41,7 +39,6 @@ namespace etlc_rms.Views.Inventory
                 numCost.Enabled = false; // Weighted average cost updates via goods receiving
                 numReorder.Value = ClampDecimal(Math.Truncate(_editing.ReorderLevel), numReorder.Minimum, numReorder.Maximum);
                 chkTaxable.Checked = _editing.IsTaxable;
-                chkActive.Checked = _editing.IsActive;
             }
             else
             {
@@ -50,7 +47,6 @@ namespace etlc_rms.Views.Inventory
                 SelectUnit("unit");
                 numCost.Enabled = true;
                 chkTaxable.Checked = true;
-                chkActive.Checked = true;
             }
         }
 
@@ -88,15 +84,9 @@ namespace etlc_rms.Views.Inventory
             }
 
             lblError.Visible = false;
-            txtCode.ClearError();
             txtName.ClearError();
 
             bool valid = true;
-            if (string.IsNullOrWhiteSpace(txtCode.InputText))
-            {
-                txtCode.ErrorMessage = "Product code is required.";
-                valid = false;
-            }
             if (string.IsNullOrWhiteSpace(txtName.InputText))
             {
                 txtName.ErrorMessage = "Product name is required.";
@@ -104,7 +94,7 @@ namespace etlc_rms.Views.Inventory
             }
             if (cmbCategory.SelectedValue == null)
             {
-                lblError.Text = "Please create and select a category first.";
+                lblError.Text = "Please select a section (Appliances or Home Furniture).";
                 lblError.Visible = true;
                 valid = false;
             }
@@ -119,8 +109,8 @@ namespace etlc_rms.Views.Inventory
             {
                 var req = new SaveProductRequest
                 {
-                    ProductCode = txtCode.InputText.Trim(),
-                    Barcode = txtBarcode.InputText.Trim(),
+                    ProductCode = _editing != null ? _editing.ProductCode : string.Empty,
+                    Barcode = null,
                     Name = txtName.InputText.Trim(),
                     CategoryId = (int)cmbCategory.SelectedValue,
                     UnitOfMeasure = cmbUnit.SelectedItem != null ? cmbUnit.SelectedItem.ToString() : "unit",
@@ -128,7 +118,7 @@ namespace etlc_rms.Views.Inventory
                     AverageCost = numCost.Value,
                     ReorderLevel = Math.Truncate(numReorder.Value),
                     IsTaxable = chkTaxable.Checked,
-                    IsActive = chkActive.Checked
+                    IsActive = _editing != null ? (_editing.IsActive && !_editing.IsDeleted) : true
                 };
 
                 if (_editing == null)

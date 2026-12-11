@@ -42,7 +42,6 @@ namespace etlc_rms.Views.Purchasing
         private System.Windows.Forms.FlowLayoutPanel flpSupFilters;
         private etlc_rms.Controls.SearchBox searchSuppliers;
         private System.Windows.Forms.ComboBox cmbSupStatusFilter;
-        private System.Windows.Forms.CheckBox chkShowArchivedSuppliers;
         private System.Windows.Forms.FlowLayoutPanel flpSupActions;
         private etlc_rms.Controls.RmsButton btnAddSupplier;
         private etlc_rms.Controls.RmsButton btnEditSupplier;
@@ -110,7 +109,6 @@ namespace etlc_rms.Views.Purchasing
             this.flpSupFilters = new System.Windows.Forms.FlowLayoutPanel();
             this.searchSuppliers = new etlc_rms.Controls.SearchBox();
             this.cmbSupStatusFilter = new System.Windows.Forms.ComboBox();
-            this.chkShowArchivedSuppliers = new System.Windows.Forms.CheckBox();
             this.dgvSuppliers = new System.Windows.Forms.DataGridView();
             this.colSupCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSupName = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -568,11 +566,10 @@ namespace etlc_rms.Views.Purchasing
             this.flpSupFilters.AutoSize = true;
             this.flpSupFilters.Controls.Add(this.searchSuppliers);
             this.flpSupFilters.Controls.Add(this.cmbSupStatusFilter);
-            this.flpSupFilters.Controls.Add(this.chkShowArchivedSuppliers);
             this.flpSupFilters.Dock = System.Windows.Forms.DockStyle.Left;
             this.flpSupFilters.Location = new System.Drawing.Point(0, 0);
             this.flpSupFilters.Name = "flpSupFilters";
-            this.flpSupFilters.Size = new System.Drawing.Size(440, 40);
+            this.flpSupFilters.Size = new System.Drawing.Size(360, 40);
             this.flpSupFilters.TabIndex = 0;
             this.flpSupFilters.WrapContents = false;
             // 
@@ -581,8 +578,8 @@ namespace etlc_rms.Views.Purchasing
             this.searchSuppliers.Location = new System.Drawing.Point(0, 0);
             this.searchSuppliers.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.searchSuppliers.Name = "searchSuppliers";
-            this.searchSuppliers.PlaceholderText = "Search code, name, contact...";
-            this.searchSuppliers.Size = new System.Drawing.Size(210, 40);
+            this.searchSuppliers.PlaceholderText = "Search ID, name, or contact...";
+            this.searchSuppliers.Size = new System.Drawing.Size(230, 38);
             this.searchSuppliers.TabIndex = 0;
             this.searchSuppliers.SearchChanged += new System.EventHandler<string>(this.searchSuppliers_SearchChanged);
             // 
@@ -591,62 +588,40 @@ namespace etlc_rms.Views.Purchasing
             this.cmbSupStatusFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSupStatusFilter.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cmbSupStatusFilter.Items.AddRange(new object[] {
-            "All Status",
-            "Active Only",
-            "Inactive Only"});
-            this.cmbSupStatusFilter.Location = new System.Drawing.Point(218, 6);
-            this.cmbSupStatusFilter.Margin = new System.Windows.Forms.Padding(0, 6, 8, 0);
+            "Active",
+            "Inactive",
+            "All Status"});
+            this.cmbSupStatusFilter.Location = new System.Drawing.Point(238, 6);
+            this.cmbSupStatusFilter.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.cmbSupStatusFilter.Name = "cmbSupStatusFilter";
-            this.cmbSupStatusFilter.Size = new System.Drawing.Size(112, 25);
+            this.cmbSupStatusFilter.Size = new System.Drawing.Size(116, 25);
             this.cmbSupStatusFilter.TabIndex = 1;
             this.cmbSupStatusFilter.SelectedIndexChanged += new System.EventHandler(this.cmbSupStatusFilter_SelectedIndexChanged);
-            // 
-            // chkShowArchivedSuppliers
-            // 
-            this.chkShowArchivedSuppliers.AutoSize = true;
-            this.chkShowArchivedSuppliers.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.chkShowArchivedSuppliers.Location = new System.Drawing.Point(338, 9);
-            this.chkShowArchivedSuppliers.Margin = new System.Windows.Forms.Padding(0, 9, 4, 0);
-            this.chkShowArchivedSuppliers.Name = "chkShowArchivedSuppliers";
-            this.chkShowArchivedSuppliers.Size = new System.Drawing.Size(108, 22);
-            this.chkShowArchivedSuppliers.TabIndex = 2;
-            this.chkShowArchivedSuppliers.Text = "Show Archived";
-            this.chkShowArchivedSuppliers.CheckedChanged += new System.EventHandler(this.chkShowArchivedSuppliers_CheckedChanged);
             // 
             // flpSupActions
             // 
             this.flpSupActions.AutoSize = true;
-            this.flpSupActions.Controls.Add(this.btnRestoreSupplier);
-            this.flpSupActions.Controls.Add(this.btnArchiveSupplier);
             this.flpSupActions.Controls.Add(this.btnEditSupplier);
+            this.flpSupActions.Controls.Add(this.btnArchiveSupplier);
+            this.flpSupActions.Controls.Add(this.btnRestoreSupplier);
             this.flpSupActions.Controls.Add(this.btnAddSupplier);
             this.flpSupActions.Dock = System.Windows.Forms.DockStyle.Right;
-            this.flpSupActions.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpSupActions.Location = new System.Drawing.Point(512, 0);
+            this.flpSupActions.FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight;
+            this.flpSupActions.Location = new System.Drawing.Point(496, 0);
             this.flpSupActions.Name = "flpSupActions";
-            this.flpSupActions.Size = new System.Drawing.Size(400, 40);
+            this.flpSupActions.Size = new System.Drawing.Size(416, 40);
             this.flpSupActions.TabIndex = 1;
             this.flpSupActions.WrapContents = false;
-            // 
-            // btnAddSupplier
-            // 
-            this.btnAddSupplier.CornerRadius = 6;
-            this.btnAddSupplier.Location = new System.Drawing.Point(3, 3);
-            this.btnAddSupplier.Name = "btnAddSupplier";
-            this.btnAddSupplier.Size = new System.Drawing.Size(124, 36);
-            this.btnAddSupplier.TabIndex = 0;
-            this.btnAddSupplier.Text = "+ Add Supplier";
-            this.btnAddSupplier.Variant = etlc_rms.Controls.RmsButtonVariant.Primary;
-            this.btnAddSupplier.Click += new System.EventHandler(this.btnAddSupplier_Click);
             // 
             // btnEditSupplier
             // 
             this.btnEditSupplier.CornerRadius = 6;
             this.btnEditSupplier.Enabled = false;
-            this.btnEditSupplier.Location = new System.Drawing.Point(133, 3);
+            this.btnEditSupplier.Location = new System.Drawing.Point(0, 0);
+            this.btnEditSupplier.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnEditSupplier.Name = "btnEditSupplier";
-            this.btnEditSupplier.Size = new System.Drawing.Size(84, 36);
-            this.btnEditSupplier.TabIndex = 1;
+            this.btnEditSupplier.Size = new System.Drawing.Size(76, 38);
+            this.btnEditSupplier.TabIndex = 0;
             this.btnEditSupplier.Text = "Edit";
             this.btnEditSupplier.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
             this.btnEditSupplier.Click += new System.EventHandler(this.btnEditSupplier_Click);
@@ -655,11 +630,12 @@ namespace etlc_rms.Views.Purchasing
             // 
             this.btnArchiveSupplier.CornerRadius = 6;
             this.btnArchiveSupplier.Enabled = false;
-            this.btnArchiveSupplier.Location = new System.Drawing.Point(223, 3);
+            this.btnArchiveSupplier.Location = new System.Drawing.Point(84, 0);
+            this.btnArchiveSupplier.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnArchiveSupplier.Name = "btnArchiveSupplier";
-            this.btnArchiveSupplier.Size = new System.Drawing.Size(88, 36);
-            this.btnArchiveSupplier.TabIndex = 2;
-            this.btnArchiveSupplier.Text = "Archive";
+            this.btnArchiveSupplier.Size = new System.Drawing.Size(96, 38);
+            this.btnArchiveSupplier.TabIndex = 1;
+            this.btnArchiveSupplier.Text = "Deactivate";
             this.btnArchiveSupplier.Variant = etlc_rms.Controls.RmsButtonVariant.Danger;
             this.btnArchiveSupplier.Click += new System.EventHandler(this.btnArchiveSupplier_Click);
             // 
@@ -667,13 +643,26 @@ namespace etlc_rms.Views.Purchasing
             // 
             this.btnRestoreSupplier.CornerRadius = 6;
             this.btnRestoreSupplier.Enabled = false;
-            this.btnRestoreSupplier.Location = new System.Drawing.Point(0, 3);
+            this.btnRestoreSupplier.Location = new System.Drawing.Point(188, 0);
+            this.btnRestoreSupplier.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnRestoreSupplier.Name = "btnRestoreSupplier";
-            this.btnRestoreSupplier.Size = new System.Drawing.Size(80, 36);
-            this.btnRestoreSupplier.TabIndex = 3;
+            this.btnRestoreSupplier.Size = new System.Drawing.Size(84, 38);
+            this.btnRestoreSupplier.TabIndex = 2;
             this.btnRestoreSupplier.Text = "Restore";
             this.btnRestoreSupplier.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
             this.btnRestoreSupplier.Click += new System.EventHandler(this.btnRestoreSupplier_Click);
+            // 
+            // btnAddSupplier
+            // 
+            this.btnAddSupplier.CornerRadius = 6;
+            this.btnAddSupplier.Location = new System.Drawing.Point(280, 0);
+            this.btnAddSupplier.Margin = new System.Windows.Forms.Padding(0);
+            this.btnAddSupplier.Name = "btnAddSupplier";
+            this.btnAddSupplier.Size = new System.Drawing.Size(132, 38);
+            this.btnAddSupplier.TabIndex = 3;
+            this.btnAddSupplier.Text = "+ Add Supplier";
+            this.btnAddSupplier.Variant = etlc_rms.Controls.RmsButtonVariant.Primary;
+            this.btnAddSupplier.Click += new System.EventHandler(this.btnAddSupplier_Click);
             // 
             // dgvSuppliers
             // 
@@ -706,8 +695,8 @@ namespace etlc_rms.Views.Purchasing
             // 
             // colSupCode
             // 
-            this.colSupCode.FillWeight = 14F;
-            this.colSupCode.HeaderText = "Code";
+            this.colSupCode.FillWeight = 10F;
+            this.colSupCode.HeaderText = "ID";
             this.colSupCode.Name = "colSupCode";
             // 
             // colSupName

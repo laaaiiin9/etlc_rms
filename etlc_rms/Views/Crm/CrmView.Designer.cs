@@ -304,9 +304,9 @@ namespace etlc_rms.Views.Crm
             this.btnArchiveCustomer.Location = new System.Drawing.Point(0, 0);
             this.btnArchiveCustomer.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnArchiveCustomer.Name = "btnArchiveCustomer";
-            this.btnArchiveCustomer.Size = new System.Drawing.Size(88, 38);
+            this.btnArchiveCustomer.Size = new System.Drawing.Size(96, 38);
             this.btnArchiveCustomer.TabIndex = 3;
-            this.btnArchiveCustomer.Text = "Archive";
+            this.btnArchiveCustomer.Text = "Deactivate";
             this.btnArchiveCustomer.Variant = etlc_rms.Controls.RmsButtonVariant.Danger;
             this.btnArchiveCustomer.Click += new System.EventHandler(this.btnArchiveCustomer_Click);
             // 

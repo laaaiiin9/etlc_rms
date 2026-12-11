@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using etlc_rms.Common;
@@ -9,6 +10,7 @@ using etlc_rms.contracts.Audit;
 using etlc_rms.Controls;
 using etlc_rms.Services;
 using etlc_rms.Services.Http;
+using Newtonsoft.Json.Linq;
 
 namespace etlc_rms.Views.Audit
 {
@@ -52,17 +54,13 @@ namespace etlc_rms.Views.Audit
                 dgvLogs.Rows.Clear();
                 foreach (var log in result.Items)
                 {
-                    string summary = !string.IsNullOrWhiteSpace(log.Notes)
-                        ? log.Notes
-                        : (!string.IsNullOrWhiteSpace(log.NewValuesJson) ? log.NewValuesJson : log.OldValuesJson ?? string.Empty);
-
                     int idx = dgvLogs.Rows.Add(
                         log.OccurredAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
                         log.Username ?? "System",
-                        log.Action,
-                        log.EntityName,
+                        FormatActionName(log.Action),
+                        SplitCamelCase(log.EntityName),
                         log.EntityId.HasValue ? log.EntityId.Value.ToString() : "-",
-                        summary);
+                        BuildSimpleSummary(log));
                     dgvLogs.Rows[idx].Tag = log;
                 }
 
@@ -76,6 +74,133 @@ namespace etlc_rms.Views.Audit
             {
                 loadingOverlay.HideLoading();
             }
+        }
+
+        private static string FormatActionName(string action)
+        {
+            if (string.IsNullOrWhiteSpace(action)) return "-";
+            int dot = action.LastIndexOf('.');
+            string verb = dot >= 0 && dot < action.Length - 1 ? action.Substring(dot + 1) : action;
+            verb = verb.Replace("Archive", "Deactivate");
+            return SplitCamelCase(verb);
+        }
+
+        private static string SplitCamelCase(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input)) return string.Empty;
+            return Regex.Replace(input, "([a-z])([A-Z])", "$1 $2");
+        }
+
+        private static string BuildSimpleSummary(AuditLogDto log)
+        {
+            if (!string.IsNullOrWhiteSpace(log.Notes))
+            {
+                return log.Notes;
+            }
+
+            string actionLabel = FormatActionName(log.Action);
+            string entityLabel = SplitCamelCase(log.EntityName);
+            var oldProps = ParseJsonObject(log.OldValuesJson);
+            var newProps = ParseJsonObject(log.NewValuesJson);
+
+            string subject = GetDisplaySubject(newProps) ?? GetDisplaySubject(oldProps);
+            string idSuffix = log.EntityId.HasValue ? " (#" + log.EntityId.Value + ")" : string.Empty;
+
+            if (log.Action != null && log.Action.IndexOf("Archive", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return string.IsNullOrEmpty(subject)
+                    ? "Deactivated " + entityLabel + idSuffix
+                    : "Deactivated " + entityLabel + ": " + subject;
+            }
+
+            if (log.Action != null && log.Action.IndexOf("Restore", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return string.IsNullOrEmpty(subject)
+                    ? "Restored " + entityLabel + idSuffix
+                    : "Restored " + entityLabel + ": " + subject;
+            }
+
+            if (oldProps.Count > 0 && newProps.Count > 0)
+            {
+                var changes = new List<string>();
+                foreach (var kv in newProps)
+                {
+                    if (kv.Key == "IsDeleted") continue;
+                    string oldVal;
+                    if (oldProps.TryGetValue(kv.Key, out oldVal) && oldVal != kv.Value)
+                    {
+                        changes.Add(SplitCamelCase(kv.Key) + ": " + oldVal + " -> " + kv.Value);
+                    }
+                    else if (!oldProps.ContainsKey(kv.Key))
+                    {
+                        changes.Add(SplitCamelCase(kv.Key) + ": " + kv.Value);
+                    }
+                }
+                if (changes.Count > 0)
+                {
+                    return string.Join(", ", changes);
+                }
+            }
+
+            if (newProps.Count > 0)
+            {
+                var parts = new List<string>();
+                foreach (var kv in newProps)
+                {
+                    if (kv.Key == "IsDeleted") continue;
+                    parts.Add(SplitCamelCase(kv.Key) + ": " + kv.Value);
+                }
+                if (parts.Count > 0)
+                {
+                    return string.Join(", ", parts);
+                }
+            }
+
+            return actionLabel + " " + entityLabel + idSuffix;
+        }
+
+        private static string GetDisplaySubject(Dictionary<string, string> props)
+        {
+            string val;
+            if (props.TryGetValue("Name", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            if (props.TryGetValue("FullName", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            if (props.TryGetValue("Username", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            if (props.TryGetValue("OrderNumber", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            if (props.TryGetValue("ReceiptNumber", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            if (props.TryGetValue("CustomerNumber", out val) && !string.IsNullOrWhiteSpace(val)) return val;
+            return null;
+        }
+
+        private static Dictionary<string, string> ParseJsonObject(string json)
+        {
+            var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(json)) return result;
+
+            try
+            {
+                var token = JToken.Parse(json);
+                var obj = token as JObject;
+                if (obj != null)
+                {
+                    foreach (var prop in obj.Properties())
+                    {
+                        string val = prop.Value == null || prop.Value.Type == JTokenType.Null
+                            ? "-"
+                            : prop.Value.ToString();
+                        if (prop.Name == "IsActive")
+                        {
+                            val = string.Equals(val, "True", StringComparison.OrdinalIgnoreCase) ? "Active" : "Inactive";
+                        }
+                        result[prop.Name] = val;
+                    }
+                }
+            }
+            catch
+            {
+                // Ignore non-JSON payloads
+            }
+
+            return result;
         }
 
         private async void searchLogs_SearchChanged(object sender, string text)
@@ -113,30 +238,42 @@ namespace etlc_rms.Views.Audit
             var fields = new List<KeyValuePair<string, string>>
             {
                 new KeyValuePair<string, string>("Log ID", log.Id.ToString()),
-                new KeyValuePair<string, string>("Timestamp", log.OccurredAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")),
-                new KeyValuePair<string, string>("User", log.Username ?? "System"),
-                new KeyValuePair<string, string>("Action", log.Action),
-                new KeyValuePair<string, string>("Entity", log.EntityName),
-                new KeyValuePair<string, string>("Entity ID", log.EntityId.HasValue ? log.EntityId.Value.ToString() : "-"),
-                new KeyValuePair<string, string>("Notes", string.IsNullOrWhiteSpace(log.Notes) ? "-" : log.Notes)
+                new KeyValuePair<string, string>("Date & Time", log.OccurredAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")),
+                new KeyValuePair<string, string>("Performed By", log.Username ?? "System"),
+                new KeyValuePair<string, string>("Action", FormatActionName(log.Action)),
+                new KeyValuePair<string, string>("Record Type", SplitCamelCase(log.EntityName)),
+                new KeyValuePair<string, string>("Record ID", log.EntityId.HasValue ? log.EntityId.Value.ToString() : "-"),
+                new KeyValuePair<string, string>("Summary", BuildSimpleSummary(log))
             };
 
             var sb = new StringBuilder();
-            if (!string.IsNullOrWhiteSpace(log.OldValuesJson))
+            var oldProps = ParseJsonObject(log.OldValuesJson);
+            var newProps = ParseJsonObject(log.NewValuesJson);
+
+            if (oldProps.Count > 0)
             {
-                sb.AppendLine("Previous Values:");
-                sb.AppendLine(log.OldValuesJson);
+                sb.AppendLine("Before:");
+                foreach (var kv in oldProps)
+                {
+                    if (kv.Key == "IsDeleted") continue;
+                    sb.AppendLine("  • " + SplitCamelCase(kv.Key) + ": " + kv.Value);
+                }
                 sb.AppendLine();
             }
-            if (!string.IsNullOrWhiteSpace(log.NewValuesJson))
+
+            if (newProps.Count > 0)
             {
-                sb.AppendLine("New Values:");
-                sb.AppendLine(log.NewValuesJson);
+                sb.AppendLine("After:");
+                foreach (var kv in newProps)
+                {
+                    if (kv.Key == "IsDeleted") continue;
+                    sb.AppendLine("  • " + SplitCamelCase(kv.Key) + ": " + kv.Value);
+                }
             }
 
             using (var dlg = new RecordDetailDialog())
             {
-                dlg.Initialize(log.Action, "Audit Log Entry #" + log.Id, fields, sb.ToString());
+                dlg.Initialize(FormatActionName(log.Action), "Audit Log Entry #" + log.Id, fields, sb.ToString().TrimEnd());
                 dlg.ShowDialog(this);
             }
         }

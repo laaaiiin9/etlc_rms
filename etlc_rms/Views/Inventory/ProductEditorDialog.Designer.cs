@@ -5,8 +5,6 @@ namespace etlc_rms.Views.Inventory
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblError;
-        private etlc_rms.Controls.RmsTextBox txtCode;
-        private etlc_rms.Controls.RmsTextBox txtBarcode;
         private etlc_rms.Controls.RmsTextBox txtName;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cmbCategory;
@@ -19,7 +17,6 @@ namespace etlc_rms.Views.Inventory
         private System.Windows.Forms.Label lblReorder;
         private System.Windows.Forms.NumericUpDown numReorder;
         private System.Windows.Forms.CheckBox chkTaxable;
-        private System.Windows.Forms.CheckBox chkActive;
         private etlc_rms.Controls.RmsButton btnCancel;
         private etlc_rms.Controls.RmsButton btnSave;
         private etlc_rms.Controls.LoadingOverlay loadingOverlay;
@@ -37,8 +34,6 @@ namespace etlc_rms.Views.Inventory
         {
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblError = new System.Windows.Forms.Label();
-            this.txtCode = new etlc_rms.Controls.RmsTextBox();
-            this.txtBarcode = new etlc_rms.Controls.RmsTextBox();
             this.txtName = new etlc_rms.Controls.RmsTextBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
@@ -51,7 +46,6 @@ namespace etlc_rms.Views.Inventory
             this.lblReorder = new System.Windows.Forms.Label();
             this.numReorder = new System.Windows.Forms.NumericUpDown();
             this.chkTaxable = new System.Windows.Forms.CheckBox();
-            this.chkActive = new System.Windows.Forms.CheckBox();
             this.btnCancel = new etlc_rms.Controls.RmsButton();
             this.btnSave = new etlc_rms.Controls.RmsButton();
             this.loadingOverlay = new etlc_rms.Controls.LoadingOverlay();
@@ -83,64 +77,44 @@ namespace etlc_rms.Views.Inventory
             this.lblError.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblError.Visible = false;
             // 
-            // txtCode
-            // 
-            this.txtCode.BackColor = System.Drawing.Color.Transparent;
-            this.txtCode.LabelText = "Product Code";
-            this.txtCode.Location = new System.Drawing.Point(24, 92);
-            this.txtCode.MaxLength = 64;
-            this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(228, 78);
-            this.txtCode.TabIndex = 2;
-            // 
-            // txtBarcode
-            // 
-            this.txtBarcode.BackColor = System.Drawing.Color.Transparent;
-            this.txtBarcode.LabelText = "Barcode (optional)";
-            this.txtBarcode.Location = new System.Drawing.Point(268, 92);
-            this.txtBarcode.MaxLength = 64;
-            this.txtBarcode.Name = "txtBarcode";
-            this.txtBarcode.Size = new System.Drawing.Size(228, 78);
-            this.txtBarcode.TabIndex = 3;
-            // 
             // txtName
             // 
             this.txtName.BackColor = System.Drawing.Color.Transparent;
             this.txtName.LabelText = "Product Name";
-            this.txtName.Location = new System.Drawing.Point(24, 174);
+            this.txtName.Location = new System.Drawing.Point(24, 92);
             this.txtName.MaxLength = 200;
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(472, 78);
-            this.txtName.TabIndex = 4;
+            this.txtName.TabIndex = 2;
             // 
             // lblCategory
             // 
             this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblCategory.Location = new System.Drawing.Point(24, 256);
+            this.lblCategory.Location = new System.Drawing.Point(24, 178);
             this.lblCategory.Name = "lblCategory";
             this.lblCategory.Size = new System.Drawing.Size(296, 20);
-            this.lblCategory.TabIndex = 5;
-            this.lblCategory.Text = "Category";
+            this.lblCategory.TabIndex = 3;
+            this.lblCategory.Text = "Section";
             // 
             // cmbCategory
             // 
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.Location = new System.Drawing.Point(24, 280);
+            this.cmbCategory.Location = new System.Drawing.Point(24, 202);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(296, 25);
-            this.cmbCategory.TabIndex = 6;
+            this.cmbCategory.TabIndex = 4;
             // 
             // lblUnit
             // 
             this.lblUnit.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUnit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblUnit.Location = new System.Drawing.Point(336, 256);
+            this.lblUnit.Location = new System.Drawing.Point(336, 178);
             this.lblUnit.Name = "lblUnit";
             this.lblUnit.Size = new System.Drawing.Size(160, 20);
-            this.lblUnit.TabIndex = 7;
+            this.lblUnit.TabIndex = 5;
             this.lblUnit.Text = "Unit";
             // 
             // cmbUnit
@@ -154,72 +128,72 @@ namespace etlc_rms.Views.Inventory
             "pcs",
             "pair",
             "box"});
-            this.cmbUnit.Location = new System.Drawing.Point(336, 280);
+            this.cmbUnit.Location = new System.Drawing.Point(336, 202);
             this.cmbUnit.Name = "cmbUnit";
             this.cmbUnit.Size = new System.Drawing.Size(160, 25);
-            this.cmbUnit.TabIndex = 8;
+            this.cmbUnit.TabIndex = 6;
             // 
             // lblPrice
             // 
             this.lblPrice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblPrice.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblPrice.Location = new System.Drawing.Point(24, 342);
+            this.lblPrice.Location = new System.Drawing.Point(24, 248);
             this.lblPrice.Name = "lblPrice";
             this.lblPrice.Size = new System.Drawing.Size(148, 20);
-            this.lblPrice.TabIndex = 8;
+            this.lblPrice.TabIndex = 7;
             this.lblPrice.Text = "Selling Price";
             // 
             // numPrice
             // 
             this.numPrice.DecimalPlaces = 2;
             this.numPrice.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numPrice.Location = new System.Drawing.Point(24, 364);
+            this.numPrice.Location = new System.Drawing.Point(24, 270);
             this.numPrice.Maximum = new decimal(new int[] { 99999999, 0, 0, 0 });
             this.numPrice.Name = "numPrice";
             this.numPrice.Size = new System.Drawing.Size(148, 25);
-            this.numPrice.TabIndex = 9;
+            this.numPrice.TabIndex = 8;
             this.numPrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // lblCost
             // 
             this.lblCost.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblCost.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblCost.Location = new System.Drawing.Point(186, 342);
+            this.lblCost.Location = new System.Drawing.Point(186, 248);
             this.lblCost.Name = "lblCost";
             this.lblCost.Size = new System.Drawing.Size(148, 20);
-            this.lblCost.TabIndex = 10;
+            this.lblCost.TabIndex = 9;
             this.lblCost.Text = "Initial Unit Cost";
             // 
             // numCost
             // 
             this.numCost.DecimalPlaces = 2;
             this.numCost.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numCost.Location = new System.Drawing.Point(186, 364);
+            this.numCost.Location = new System.Drawing.Point(186, 270);
             this.numCost.Maximum = new decimal(new int[] { 99999999, 0, 0, 0 });
             this.numCost.Name = "numCost";
             this.numCost.Size = new System.Drawing.Size(148, 25);
-            this.numCost.TabIndex = 11;
+            this.numCost.TabIndex = 10;
             this.numCost.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // lblReorder
             // 
             this.lblReorder.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblReorder.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblReorder.Location = new System.Drawing.Point(348, 342);
+            this.lblReorder.Location = new System.Drawing.Point(348, 248);
             this.lblReorder.Name = "lblReorder";
             this.lblReorder.Size = new System.Drawing.Size(148, 20);
-            this.lblReorder.TabIndex = 12;
+            this.lblReorder.TabIndex = 11;
             this.lblReorder.Text = "Reorder Level";
             // 
             // numReorder
             // 
             this.numReorder.DecimalPlaces = 0;
             this.numReorder.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numReorder.Location = new System.Drawing.Point(348, 364);
+            this.numReorder.Location = new System.Drawing.Point(348, 270);
             this.numReorder.Maximum = new decimal(new int[] { 9999999, 0, 0, 0 });
             this.numReorder.Name = "numReorder";
             this.numReorder.Size = new System.Drawing.Size(148, 25);
-            this.numReorder.TabIndex = 13;
+            this.numReorder.TabIndex = 12;
             this.numReorder.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // chkTaxable
@@ -227,31 +201,20 @@ namespace etlc_rms.Views.Inventory
             this.chkTaxable.AutoSize = true;
             this.chkTaxable.Checked = true;
             this.chkTaxable.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkTaxable.Location = new System.Drawing.Point(24, 408);
+            this.chkTaxable.Location = new System.Drawing.Point(24, 314);
             this.chkTaxable.Name = "chkTaxable";
             this.chkTaxable.Size = new System.Drawing.Size(112, 23);
-            this.chkTaxable.TabIndex = 14;
+            this.chkTaxable.TabIndex = 13;
             this.chkTaxable.Text = "Taxable (VAT)";
-            // 
-            // chkActive
-            // 
-            this.chkActive.AutoSize = true;
-            this.chkActive.Checked = true;
-            this.chkActive.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkActive.Location = new System.Drawing.Point(160, 408);
-            this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(70, 23);
-            this.chkActive.TabIndex = 15;
-            this.chkActive.Text = "Active";
             // 
             // btnCancel
             // 
             this.btnCancel.CornerRadius = 8;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(252, 452);
+            this.btnCancel.Location = new System.Drawing.Point(252, 360);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(116, 40);
-            this.btnCancel.TabIndex = 16;
+            this.btnCancel.TabIndex = 14;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -259,10 +222,10 @@ namespace etlc_rms.Views.Inventory
             // btnSave
             // 
             this.btnSave.CornerRadius = 8;
-            this.btnSave.Location = new System.Drawing.Point(376, 452);
+            this.btnSave.Location = new System.Drawing.Point(376, 360);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(120, 40);
-            this.btnSave.TabIndex = 17;
+            this.btnSave.TabIndex = 15;
             this.btnSave.Text = "Save";
             this.btnSave.Variant = etlc_rms.Controls.RmsButtonVariant.Primary;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -273,8 +236,8 @@ namespace etlc_rms.Views.Inventory
             this.loadingOverlay.Location = new System.Drawing.Point(0, 0);
             this.loadingOverlay.Message = "Saving product...";
             this.loadingOverlay.Name = "loadingOverlay";
-            this.loadingOverlay.Size = new System.Drawing.Size(520, 512);
-            this.loadingOverlay.TabIndex = 18;
+            this.loadingOverlay.Size = new System.Drawing.Size(520, 424);
+            this.loadingOverlay.TabIndex = 16;
             this.loadingOverlay.Visible = false;
             // 
             // ProductEditorDialog
@@ -284,11 +247,10 @@ namespace etlc_rms.Views.Inventory
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(520, 512);
+            this.ClientSize = new System.Drawing.Size(520, 424);
             this.Controls.Add(this.loadingOverlay);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.chkActive);
             this.Controls.Add(this.chkTaxable);
             this.Controls.Add(this.numReorder);
             this.Controls.Add(this.lblReorder);
@@ -301,8 +263,6 @@ namespace etlc_rms.Views.Inventory
             this.Controls.Add(this.cmbCategory);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.txtName);
-            this.Controls.Add(this.txtBarcode);
-            this.Controls.Add(this.txtCode);
             this.Controls.Add(this.lblError);
             this.Controls.Add(this.lblTitle);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);

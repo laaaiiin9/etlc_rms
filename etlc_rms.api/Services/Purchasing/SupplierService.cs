@@ -43,10 +43,21 @@ public sealed class SupplierService : ISupplierService
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
             var term = request.Search.Trim();
-            query = query.Where(s =>
-                s.SupplierCode.Contains(term) ||
-                s.Name.Contains(term) ||
-                (s.ContactPerson != null && s.ContactPerson.Contains(term)));
+            if (int.TryParse(term, out var idTerm))
+            {
+                query = query.Where(s =>
+                    s.Id == idTerm ||
+                    s.SupplierCode.Contains(term) ||
+                    s.Name.Contains(term) ||
+                    (s.ContactPerson != null && s.ContactPerson.Contains(term)));
+            }
+            else
+            {
+                query = query.Where(s =>
+                    s.SupplierCode.Contains(term) ||
+                    s.Name.Contains(term) ||
+                    (s.ContactPerson != null && s.ContactPerson.Contains(term)));
+            }
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
@@ -77,7 +88,9 @@ public sealed class SupplierService : ISupplierService
     public async Task<SupplierDto> CreateSupplierAsync(SaveSupplierRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken)
     {
         ValidateRequest(request);
-        var code = request.SupplierCode.Trim().ToUpperInvariant();
+        var code = string.IsNullOrWhiteSpace(request.SupplierCode)
+            ? "SUP-" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant()
+            : request.SupplierCode.Trim().ToUpperInvariant();
 
         if (await _db.Suppliers.IgnoreQueryFilters().AnyAsync(s => s.SupplierCode == code, cancellationToken))
         {
@@ -111,7 +124,9 @@ public sealed class SupplierService : ISupplierService
         var supplier = await _db.Suppliers.FirstOrDefaultAsync(s => s.Id == id, cancellationToken)
             ?? throw new KeyNotFoundException("Supplier not found.");
 
-        var code = request.SupplierCode.Trim().ToUpperInvariant();
+        var code = string.IsNullOrWhiteSpace(request.SupplierCode)
+            ? supplier.SupplierCode
+            : request.SupplierCode.Trim().ToUpperInvariant();
         if (await _db.Suppliers.IgnoreQueryFilters().AnyAsync(s => s.SupplierCode == code && s.Id != id, cancellationToken))
         {
             throw new DomainException($"Supplier code '{code}' already exists.", "CONFLICT");
@@ -161,10 +176,6 @@ public sealed class SupplierService : ISupplierService
         if (request is null)
         {
             throw new ArgumentException("Request body is required.");
-        }
-        if (string.IsNullOrWhiteSpace(request.SupplierCode))
-        {
-            throw new ArgumentException("Supplier code is required.");
         }
         if (string.IsNullOrWhiteSpace(request.Name))
         {

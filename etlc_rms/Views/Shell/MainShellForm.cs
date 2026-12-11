@@ -166,7 +166,6 @@ namespace etlc_rms.Views.Shell
 
             lblUserName.Text = _session.CurrentUser.FullName;
             lblUserRole.Text = _session.CurrentUser.RoleName;
-            badgeSyncStatus.SetStatus("Synced", StatusBadgeTone.Success);
         }
 
         private void ApplyRoleVisibility()

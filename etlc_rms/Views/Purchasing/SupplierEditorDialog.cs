@@ -25,21 +25,18 @@ namespace etlc_rms.Views.Purchasing
             if (_editing != null)
             {
                 Text = "Edit Supplier";
-                lblTitle.Text = "Edit Supplier";
-                txtCode.InputText = _editing.SupplierCode;
+                lblTitle.Text = "Edit Supplier #" + _editing.Id;
                 txtName.InputText = _editing.Name;
                 txtContact.InputText = _editing.ContactPerson ?? string.Empty;
                 txtPhone.InputText = _editing.Phone ?? string.Empty;
                 txtEmail.InputText = _editing.Email ?? string.Empty;
                 numTerms.Value = _editing.PaymentTermsDays < 0 ? 0 : _editing.PaymentTermsDays;
-                chkActive.Checked = _editing.IsActive;
             }
             else
             {
                 Text = "Add Supplier";
                 lblTitle.Text = "Add Supplier";
                 numTerms.Value = 30;
-                chkActive.Checked = true;
             }
         }
 
@@ -53,13 +50,13 @@ namespace etlc_rms.Views.Purchasing
             if (_suppliersService == null) return;
 
             lblError.Visible = false;
-            txtCode.ClearError();
             txtName.ClearError();
 
-            bool valid = true;
-            if (string.IsNullOrWhiteSpace(txtCode.InputText)) { txtCode.ErrorMessage = "Code is required."; valid = false; }
-            if (string.IsNullOrWhiteSpace(txtName.InputText)) { txtName.ErrorMessage = "Name is required."; valid = false; }
-            if (!valid) return;
+            if (string.IsNullOrWhiteSpace(txtName.InputText))
+            {
+                txtName.ErrorMessage = "Supplier name is required.";
+                return;
+            }
 
             btnSave.Enabled = false;
             loadingOverlay.ShowLoading("Saving supplier...");
@@ -67,13 +64,13 @@ namespace etlc_rms.Views.Purchasing
             {
                 var req = new SaveSupplierRequest
                 {
-                    SupplierCode = txtCode.InputText.Trim(),
+                    SupplierCode = _editing != null ? _editing.SupplierCode : string.Empty,
                     Name = txtName.InputText.Trim(),
                     ContactPerson = txtContact.InputText.Trim(),
                     Phone = txtPhone.InputText.Trim(),
                     Email = txtEmail.InputText.Trim(),
                     PaymentTermsDays = (int)numTerms.Value,
-                    IsActive = chkActive.Checked
+                    IsActive = _editing != null ? (_editing.IsActive && !_editing.IsDeleted) : true
                 };
 
                 if (_editing == null) await _suppliersService.CreateSupplierAsync(req);

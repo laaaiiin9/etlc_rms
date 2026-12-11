@@ -49,13 +49,13 @@ public sealed class InventoryService : IInventoryService
 
     public async Task<List<CategoryDto>> GetCategoriesAsync(string? search, bool activeOnly, bool includeArchived, CancellationToken cancellationToken)
     {
-        var query = includeArchived
-            ? _db.Categories.IgnoreQueryFilters().AsNoTracking().AsQueryable()
-            : _db.Categories.AsNoTracking().AsQueryable();
-        if (activeOnly)
-        {
-            query = query.Where(c => c.IsActive && !c.IsDeleted);
-        }
+        await EnsureFixedSectionsAsync(cancellationToken);
+
+        var fixedCodes = new[] { "APPL", "FURN" };
+        var query = _db.Categories
+            .AsNoTracking()
+            .Where(c => fixedCodes.Contains(c.Code));
+
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
@@ -63,8 +63,7 @@ public sealed class InventoryService : IInventoryService
         }
 
         return await query
-            .OrderBy(c => c.IsDeleted)
-            .ThenBy(c => c.Name)
+            .OrderBy(c => c.Name)
             .Select(c => new CategoryDto
             {
                 Id = c.Id,
@@ -75,6 +74,48 @@ public sealed class InventoryService : IInventoryService
                 IsDeleted = c.IsDeleted
             })
             .ToListAsync(cancellationToken);
+    }
+
+    private async Task EnsureFixedSectionsAsync(CancellationToken cancellationToken)
+    {
+        var fixedSections = new (string Code, string Name, string Description)[]
+        {
+            ("APPL", "Appliances", "Home and kitchen appliances"),
+            ("FURN", "Home Furniture", "Living room, bedroom, and dining furniture")
+        };
+
+        var existing = await _db.Categories.IgnoreQueryFilters()
+            .Where(c => c.Code == "APPL" || c.Code == "FURN")
+            .ToListAsync(cancellationToken);
+
+        bool changed = false;
+        foreach (var sec in fixedSections)
+        {
+            var match = existing.FirstOrDefault(c => c.Code == sec.Code);
+            if (match is null)
+            {
+                _db.Categories.Add(new Category
+                {
+                    Code = sec.Code,
+                    Name = sec.Name,
+                    Description = sec.Description,
+                    IsActive = true
+                });
+                changed = true;
+            }
+            else if (match.IsDeleted || !match.IsActive || match.Name != sec.Name)
+            {
+                match.IsDeleted = false;
+                match.IsActive = true;
+                match.Name = sec.Name;
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     public async Task<CategoryDto> CreateCategoryAsync(SaveCategoryRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken)
@@ -198,10 +239,20 @@ public sealed class InventoryService : IInventoryService
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
             var term = request.Search.Trim();
-            query = query.Where(p =>
-                p.ProductCode.Contains(term) ||
-                (p.Barcode != null && p.Barcode.Contains(term)) ||
-                p.Name.Contains(term));
+            if (int.TryParse(term, out var idTerm))
+            {
+                query = query.Where(p =>
+                    p.Id == idTerm ||
+                    p.ProductCode.Contains(term) ||
+                    p.Name.Contains(term));
+            }
+            else
+            {
+                query = query.Where(p =>
+                    p.ProductCode.Contains(term) ||
+                    (p.Barcode != null && p.Barcode.Contains(term)) ||
+                    p.Name.Contains(term));
+            }
         }
 
         if (string.Equals(stockFilter, "LowStock", StringComparison.OrdinalIgnoreCase))
@@ -249,7 +300,9 @@ public sealed class InventoryService : IInventoryService
     public async Task<ProductDto> CreateProductAsync(SaveProductRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken)
     {
         ValidateProductRequest(request);
-        var code = request.ProductCode.Trim().ToUpperInvariant();
+        var code = string.IsNullOrWhiteSpace(request.ProductCode)
+            ? "PRD-" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant()
+            : request.ProductCode.Trim().ToUpperInvariant();
         var barcode = string.IsNullOrWhiteSpace(request.Barcode) ? null : request.Barcode.Trim();
 
         if (await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.ProductCode == code, cancellationToken))
@@ -312,7 +365,9 @@ public sealed class InventoryService : IInventoryService
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken)
             ?? throw new KeyNotFoundException("Product not found.");
 
-        var code = request.ProductCode.Trim().ToUpperInvariant();
+        var code = string.IsNullOrWhiteSpace(request.ProductCode)
+            ? product.ProductCode
+            : request.ProductCode.Trim().ToUpperInvariant();
         var barcode = string.IsNullOrWhiteSpace(request.Barcode) ? null : request.Barcode.Trim();
 
         if (await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.ProductCode == code && p.Id != id, cancellationToken))
@@ -731,10 +786,6 @@ public sealed class InventoryService : IInventoryService
         if (request is null)
         {
             throw new ArgumentException("Request body is required.");
-        }
-        if (string.IsNullOrWhiteSpace(request.ProductCode))
-        {
-            throw new ArgumentException("Product code is required.");
         }
         if (string.IsNullOrWhiteSpace(request.Name))
         {

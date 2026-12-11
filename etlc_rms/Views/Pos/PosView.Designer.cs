@@ -476,12 +476,17 @@ namespace etlc_rms.Views.Pos
             // btnHold
             // 
             this.btnHold.CornerRadius = 8;
+            this.btnHold.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHold.Enabled = false;
+            this.btnHold.FlatAppearance.BorderSize = 0;
+            this.btnHold.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHold.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHold.Location = new System.Drawing.Point(0, 126);
             this.btnHold.Name = "btnHold";
             this.btnHold.Size = new System.Drawing.Size(112, 44);
             this.btnHold.TabIndex = 5;
-            this.btnHold.Text = "Hold (F8)";
+            this.btnHold.Text = "Hold";
+            this.btnHold.UseVisualStyleBackColor = false;
             this.btnHold.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
             this.btnHold.Click += new System.EventHandler(this.btnHold_Click);
             // 
@@ -489,13 +494,17 @@ namespace etlc_rms.Views.Pos
             // 
             this.btnPay.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPay.CornerRadius = 8;
+            this.btnPay.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPay.Enabled = false;
+            this.btnPay.FlatAppearance.BorderSize = 0;
+            this.btnPay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPay.Location = new System.Drawing.Point(122, 126);
             this.btnPay.Name = "btnPay";
             this.btnPay.Size = new System.Drawing.Size(226, 44);
             this.btnPay.TabIndex = 6;
-            this.btnPay.Text = "Pay (F9)";
+            this.btnPay.Text = "Pay";
+            this.btnPay.UseVisualStyleBackColor = false;
             this.btnPay.Variant = etlc_rms.Controls.RmsButtonVariant.Primary;
             this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 

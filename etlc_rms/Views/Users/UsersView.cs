@@ -105,7 +105,7 @@ namespace etlc_rms.Views.Users
                 string lastLogin = u.LastLoginUtc.HasValue
                     ? u.LastLoginUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
                     : "Never";
-                string statusText = u.IsDeleted ? "Archived" : (u.IsActive ? "Active" : "Inactive");
+                string statusText = (u.IsDeleted || !u.IsActive) ? "Inactive" : "Active";
 
                 int rowIndex = dgvUsers.Rows.Add(
                     u.FullName,
@@ -302,16 +302,16 @@ namespace etlc_rms.Views.Users
                 return;
             }
 
-            if (!UiHelpers.ConfirmDestructiveAction(this, "archive", selected.FullName))
+            if (!UiHelpers.ConfirmDestructiveAction(this, "deactivate", selected.FullName))
             {
                 return;
             }
 
-            loadingOverlay.ShowLoading("Archiving employee...");
+            loadingOverlay.ShowLoading("Deactivating employee...");
             try
             {
                 await _usersService.ArchiveUserAsync(selected.Id);
-                Notify("Employee archived.", ToastTone.Success);
+                Notify("Employee deactivated.", ToastTone.Success);
                 await LoadUsersPageAsync();
             }
             catch (ApiException ex)

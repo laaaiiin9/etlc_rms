@@ -324,9 +324,9 @@ namespace etlc_rms.Views.Users
             this.btnArchiveUser.Location = new System.Drawing.Point(0, 0);
             this.btnArchiveUser.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnArchiveUser.Name = "btnArchiveUser";
-            this.btnArchiveUser.Size = new System.Drawing.Size(88, 38);
+            this.btnArchiveUser.Size = new System.Drawing.Size(96, 38);
             this.btnArchiveUser.TabIndex = 4;
-            this.btnArchiveUser.Text = "Archive";
+            this.btnArchiveUser.Text = "Deactivate";
             this.btnArchiveUser.UseVisualStyleBackColor = false;
             this.btnArchiveUser.Variant = etlc_rms.Controls.RmsButtonVariant.Danger;
             this.btnArchiveUser.Click += new System.EventHandler(this.btnArchiveUser_Click);

@@ -147,27 +147,28 @@ namespace etlc_rms.Views.Purchasing
 
         private async Task LoadSuppliersAsync()
         {
-            bool activeOnly = cmbSupStatusFilter.SelectedIndex == 1;
-            var result = await _suppliersService.GetSuppliersAsync(1, 100, searchSuppliers.SearchText.Trim(), activeOnly, chkShowArchivedSuppliers.Checked);
+            bool activeOnly = cmbSupStatusFilter.SelectedIndex == 0;
+            bool includeArchived = cmbSupStatusFilter.SelectedIndex != 0;
+            var result = await _suppliersService.GetSuppliersAsync(1, 100, searchSuppliers.SearchText.Trim(), activeOnly, includeArchived);
             var items = result.Items ?? new List<SupplierDto>();
-            if (cmbSupStatusFilter.SelectedIndex == 2)
+            if (cmbSupStatusFilter.SelectedIndex == 1)
             {
-                items = items.Where(s => !s.IsActive && !s.IsDeleted).ToList();
+                items = items.Where(s => s.IsDeleted || !s.IsActive).ToList();
             }
 
             dgvSuppliers.Rows.Clear();
             foreach (var s in items)
             {
-                string statusText = s.IsDeleted ? "Archived" : (s.IsActive ? "Active" : "Inactive");
+                bool inactive = s.IsDeleted || !s.IsActive;
                 int idx = dgvSuppliers.Rows.Add(
-                    s.SupplierCode,
+                    s.Id.ToString(),
                     s.Name,
                     s.ContactPerson ?? string.Empty,
                     s.Phone ?? string.Empty,
                     s.PaymentTermsDays + " days",
-                    statusText);
+                    inactive ? "Inactive" : "Active");
                 dgvSuppliers.Rows[idx].Tag = s;
-                if (s.IsDeleted)
+                if (inactive)
                 {
                     dgvSuppliers.Rows[idx].DefaultCellStyle.ForeColor = Theme.TextMuted;
                 }
@@ -179,10 +180,10 @@ namespace etlc_rms.Views.Purchasing
         {
             var sup = dgvSuppliers.SelectedRows.Count > 0 ? dgvSuppliers.SelectedRows[0].Tag as SupplierDto : null;
             bool has = sup != null;
-            bool isArchived = has && sup.IsDeleted;
-            btnEditSupplier.Enabled = has && !isArchived;
-            btnArchiveSupplier.Enabled = has && !isArchived;
-            btnRestoreSupplier.Enabled = isArchived;
+            bool inactive = has && (sup.IsDeleted || !sup.IsActive);
+            btnEditSupplier.Enabled = has && !inactive;
+            btnArchiveSupplier.Enabled = has && !inactive;
+            btnRestoreSupplier.Enabled = has && inactive;
         }
 
         private PurchaseOrderDto SelectedOrder()
@@ -235,17 +236,11 @@ namespace etlc_rms.Views.Purchasing
             try { await LoadSuppliersAsync(); } catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
         }
 
-        private async void chkShowArchivedSuppliers_CheckedChanged(object sender, EventArgs e)
-        {
-            if (_suppliersService == null) return;
-            try { await LoadSuppliersAsync(); } catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
-        }
-
         private async void btnRestoreSupplier_Click(object sender, EventArgs e)
         {
             if (dgvSuppliers.SelectedRows.Count == 0) return;
             var sup = dgvSuppliers.SelectedRows[0].Tag as SupplierDto;
-            if (sup == null || !sup.IsDeleted) return;
+            if (sup == null) return;
 
             loadingOverlay.ShowLoading("Restoring supplier...");
             try
@@ -339,10 +334,10 @@ namespace etlc_rms.Views.Purchasing
             var s = dgvSuppliers.SelectedRows[0].Tag as SupplierDto;
             if (s == null) return;
 
+            bool inactive = s.IsDeleted || !s.IsActive;
             var fields = new List<KeyValuePair<string, string>>
             {
                 new KeyValuePair<string, string>("Supplier ID", s.Id.ToString()),
-                new KeyValuePair<string, string>("Code", s.SupplierCode),
                 new KeyValuePair<string, string>("Name", s.Name),
                 new KeyValuePair<string, string>("Contact Person", s.ContactPerson ?? "-"),
                 new KeyValuePair<string, string>("Phone", s.Phone ?? "-"),
@@ -350,12 +345,12 @@ namespace etlc_rms.Views.Purchasing
                 new KeyValuePair<string, string>("Address", s.Address ?? "-"),
                 new KeyValuePair<string, string>("Tax ID", s.TaxId ?? "-"),
                 new KeyValuePair<string, string>("Payment Terms", s.PaymentTermsDays + " days"),
-                new KeyValuePair<string, string>("Status", s.IsDeleted ? "Archived" : (s.IsActive ? "Active" : "Inactive"))
+                new KeyValuePair<string, string>("Status", inactive ? "Inactive" : "Active")
             };
 
             using (var dlg = new RecordDetailDialog())
             {
-                dlg.Initialize(s.Name, "Supplier — " + s.SupplierCode, fields);
+                dlg.Initialize(s.Name, "Supplier #" + s.Id, fields);
                 dlg.ShowDialog(this);
             }
         }
@@ -366,13 +361,13 @@ namespace etlc_rms.Views.Purchasing
             var sup = dgvSuppliers.SelectedRows[0].Tag as SupplierDto;
             if (sup == null) return;
 
-            if (!UiHelpers.ConfirmDestructiveAction(this, "archive", sup.Name)) return;
+            if (!UiHelpers.ConfirmDestructiveAction(this, "deactivate", sup.Name)) return;
 
-            loadingOverlay.ShowLoading("Archiving supplier...");
+            loadingOverlay.ShowLoading("Deactivating supplier...");
             try
             {
                 await _suppliersService.ArchiveSupplierAsync(sup.Id);
-                Notify("Supplier archived.", ToastTone.Success);
+                Notify("Supplier deactivated.", ToastTone.Success);
                 await LoadSuppliersAsync();
             }
             catch (ApiException ex)

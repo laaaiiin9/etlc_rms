@@ -91,7 +91,7 @@ namespace etlc_rms.Views.Crm
             foreach (var c in items)
             {
                 string lastVisit = c.LastVisitUtc.HasValue ? c.LastVisitUtc.Value.ToLocalTime().ToString("yyyy-MM-dd") : "Never";
-                string statusText = c.IsDeleted ? "Archived" : (c.IsActive ? "Active" : "Inactive");
+                string statusText = (c.IsDeleted || !c.IsActive) ? "Inactive" : "Active";
                 int idx = dgvCustomers.Rows.Add(
                     c.CustomerNumber,
                     c.FullName,
@@ -330,13 +330,13 @@ namespace etlc_rms.Views.Crm
             var cust = dgvCustomers.SelectedRows[0].Tag as CustomerDto;
             if (cust == null) return;
 
-            if (!UiHelpers.ConfirmDestructiveAction(this, "archive", cust.FullName)) return;
+            if (!UiHelpers.ConfirmDestructiveAction(this, "deactivate", cust.FullName)) return;
 
-            loadingOverlay.ShowLoading("Archiving customer...");
+            loadingOverlay.ShowLoading("Deactivating customer...");
             try
             {
                 await _crmService.ArchiveCustomerAsync(cust.Id);
-                Notify("Customer archived.", ToastTone.Success);
+                Notify("Customer deactivated.", ToastTone.Success);
                 await LoadCustomersAsync();
             }
             catch (ApiException ex)

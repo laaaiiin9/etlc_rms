@@ -23,7 +23,6 @@ namespace etlc_rms.Views.Shell
         private System.Windows.Forms.Panel pnlTopBar;
         private System.Windows.Forms.Label lblPageTitle;
         private System.Windows.Forms.FlowLayoutPanel flpTopRight;
-        private etlc_rms.Controls.StatusBadge badgeSyncStatus;
         private System.Windows.Forms.Panel pnlUserInfo;
         private System.Windows.Forms.Label lblUserName;
         private System.Windows.Forms.Label lblUserRole;
@@ -93,7 +92,6 @@ namespace etlc_rms.Views.Shell
             this.pnlUserInfo = new System.Windows.Forms.Panel();
             this.lblUserRole = new System.Windows.Forms.Label();
             this.lblUserName = new System.Windows.Forms.Label();
-            this.badgeSyncStatus = new etlc_rms.Controls.StatusBadge();
             this.lblPageTitle = new System.Windows.Forms.Label();
             this.pnlSidebar.SuspendLayout();
             this.pnlNavItems.SuspendLayout();
@@ -417,26 +415,14 @@ namespace etlc_rms.Views.Shell
             this.flpTopRight.Controls.Add(this.btnSignOut);
             this.flpTopRight.Controls.Add(this.btnChangePassword);
             this.flpTopRight.Controls.Add(this.pnlUserInfo);
-            this.flpTopRight.Controls.Add(this.badgeSyncStatus);
             this.flpTopRight.Dock = System.Windows.Forms.DockStyle.Right;
             this.flpTopRight.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpTopRight.Location = new System.Drawing.Point(510, 0);
+            this.flpTopRight.Location = new System.Drawing.Point(614, 0);
             this.flpTopRight.Name = "flpTopRight";
             this.flpTopRight.Padding = new System.Windows.Forms.Padding(0, 10, 0, 10);
-            this.flpTopRight.Size = new System.Drawing.Size(510, 60);
+            this.flpTopRight.Size = new System.Drawing.Size(406, 60);
             this.flpTopRight.TabIndex = 1;
             this.flpTopRight.WrapContents = false;
-            // 
-            // badgeSyncStatus
-            // 
-            this.badgeSyncStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.badgeSyncStatus.Location = new System.Drawing.Point(16, 17);
-            this.badgeSyncStatus.Margin = new System.Windows.Forms.Padding(0, 7, 16, 0);
-            this.badgeSyncStatus.Name = "badgeSyncStatus";
-            this.badgeSyncStatus.Size = new System.Drawing.Size(88, 26);
-            this.badgeSyncStatus.TabIndex = 3;
-            this.badgeSyncStatus.Text = "Synced";
-            this.badgeSyncStatus.Tone = etlc_rms.Controls.StatusBadgeTone.Success;
             // 
             // pnlUserInfo
             // 
