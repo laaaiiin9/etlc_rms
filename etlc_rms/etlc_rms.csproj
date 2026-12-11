@@ -12,6 +12,8 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <RuntimeIdentifiers>win;win-x86;win-x64</RuntimeIdentifiers>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -43,15 +45,33 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\etlc_rms.contracts\etlc_rms.contracts.csproj">
+      <Name>etlc_rms.contracts</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Views\Shell\StartupPlaceholderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Shell\StartupPlaceholderForm.Designer.cs">
+      <DependentUpon>StartupPlaceholderForm.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Shell\StartupPlaceholderForm.resx">
+      <DependentUpon>StartupPlaceholderForm.cs</DependentUpon>
     </EmbeddedResource>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -71,9 +91,18 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Views\Authentication\" />
+    <Folder Include="Common\" />
+    <Folder Include="Controls\" />
+    <Folder Include="Services\Http\" />
+    <Folder Include="Views\Auth\" />
+    <Folder Include="Views\Crm\" />
+    <Folder Include="Views\Dashboard\" />
+    <Folder Include="Views\Disbursement\" />
     <Folder Include="Views\Inventory\" />
-    <Folder Include="Views\POS\" />
+    <Folder Include="Views\Pos\" />
+    <Folder Include="Views\Purchasing\" />
+    <Folder Include="Views\Reports\" />
+    <Folder Include="Views\Settings\" />
     <Folder Include="Views\Users\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

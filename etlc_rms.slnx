@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="etlc_rms.api/etlc_rms.api.csproj" />
+  <Project Path="etlc_rms.contracts/etlc_rms.contracts.csproj" />
   <Project Path="etlc_rms.domain/etlc_rms.domain.csproj" />
   <Project Path="etlc_rms.infrastructure/etlc_rms.infrastructure.csproj" />
   <Project Path="etlc_rms/etlc_rms.csproj" Id="770b95dc-8298-4402-b096-8cb42d12296e" />

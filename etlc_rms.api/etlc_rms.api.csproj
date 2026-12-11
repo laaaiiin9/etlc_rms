@@ -7,16 +7,38 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <ProjectReference Include="..\etlc_rms.contracts\etlc_rms.contracts.csproj" />
+    <ProjectReference Include="..\etlc_rms.infrastructure\etlc_rms.infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\Inventory\" />
-    <Folder Include="Controllers\Disbursement\" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Authorization\" />
+    <Folder Include="BackgroundServices\" />
+    <Folder Include="Controllers\Auth\" />
+    <Folder Include="Controllers\Crm\" />
     <Folder Include="Controllers\Dashboard\" />
-    <Folder Include="Controllers\Product\" />
+    <Folder Include="Controllers\Disbursement\" />
+    <Folder Include="Controllers\Inventory\" />
+    <Folder Include="Controllers\Pos\" />
+    <Folder Include="Controllers\Purchasing\" />
+    <Folder Include="Controllers\Reports\" />
+    <Folder Include="Controllers\Settings\" />
+    <Folder Include="Controllers\Sync\" />
     <Folder Include="Controllers\Users\" />
-    <Folder Include="Controllers\POS\" />
+    <Folder Include="Extensions\" />
+    <Folder Include="Mappings\" />
+    <Folder Include="Middleware\" />
+    <Folder Include="Services\" />
+    <Folder Include="Validators\" />
   </ItemGroup>
 
 </Project>

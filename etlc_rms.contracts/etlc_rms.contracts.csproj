@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Auth\" />
+    <Folder Include="Crm\" />
+    <Folder Include="Dashboard\" />
+    <Folder Include="Disbursement\" />
+    <Folder Include="Inventory\" />
+    <Folder Include="Pos\" />
+    <Folder Include="Purchasing\" />
+    <Folder Include="Reports\" />
+    <Folder Include="Settings\" />
+    <Folder Include="Sync\" />
+    <Folder Include="Users\" />
+  </ItemGroup>
+
+</Project>
