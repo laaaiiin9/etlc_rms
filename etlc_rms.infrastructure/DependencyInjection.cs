@@ -2,6 +2,7 @@ using etlc_rms.infrastructure.Data;
 using etlc_rms.infrastructure.Data.Interceptors;
 using etlc_rms.infrastructure.Data.Seed;
 using etlc_rms.infrastructure.Documents;
+using etlc_rms.infrastructure.Files;
 using etlc_rms.infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +23,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordService, PasswordService>();
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
         services.AddSingleton<IPdfDocumentService, PdfDocumentService>();
+        services.AddSingleton<IFileStorageService, LocalFileStorageService>();
 
         services.AddScoped<SyncContext>();
         services.AddScoped<SyncOutboxInterceptor>();

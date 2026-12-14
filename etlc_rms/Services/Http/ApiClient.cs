@@ -99,6 +99,51 @@ namespace etlc_rms.Services.Http
             }
         }
 
+        public async Task<ApiResponse<T>> PostFileAsync<T>(string relativeUrl, string filePath)
+        {
+            try
+            {
+                byte[] bytes = System.IO.File.ReadAllBytes(filePath);
+                string fileName = System.IO.Path.GetFileName(filePath);
+                using (var content = new MultipartFormDataContent())
+                using (var fileContent = new ByteArrayContent(bytes))
+                using (var request = new HttpRequestMessage(HttpMethod.Post, relativeUrl))
+                {
+                    fileContent.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+                    content.Add(fileContent, "file", fileName);
+                    request.Content = content;
+
+                    if (!string.IsNullOrEmpty(_session.AccessToken))
+                    {
+                        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _session.AccessToken);
+                    }
+
+                    using (var response = await SharedHttpClient.SendAsync(request).ConfigureAwait(false))
+                    {
+                        string raw = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                        var parsed = TryDeserialize<ApiResponse<T>>(raw);
+                        if (response.IsSuccessStatusCode && parsed != null && parsed.Success)
+                        {
+                            return parsed;
+                        }
+
+                        string msg = (parsed != null && !string.IsNullOrWhiteSpace(parsed.Message))
+                            ? parsed.Message
+                            : GetDefaultStatusMessage(response.StatusCode);
+                        throw new ApiException(msg, response.StatusCode);
+                    }
+                }
+            }
+            catch (ApiException)
+            {
+                throw;
+            }
+            catch (HttpRequestException)
+            {
+                throw new ApiException("Cannot reach the local ETLC RMS service.", null, true);
+            }
+        }
+
         private async Task<ApiResponse<T>> SendAsync<T>(
             HttpMethod method,
             string relativeUrl,

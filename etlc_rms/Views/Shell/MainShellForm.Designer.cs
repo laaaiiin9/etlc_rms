@@ -31,17 +31,17 @@ namespace etlc_rms.Views.Shell
         private System.Windows.Forms.Panel pnlTopDivider;
         private System.Windows.Forms.Panel pnlContent;
         private etlc_rms.Controls.ToastPanel toastPanel;
-        private etlc_rms.Views.Shell.ModulePlaceholderView dashboardPlaceholder;
+        private etlc_rms.Views.Dashboard.DashboardView dashboardView;
         private etlc_rms.Views.Pos.PosView posView;
         private etlc_rms.Views.Crm.CrmView crmView;
         private etlc_rms.Views.Inventory.ProductsView productsView;
         private etlc_rms.Views.Inventory.InventoryView inventoryView;
         private etlc_rms.Views.Purchasing.PurchasingView purchasingView;
-        private etlc_rms.Views.Shell.ModulePlaceholderView disbursementPlaceholder;
-        private etlc_rms.Views.Shell.ModulePlaceholderView reportsPlaceholder;
+        private etlc_rms.Views.Disbursement.DisbursementView disbursementView;
+        private etlc_rms.Views.Reports.ReportsView reportsView;
         private etlc_rms.Views.Users.UsersView usersView;
         private etlc_rms.Views.Audit.AuditLogsView auditLogsView;
-        private etlc_rms.Views.Shell.ModulePlaceholderView settingsPlaceholder;
+        private etlc_rms.Views.Settings.SettingsView settingsView;
 
         protected override void Dispose(bool disposing)
         {
@@ -73,17 +73,17 @@ namespace etlc_rms.Views.Shell
             this.pnlRight = new System.Windows.Forms.Panel();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.toastPanel = new etlc_rms.Controls.ToastPanel();
-            this.settingsPlaceholder = new etlc_rms.Views.Shell.ModulePlaceholderView();
+            this.settingsView = new etlc_rms.Views.Settings.SettingsView();
             this.auditLogsView = new etlc_rms.Views.Audit.AuditLogsView();
             this.usersView = new etlc_rms.Views.Users.UsersView();
-            this.reportsPlaceholder = new etlc_rms.Views.Shell.ModulePlaceholderView();
-            this.disbursementPlaceholder = new etlc_rms.Views.Shell.ModulePlaceholderView();
+            this.reportsView = new etlc_rms.Views.Reports.ReportsView();
+            this.disbursementView = new etlc_rms.Views.Disbursement.DisbursementView();
             this.purchasingView = new etlc_rms.Views.Purchasing.PurchasingView();
             this.inventoryView = new etlc_rms.Views.Inventory.InventoryView();
             this.productsView = new etlc_rms.Views.Inventory.ProductsView();
             this.crmView = new etlc_rms.Views.Crm.CrmView();
             this.posView = new etlc_rms.Views.Pos.PosView();
-            this.dashboardPlaceholder = new etlc_rms.Views.Shell.ModulePlaceholderView();
+            this.dashboardView = new etlc_rms.Views.Dashboard.DashboardView();
             this.pnlTopDivider = new System.Windows.Forms.Panel();
             this.pnlTopBar = new System.Windows.Forms.Panel();
             this.flpTopRight = new System.Windows.Forms.FlowLayoutPanel();
@@ -505,17 +505,17 @@ namespace etlc_rms.Views.Shell
             // 
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.pnlContent.Controls.Add(this.toastPanel);
-            this.pnlContent.Controls.Add(this.settingsPlaceholder);
+            this.pnlContent.Controls.Add(this.settingsView);
             this.pnlContent.Controls.Add(this.auditLogsView);
             this.pnlContent.Controls.Add(this.usersView);
-            this.pnlContent.Controls.Add(this.reportsPlaceholder);
-            this.pnlContent.Controls.Add(this.disbursementPlaceholder);
+            this.pnlContent.Controls.Add(this.reportsView);
+            this.pnlContent.Controls.Add(this.disbursementView);
             this.pnlContent.Controls.Add(this.purchasingView);
             this.pnlContent.Controls.Add(this.inventoryView);
             this.pnlContent.Controls.Add(this.productsView);
             this.pnlContent.Controls.Add(this.crmView);
             this.pnlContent.Controls.Add(this.posView);
-            this.pnlContent.Controls.Add(this.dashboardPlaceholder);
+            this.pnlContent.Controls.Add(this.dashboardView);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 61);
             this.pnlContent.Name = "pnlContent";
@@ -535,18 +535,16 @@ namespace etlc_rms.Views.Shell
             this.toastPanel.Tone = etlc_rms.Controls.ToastTone.Info;
             this.toastPanel.Visible = false;
             // 
-            // dashboardPlaceholder
+            // dashboardView
             // 
-            this.dashboardPlaceholder.DescriptionText = "Dashboard KPIs and charts will be delivered in Phase 7.";
-            this.dashboardPlaceholder.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dashboardPlaceholder.IconGlyph = "\uE80F";
-            this.dashboardPlaceholder.Location = new System.Drawing.Point(0, 0);
-            this.dashboardPlaceholder.Name = "dashboardPlaceholder";
-            this.dashboardPlaceholder.PageTitle = "Dashboard";
-            this.dashboardPlaceholder.Size = new System.Drawing.Size(1040, 659);
-            this.dashboardPlaceholder.Subtitle = "Store sales, stock alerts, and financial overview.";
-            this.dashboardPlaceholder.TabIndex = 0;
-            this.dashboardPlaceholder.Visible = false;
+            this.dashboardView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.dashboardView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dashboardView.Location = new System.Drawing.Point(0, 0);
+            this.dashboardView.Name = "dashboardView";
+            this.dashboardView.Padding = new System.Windows.Forms.Padding(24, 16, 24, 24);
+            this.dashboardView.Size = new System.Drawing.Size(1040, 659);
+            this.dashboardView.TabIndex = 0;
+            this.dashboardView.Visible = false;
             // 
             // posView
             // 
@@ -603,31 +601,27 @@ namespace etlc_rms.Views.Shell
             this.purchasingView.TabIndex = 4;
             this.purchasingView.Visible = false;
             // 
-            // disbursementPlaceholder
+            // disbursementView
             // 
-            this.disbursementPlaceholder.DescriptionText = "Supplier invoices, three-way matching, payments, and expenses will be delivered in Phase 6.";
-            this.disbursementPlaceholder.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.disbursementPlaceholder.IconGlyph = "\uE8C7";
-            this.disbursementPlaceholder.Location = new System.Drawing.Point(0, 0);
-            this.disbursementPlaceholder.Name = "disbursementPlaceholder";
-            this.disbursementPlaceholder.PageTitle = "Disbursement";
-            this.disbursementPlaceholder.Size = new System.Drawing.Size(1040, 659);
-            this.disbursementPlaceholder.Subtitle = "Track payables, payments, and operational expenses.";
-            this.disbursementPlaceholder.TabIndex = 5;
-            this.disbursementPlaceholder.Visible = false;
+            this.disbursementView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.disbursementView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.disbursementView.Location = new System.Drawing.Point(0, 0);
+            this.disbursementView.Name = "disbursementView";
+            this.disbursementView.Padding = new System.Windows.Forms.Padding(24, 16, 24, 24);
+            this.disbursementView.Size = new System.Drawing.Size(1040, 659);
+            this.disbursementView.TabIndex = 5;
+            this.disbursementView.Visible = false;
             // 
-            // reportsPlaceholder
+            // reportsView
             // 
-            this.reportsPlaceholder.DescriptionText = "Sales, inventory, financial, and operational reports with PDF/CSV export will be delivered in Phase 7.";
-            this.reportsPlaceholder.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.reportsPlaceholder.IconGlyph = "\uE9F9";
-            this.reportsPlaceholder.Location = new System.Drawing.Point(0, 0);
-            this.reportsPlaceholder.Name = "reportsPlaceholder";
-            this.reportsPlaceholder.PageTitle = "Reports";
-            this.reportsPlaceholder.Size = new System.Drawing.Size(1040, 659);
-            this.reportsPlaceholder.Subtitle = "Generate and export role-permitted reports.";
-            this.reportsPlaceholder.TabIndex = 6;
-            this.reportsPlaceholder.Visible = false;
+            this.reportsView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.reportsView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.reportsView.Location = new System.Drawing.Point(0, 0);
+            this.reportsView.Name = "reportsView";
+            this.reportsView.Padding = new System.Windows.Forms.Padding(24, 16, 24, 24);
+            this.reportsView.Size = new System.Drawing.Size(1040, 659);
+            this.reportsView.TabIndex = 6;
+            this.reportsView.Visible = false;
             // 
             // usersView
             // 
@@ -651,18 +645,16 @@ namespace etlc_rms.Views.Shell
             this.auditLogsView.TabIndex = 11;
             this.auditLogsView.Visible = false;
             // 
-            // settingsPlaceholder
+            // settingsView
             // 
-            this.settingsPlaceholder.DescriptionText = "Store profile, tax, loyalty, receipt, and cloud sync settings will be delivered in upcoming phases.";
-            this.settingsPlaceholder.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.settingsPlaceholder.IconGlyph = "\uE713";
-            this.settingsPlaceholder.Location = new System.Drawing.Point(0, 0);
-            this.settingsPlaceholder.Name = "settingsPlaceholder";
-            this.settingsPlaceholder.PageTitle = "Settings";
-            this.settingsPlaceholder.Size = new System.Drawing.Size(1040, 659);
-            this.settingsPlaceholder.Subtitle = "Configure store profile, tax, loyalty, printer, and sync.";
-            this.settingsPlaceholder.TabIndex = 8;
-            this.settingsPlaceholder.Visible = false;
+            this.settingsView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.settingsView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.settingsView.Location = new System.Drawing.Point(0, 0);
+            this.settingsView.Name = "settingsView";
+            this.settingsView.Padding = new System.Windows.Forms.Padding(24, 16, 24, 24);
+            this.settingsView.Size = new System.Drawing.Size(1040, 659);
+            this.settingsView.TabIndex = 8;
+            this.settingsView.Visible = false;
             // 
             // MainShellForm
             // 

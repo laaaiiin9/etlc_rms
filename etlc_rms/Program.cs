@@ -32,6 +32,9 @@ namespace etlc_rms
         private readonly PosApiService _posService;
         private readonly PurchasingApiService _purchasingService;
         private readonly SuppliersApiService _suppliersService;
+        private readonly DisbursementApiService _disbursementService;
+        private readonly ReportsApiService _reportsService;
+        private readonly SettingsApiService _settingsService;
         private readonly AuditApiService _auditService;
 
         public RmsApplicationContext()
@@ -45,6 +48,9 @@ namespace etlc_rms
             _posService = new PosApiService(_apiClient);
             _purchasingService = new PurchasingApiService(_apiClient);
             _suppliersService = new SuppliersApiService(_apiClient);
+            _disbursementService = new DisbursementApiService(_apiClient);
+            _reportsService = new ReportsApiService(_apiClient);
+            _settingsService = new SettingsApiService(_apiClient);
             _auditService = new AuditApiService(_apiClient);
 
             StartFlowAsync();
@@ -98,7 +104,7 @@ namespace etlc_rms
                 bool signedOut;
                 using (var shell = new MainShellForm())
                 {
-                    shell.Initialize(_session, _apiClient, _authService, _usersService, _inventoryService, _crmService, _posService, _purchasingService, _suppliersService, _auditService);
+                    shell.Initialize(_session, _apiClient, _authService, _usersService, _inventoryService, _crmService, _posService, _purchasingService, _suppliersService, _disbursementService, _reportsService, _settingsService, _auditService);
                     shell.ShowDialog();
                     signedOut = shell.SignedOut;
                 }
@@ -113,6 +119,23 @@ namespace etlc_rms
 
         private async Task<SetupStatusResponse> FetchSetupStatusWithRetryAsync()
         {
+            // Give the local API a brief grace period to finish booting when launched alongside WinForms
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                try
+                {
+                    return await _authService.GetSetupStatusAsync();
+                }
+                catch (ApiException ex)
+                {
+                    if (!ex.IsServiceUnavailable || attempt == 15)
+                    {
+                        break;
+                    }
+                    await Task.Delay(500);
+                }
+            }
+
             while (true)
             {
                 try
@@ -122,7 +145,7 @@ namespace etlc_rms
                 catch (ApiException ex)
                 {
                     var result = MessageBox.Show(
-                        ex.Message + "\n\nStart the local ETLC RMS API service (http://localhost:5080) and click Retry.",
+                        ex.Message + "\n\nMake sure the local ETLC RMS API service (http://localhost:5080) and SQL Server (.\\ETLCSQLSERVER) are running, then click Retry.",
                         "Local Service Unavailable",
                         MessageBoxButtons.RetryCancel,
                         MessageBoxIcon.Warning);

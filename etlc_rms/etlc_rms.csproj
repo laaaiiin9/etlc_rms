@@ -143,10 +143,13 @@
     <Compile Include="Services\AuditApiService.cs" />
     <Compile Include="Services\AuthApiService.cs" />
     <Compile Include="Services\CrmApiService.cs" />
+    <Compile Include="Services\DisbursementApiService.cs" />
     <Compile Include="Services\Http\ApiClient.cs" />
     <Compile Include="Services\InventoryApiService.cs" />
     <Compile Include="Services\PosApiService.cs" />
     <Compile Include="Services\PurchasingApiService.cs" />
+    <Compile Include="Services\ReportsApiService.cs" />
+    <Compile Include="Services\SettingsApiService.cs" />
     <Compile Include="Services\SuppliersApiService.cs" />
     <Compile Include="Services\UsersApiService.cs" />
     <Compile Include="Views\Audit\AuditLogsView.cs">
@@ -184,6 +187,36 @@
     </Compile>
     <Compile Include="Views\Crm\CustomerEditorDialog.Designer.cs">
       <DependentUpon>CustomerEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Dashboard\DashboardView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\DashboardView.Designer.cs">
+      <DependentUpon>DashboardView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Disbursement\DisbursementPaymentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Disbursement\DisbursementPaymentDialog.Designer.cs">
+      <DependentUpon>DisbursementPaymentDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Disbursement\DisbursementView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Disbursement\DisbursementView.Designer.cs">
+      <DependentUpon>DisbursementView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Disbursement\ExpenseEditorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Disbursement\ExpenseEditorDialog.Designer.cs">
+      <DependentUpon>ExpenseEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Disbursement\SupplierInvoiceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\Disbursement\SupplierInvoiceDialog.Designer.cs">
+      <DependentUpon>SupplierInvoiceDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\Inventory\CategoryEditorDialog.cs">
       <SubType>Form</SubType>
@@ -256,6 +289,18 @@
     </Compile>
     <Compile Include="Views\Purchasing\SupplierEditorDialog.Designer.cs">
       <DependentUpon>SupplierEditorDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Reports\ReportsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Reports\ReportsView.Designer.cs">
+      <DependentUpon>ReportsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Settings\SettingsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Settings\SettingsView.Designer.cs">
+      <DependentUpon>SettingsView.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\Shell\MainShellForm.cs">
       <SubType>Form</SubType>
@@ -334,6 +379,21 @@
     <EmbeddedResource Include="Views\Crm\CustomerEditorDialog.resx">
       <DependentUpon>CustomerEditorDialog.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Views\Dashboard\DashboardView.resx">
+      <DependentUpon>DashboardView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Disbursement\DisbursementPaymentDialog.resx">
+      <DependentUpon>DisbursementPaymentDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Disbursement\DisbursementView.resx">
+      <DependentUpon>DisbursementView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Disbursement\ExpenseEditorDialog.resx">
+      <DependentUpon>ExpenseEditorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Disbursement\SupplierInvoiceDialog.resx">
+      <DependentUpon>SupplierInvoiceDialog.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\Inventory\CategoryEditorDialog.resx">
       <DependentUpon>CategoryEditorDialog.cs</DependentUpon>
     </EmbeddedResource>
@@ -370,6 +430,12 @@
     <EmbeddedResource Include="Views\Purchasing\SupplierEditorDialog.resx">
       <DependentUpon>SupplierEditorDialog.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Views\Reports\ReportsView.resx">
+      <DependentUpon>ReportsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\Settings\SettingsView.resx">
+      <DependentUpon>SettingsView.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\Shell\MainShellForm.resx">
       <DependentUpon>MainShellForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -399,12 +465,6 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="app.manifest" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Views\Dashboard\" />
-    <Folder Include="Views\Disbursement\" />
-    <Folder Include="Views\Reports\" />
-    <Folder Include="Views\Settings\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

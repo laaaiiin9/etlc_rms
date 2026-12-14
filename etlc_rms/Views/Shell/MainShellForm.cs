@@ -22,6 +22,9 @@ namespace etlc_rms.Views.Shell
         private PosApiService _posService;
         private PurchasingApiService _purchasingService;
         private SuppliersApiService _suppliersService;
+        private DisbursementApiService _disbursementService;
+        private ReportsApiService _reportsService;
+        private SettingsApiService _settingsService;
         private AuditApiService _auditService;
         private readonly Navigator _navigator = new Navigator();
 
@@ -75,6 +78,9 @@ namespace etlc_rms.Views.Shell
             PosApiService posService,
             PurchasingApiService purchasingService,
             SuppliersApiService suppliersService,
+            DisbursementApiService disbursementService,
+            ReportsApiService reportsService,
+            SettingsApiService settingsService,
             AuditApiService auditService)
         {
             _session = session;
@@ -86,30 +92,37 @@ namespace etlc_rms.Views.Shell
             _posService = posService;
             _purchasingService = purchasingService;
             _suppliersService = suppliersService;
+            _disbursementService = disbursementService;
+            _reportsService = reportsService;
+            _settingsService = settingsService;
             _auditService = auditService;
 
             _apiClient.SessionExpired += ApiClient_SessionExpired;
             _navigator.Navigated += Navigator_Navigated;
 
+            dashboardView.Initialize(_reportsService, ShowToast);
             usersView.Initialize(_usersService, _session, ShowToast);
             productsView.Initialize(_inventoryService, _session, ShowToast);
             inventoryView.Initialize(_inventoryService, _session, ShowToast);
             crmView.Initialize(_crmService, _session, ShowToast);
             posView.Initialize(_posService, _inventoryService, _crmService, _session, ShowToast);
             purchasingView.Initialize(_purchasingService, _suppliersService, _inventoryService, _session, ShowToast);
+            disbursementView.Initialize(_disbursementService, _purchasingService, _suppliersService, _session, ShowToast);
+            reportsView.Initialize(_reportsService, _session, ShowToast);
+            settingsView.Initialize(_settingsService, _session, ShowToast);
             auditLogsView.Initialize(_auditService, ShowToast);
 
-            _navigator.Register("Dashboard", dashboardPlaceholder, btnNavDashboard);
+            _navigator.Register("Dashboard", dashboardView, btnNavDashboard);
             _navigator.Register("Pos", posView, btnNavPos);
             _navigator.Register("Crm", crmView, btnNavCrm);
             _navigator.Register("Products", productsView, btnNavProducts);
             _navigator.Register("Inventory", inventoryView, btnNavInventory);
             _navigator.Register("Purchasing", purchasingView, btnNavPurchasing);
-            _navigator.Register("Disbursement", disbursementPlaceholder, btnNavDisbursement);
-            _navigator.Register("Reports", reportsPlaceholder, btnNavReports);
+            _navigator.Register("Disbursement", disbursementView, btnNavDisbursement);
+            _navigator.Register("Reports", reportsView, btnNavReports);
             _navigator.Register("Users", usersView, btnNavUsers);
             _navigator.Register("AuditLogs", auditLogsView, btnNavAuditLogs);
-            _navigator.Register("Settings", settingsPlaceholder, btnNavSettings);
+            _navigator.Register("Settings", settingsView, btnNavSettings);
 
             ApplySessionHeader();
             ApplyRoleVisibility();
