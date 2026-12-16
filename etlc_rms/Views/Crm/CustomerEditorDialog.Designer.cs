@@ -74,9 +74,11 @@ namespace etlc_rms.Views.Crm
             // 
             // txtPhone
             // 
+            this.txtPhone.DigitsOnly = true;
             this.txtPhone.LabelText = "Phone";
             this.txtPhone.Location = new System.Drawing.Point(24, 174);
-            this.txtPhone.MaxLength = 32;
+            this.txtPhone.MaxLength = 10;
+            this.txtPhone.PrefixText = "+63";
             this.txtPhone.Size = new System.Drawing.Size(210, 78);
             this.txtPhone.TabIndex = 3;
             // 

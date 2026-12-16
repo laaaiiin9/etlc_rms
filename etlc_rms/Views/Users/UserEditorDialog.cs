@@ -35,7 +35,7 @@ namespace etlc_rms.Views.Users
                 txtUsername.ReadOnly = true;
                 txtFullName.InputText = _editingUser.FullName;
                 txtEmail.InputText = _editingUser.Email ?? string.Empty;
-                txtPhone.InputText = _editingUser.Phone ?? string.Empty;
+                txtPhone.SetPhPhone(_editingUser.Phone);
                 cmbRole.SelectedValue = _editingUser.RoleId;
                 txtPassword.Visible = false;
             }
@@ -64,6 +64,7 @@ namespace etlc_rms.Views.Users
             txtUsername.ClearError();
             txtFullName.ClearError();
             txtPassword.ClearError();
+            txtPhone.ClearError();
 
             bool valid = true;
             if (_editingUser == null && txtUsername.InputText.Trim().Length < 3)
@@ -88,6 +89,14 @@ namespace etlc_rms.Views.Users
                 valid = false;
             }
 
+            string formattedPhone;
+            string phoneError;
+            if (!txtPhone.TryGetPhPhone(out formattedPhone, out phoneError))
+            {
+                txtPhone.ErrorMessage = phoneError;
+                valid = false;
+            }
+
             if (!valid)
             {
                 return;
@@ -105,7 +114,7 @@ namespace etlc_rms.Views.Users
                         Username = txtUsername.InputText.Trim(),
                         FullName = txtFullName.InputText.Trim(),
                         Email = txtEmail.InputText.Trim(),
-                        Phone = txtPhone.InputText.Trim(),
+                        Phone = formattedPhone,
                         RoleId = roleId,
                         Password = txtPassword.InputText
                     });
@@ -116,7 +125,7 @@ namespace etlc_rms.Views.Users
                     {
                         FullName = txtFullName.InputText.Trim(),
                         Email = txtEmail.InputText.Trim(),
-                        Phone = txtPhone.InputText.Trim(),
+                        Phone = formattedPhone,
                         RoleId = roleId
                     });
                 }

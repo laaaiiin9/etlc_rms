@@ -28,7 +28,7 @@ namespace etlc_rms.Views.Crm
                 lblTitle.Text = "Edit Customer";
                 txtFirstName.InputText = _editing.FirstName;
                 txtLastName.InputText = _editing.LastName;
-                txtPhone.InputText = _editing.Phone ?? string.Empty;
+                txtPhone.SetPhPhone(_editing.Phone);
                 txtEmail.InputText = _editing.Email ?? string.Empty;
                 txtAddress.InputText = _editing.Address ?? string.Empty;
                 chkConsent.Checked = _editing.ContactConsent;
@@ -55,6 +55,7 @@ namespace etlc_rms.Views.Crm
             lblError.Visible = false;
             txtFirstName.ClearError();
             txtLastName.ClearError();
+            txtPhone.ClearError();
 
             bool valid = true;
             if (string.IsNullOrWhiteSpace(txtFirstName.InputText))
@@ -67,6 +68,13 @@ namespace etlc_rms.Views.Crm
                 txtLastName.ErrorMessage = "Last name is required.";
                 valid = false;
             }
+            string formattedPhone;
+            string phoneError;
+            if (!txtPhone.TryGetPhPhone(out formattedPhone, out phoneError))
+            {
+                txtPhone.ErrorMessage = phoneError;
+                valid = false;
+            }
             if (!valid) return;
 
             btnSave.Enabled = false;
@@ -77,7 +85,7 @@ namespace etlc_rms.Views.Crm
                 {
                     FirstName = txtFirstName.InputText.Trim(),
                     LastName = txtLastName.InputText.Trim(),
-                    Phone = txtPhone.InputText.Trim(),
+                    Phone = formattedPhone,
                     Email = txtEmail.InputText.Trim(),
                     Address = txtAddress.InputText.Trim(),
                     ContactConsent = chkConsent.Checked,

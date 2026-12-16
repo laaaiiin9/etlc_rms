@@ -114,9 +114,12 @@ namespace etlc_rms.Views.Settings
             this.txtAddress.Name = "txtAddress";
             this.txtAddress.Size = new System.Drawing.Size(700, 78);
             this.txtAddress.TabIndex = 2;
+            this.txtPhone.DigitsOnly = true;
             this.txtPhone.LabelText = "Phone";
             this.txtPhone.Location = new System.Drawing.Point(0, 168);
+            this.txtPhone.MaxLength = 10;
             this.txtPhone.Name = "txtPhone";
+            this.txtPhone.PrefixText = "+63";
             this.txtPhone.Size = new System.Drawing.Size(220, 78);
             this.txtPhone.TabIndex = 3;
             this.txtEmail.LabelText = "Email";

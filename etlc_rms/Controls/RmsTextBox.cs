@@ -12,6 +12,8 @@ namespace etlc_rms.Controls
         private bool _isFocused;
         private bool _isPassword;
         private bool _passwordVisible;
+        private bool _digitsOnly;
+        private string _prefixText = string.Empty;
         private string _errorMessage = string.Empty;
 
         public RmsTextBox()
@@ -86,6 +88,110 @@ namespace etlc_rms.Controls
             set { txtInput.ReadOnly = value; }
         }
 
+        [Category("ETLC RMS")]
+        [Description("Non-editable prefix text shown inside the left edge of the input box (e.g. +63).")]
+        [DefaultValue("")]
+        public string PrefixText
+        {
+            get { return _prefixText; }
+            set
+            {
+                _prefixText = value ?? string.Empty;
+                lblPrefix.Text = _prefixText;
+                lblPrefix.Visible = !string.IsNullOrEmpty(_prefixText);
+            }
+        }
+
+        [Category("ETLC RMS")]
+        [Description("When true, restricts typed input to numeric digits only.")]
+        [DefaultValue(false)]
+        public bool DigitsOnly
+        {
+            get { return _digitsOnly; }
+            set { _digitsOnly = value; }
+        }
+
+        public void SetPhPhone(string rawPhone)
+        {
+            if (string.IsNullOrWhiteSpace(rawPhone))
+            {
+                InputText = string.Empty;
+                return;
+            }
+
+            string digits = ExtractDigits(rawPhone);
+            if (digits.StartsWith("63") && digits.Length > 10)
+            {
+                digits = digits.Substring(2);
+            }
+            else if (digits.StartsWith("0") && digits.Length >= 10)
+            {
+                digits = digits.Substring(1);
+            }
+
+            if (digits.Length > 10)
+            {
+                digits = digits.Substring(0, 10);
+            }
+
+            InputText = digits;
+        }
+
+        public bool TryGetPhPhone(out string formattedPhone, out string errorMessage)
+        {
+            string digits = ExtractDigits(InputText);
+            if (string.IsNullOrEmpty(digits))
+            {
+                formattedPhone = string.Empty;
+                errorMessage = null;
+                return true;
+            }
+
+            if (digits.StartsWith("63") && digits.Length > 10)
+            {
+                digits = digits.Substring(2);
+            }
+            else if (digits.StartsWith("0") && digits.Length >= 10)
+            {
+                digits = digits.Substring(1);
+            }
+
+            if (digits.StartsWith("9"))
+            {
+                if (digits.Length != 10)
+                {
+                    formattedPhone = string.Empty;
+                    errorMessage = "Enter 10 digits after +63 (e.g. 9171234567).";
+                    return false;
+                }
+            }
+            else if (digits.Length < 9 || digits.Length > 10)
+            {
+                formattedPhone = string.Empty;
+                errorMessage = "Enter 9-10 digits after +63 (e.g. 9171234567).";
+                return false;
+            }
+
+            formattedPhone = "+63" + digits;
+            errorMessage = null;
+            return true;
+        }
+
+        private static string ExtractDigits(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return string.Empty;
+            var chars = new char[value.Length];
+            int count = 0;
+            for (int i = 0; i < value.Length; i++)
+            {
+                if (char.IsDigit(value[i]))
+                {
+                    chars[count++] = value[i];
+                }
+            }
+            return new string(chars, 0, count);
+        }
+
         [Browsable(false)]
         public TextBox InnerTextBox
         {
@@ -138,6 +244,14 @@ namespace etlc_rms.Controls
         {
             _isFocused = false;
             UpdateBorderColor();
+        }
+
+        private void txtInput_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (_digitsOnly && !char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
         }
 
         private void txtInput_TextChanged(object sender, EventArgs e)

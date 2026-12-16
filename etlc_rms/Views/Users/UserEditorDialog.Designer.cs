@@ -109,13 +109,15 @@ namespace etlc_rms.Views.Users
             // txtPhone
             // 
             this.txtPhone.BackColor = System.Drawing.Color.Transparent;
+            this.txtPhone.DigitsOnly = true;
             this.txtPhone.ErrorMessage = "";
             this.txtPhone.InputText = "";
             this.txtPhone.IsPassword = false;
             this.txtPhone.LabelText = "Phone (optional)";
             this.txtPhone.Location = new System.Drawing.Point(236, 256);
-            this.txtPhone.MaxLength = 32;
+            this.txtPhone.MaxLength = 10;
             this.txtPhone.Name = "txtPhone";
+            this.txtPhone.PrefixText = "+63";
             this.txtPhone.ReadOnly = false;
             this.txtPhone.Size = new System.Drawing.Size(200, 78);
             this.txtPhone.TabIndex = 5;

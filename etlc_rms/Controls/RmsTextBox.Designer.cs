@@ -5,6 +5,7 @@ namespace etlc_rms.Controls
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Label lblCaption;
         private etlc_rms.Controls.CardPanel pnlBorder;
+        private System.Windows.Forms.Label lblPrefix;
         private System.Windows.Forms.TextBox txtInput;
         private System.Windows.Forms.Button btnTogglePassword;
         private System.Windows.Forms.Label lblError;
@@ -22,6 +23,7 @@ namespace etlc_rms.Controls
         {
             this.lblCaption = new System.Windows.Forms.Label();
             this.pnlBorder = new etlc_rms.Controls.CardPanel();
+            this.lblPrefix = new System.Windows.Forms.Label();
             this.txtInput = new System.Windows.Forms.TextBox();
             this.btnTogglePassword = new System.Windows.Forms.Button();
             this.lblError = new System.Windows.Forms.Label();
@@ -47,6 +49,7 @@ namespace etlc_rms.Controls
             this.pnlBorder.BorderThickness = 1;
             this.pnlBorder.CardColor = System.Drawing.Color.White;
             this.pnlBorder.Controls.Add(this.txtInput);
+            this.pnlBorder.Controls.Add(this.lblPrefix);
             this.pnlBorder.Controls.Add(this.btnTogglePassword);
             this.pnlBorder.CornerRadius = 6;
             this.pnlBorder.Dock = System.Windows.Forms.DockStyle.Top;
@@ -55,6 +58,23 @@ namespace etlc_rms.Controls
             this.pnlBorder.Padding = new System.Windows.Forms.Padding(10, 8, 8, 8);
             this.pnlBorder.Size = new System.Drawing.Size(280, 38);
             this.pnlBorder.TabIndex = 1;
+            // 
+            // lblPrefix
+            // 
+            this.lblPrefix.AutoSize = true;
+            this.lblPrefix.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(239)))), ((int)(((byte)(240)))));
+            this.lblPrefix.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblPrefix.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPrefix.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(78)))), ((int)(((byte)(82)))));
+            this.lblPrefix.Location = new System.Drawing.Point(10, 8);
+            this.lblPrefix.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.lblPrefix.Name = "lblPrefix";
+            this.lblPrefix.Padding = new System.Windows.Forms.Padding(6, 2, 8, 2);
+            this.lblPrefix.Size = new System.Drawing.Size(42, 22);
+            this.lblPrefix.TabIndex = 2;
+            this.lblPrefix.Text = "";
+            this.lblPrefix.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblPrefix.Visible = false;
             // 
             // txtInput
             // 
@@ -68,6 +88,7 @@ namespace etlc_rms.Controls
             this.txtInput.Size = new System.Drawing.Size(230, 18);
             this.txtInput.TabIndex = 0;
             this.txtInput.TextChanged += new System.EventHandler(this.txtInput_TextChanged);
+            this.txtInput.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtInput_KeyPress);
             this.txtInput.Enter += new System.EventHandler(this.txtInput_Enter);
             this.txtInput.Leave += new System.EventHandler(this.txtInput_Leave);
             // 

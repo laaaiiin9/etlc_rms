@@ -47,7 +47,7 @@ namespace etlc_rms.Views.Settings
                 txtStoreName.InputText = s.StoreName ?? string.Empty;
                 txtBranchName.InputText = s.BranchName ?? string.Empty;
                 txtAddress.InputText = s.Address ?? string.Empty;
-                txtPhone.InputText = s.Phone ?? string.Empty;
+                txtPhone.SetPhPhone(s.Phone);
                 txtEmail.InputText = s.Email ?? string.Empty;
                 txtTaxId.InputText = s.TaxId ?? string.Empty;
                 numTaxRate.Value = Clamp(s.TaxRatePercent, numTaxRate.Minimum, numTaxRate.Maximum);
@@ -71,11 +71,21 @@ namespace etlc_rms.Views.Settings
         {
             if (_settingsService == null) return;
             txtStoreName.ClearError();
+            txtPhone.ClearError();
+            bool valid = true;
             if (string.IsNullOrWhiteSpace(txtStoreName.InputText))
             {
                 txtStoreName.ErrorMessage = "Store name is required.";
-                return;
+                valid = false;
             }
+            string formattedPhone;
+            string phoneError;
+            if (!txtPhone.TryGetPhPhone(out formattedPhone, out phoneError))
+            {
+                txtPhone.ErrorMessage = phoneError;
+                valid = false;
+            }
+            if (!valid) return;
 
             btnSave.Enabled = false;
             loadingOverlay.ShowLoading("Saving settings...");
@@ -86,7 +96,7 @@ namespace etlc_rms.Views.Settings
                     StoreName = txtStoreName.InputText.Trim(),
                     BranchName = txtBranchName.InputText.Trim(),
                     Address = txtAddress.InputText.Trim(),
-                    Phone = txtPhone.InputText.Trim(),
+                    Phone = formattedPhone,
                     Email = txtEmail.InputText.Trim(),
                     TaxId = txtTaxId.InputText.Trim(),
                     TaxRatePercent = numTaxRate.Value,

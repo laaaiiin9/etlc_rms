@@ -66,9 +66,12 @@ namespace etlc_rms.Views.Purchasing
             this.txtContact.Size = new System.Drawing.Size(432, 78);
             this.txtContact.TabIndex = 3;
             // txtPhone
+            this.txtPhone.DigitsOnly = true;
             this.txtPhone.LabelText = "Phone";
             this.txtPhone.Location = new System.Drawing.Point(24, 256);
+            this.txtPhone.MaxLength = 10;
             this.txtPhone.Name = "txtPhone";
+            this.txtPhone.PrefixText = "+63";
             this.txtPhone.Size = new System.Drawing.Size(210, 78);
             this.txtPhone.TabIndex = 4;
             // txtEmail

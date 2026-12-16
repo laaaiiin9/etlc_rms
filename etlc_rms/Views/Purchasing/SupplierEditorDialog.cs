@@ -28,7 +28,7 @@ namespace etlc_rms.Views.Purchasing
                 lblTitle.Text = "Edit Supplier #" + _editing.Id;
                 txtName.InputText = _editing.Name;
                 txtContact.InputText = _editing.ContactPerson ?? string.Empty;
-                txtPhone.InputText = _editing.Phone ?? string.Empty;
+                txtPhone.SetPhPhone(_editing.Phone);
                 txtEmail.InputText = _editing.Email ?? string.Empty;
                 numTerms.Value = _editing.PaymentTermsDays < 0 ? 0 : _editing.PaymentTermsDays;
             }
@@ -51,12 +51,22 @@ namespace etlc_rms.Views.Purchasing
 
             lblError.Visible = false;
             txtName.ClearError();
+            txtPhone.ClearError();
 
+            bool valid = true;
             if (string.IsNullOrWhiteSpace(txtName.InputText))
             {
                 txtName.ErrorMessage = "Supplier name is required.";
-                return;
+                valid = false;
             }
+            string formattedPhone;
+            string phoneError;
+            if (!txtPhone.TryGetPhPhone(out formattedPhone, out phoneError))
+            {
+                txtPhone.ErrorMessage = phoneError;
+                valid = false;
+            }
+            if (!valid) return;
 
             btnSave.Enabled = false;
             loadingOverlay.ShowLoading("Saving supplier...");
@@ -67,7 +77,7 @@ namespace etlc_rms.Views.Purchasing
                     SupplierCode = _editing != null ? _editing.SupplierCode : string.Empty,
                     Name = txtName.InputText.Trim(),
                     ContactPerson = txtContact.InputText.Trim(),
-                    Phone = txtPhone.InputText.Trim(),
+                    Phone = formattedPhone,
                     Email = txtEmail.InputText.Trim(),
                     PaymentTermsDays = (int)numTerms.Value,
                     IsActive = _editing != null ? (_editing.IsActive && !_editing.IsDeleted) : true
