@@ -139,11 +139,13 @@ namespace etlc_rms.Views.Inventory
                 {
                     continue;
                 }
+                decimal qtyBefore = m.QuantityAfter - m.QuantityDelta;
                 int idx = dgvMovements.Rows.Add(
                     m.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
                     m.ProductCode,
                     m.ProductName,
                     m.MovementType,
+                    qtyBefore.ToString("N0"),
                     (m.QuantityDelta >= 0 ? "+" : string.Empty) + m.QuantityDelta.ToString("N0"),
                     m.QuantityAfter.ToString("N0"),
                     m.UnitCost.ToString("N2"),
@@ -295,8 +297,9 @@ namespace etlc_rms.Views.Inventory
                 new KeyValuePair<string, string>("Product Code", m.ProductCode),
                 new KeyValuePair<string, string>("Product Name", m.ProductName),
                 new KeyValuePair<string, string>("Movement Type", m.MovementType),
-                new KeyValuePair<string, string>("Quantity Change", (m.QuantityDelta >= 0 ? "+" : string.Empty) + m.QuantityDelta.ToString("N0")),
-                new KeyValuePair<string, string>("Quantity After", m.QuantityAfter.ToString("N0")),
+                new KeyValuePair<string, string>("Before", (m.QuantityAfter - m.QuantityDelta).ToString("N0")),
+                new KeyValuePair<string, string>("Changes", (m.QuantityDelta >= 0 ? "+" : string.Empty) + m.QuantityDelta.ToString("N0")),
+                new KeyValuePair<string, string>("After", m.QuantityAfter.ToString("N0")),
                 new KeyValuePair<string, string>("Unit Cost", "₱" + m.UnitCost.ToString("N2")),
                 new KeyValuePair<string, string>("Reference", string.IsNullOrEmpty(m.ReferenceNumber) ? "-" : m.ReferenceNumber),
                 new KeyValuePair<string, string>("Notes", string.IsNullOrEmpty(m.Notes) ? "-" : m.Notes)

@@ -210,9 +210,12 @@ namespace etlc_rms.Views.Pos
                 subtotal += lineTotal;
                 int idx = dgvCart.Rows.Add(
                     item.ProductName,
-                    item.Quantity.ToString("0.###"),
+                    item.Quantity.ToString("N0"),
                     item.UnitPrice.ToString("N2"),
-                    lineTotal.ToString("N2"));
+                    lineTotal.ToString("N2"),
+                    "-",
+                    "+",
+                    "Remove");
                 dgvCart.Rows[idx].Tag = item;
             }
 
@@ -255,34 +258,37 @@ namespace etlc_rms.Views.Pos
             AddProductToCart(dgvProducts.SelectedRows[0].Tag as ProductDto);
         }
 
-        private void btnQtyPlus_Click(object sender, EventArgs e)
+        private void dgvCart_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvCart.SelectedRows.Count == 0) return;
-            var item = dgvCart.SelectedRows[0].Tag as CartItem;
-            if (item != null && item.Quantity + 1 <= item.MaxStock)
+            if (e.RowIndex < 0) return;
+            var item = dgvCart.Rows[e.RowIndex].Tag as CartItem;
+            if (item == null) return;
+
+            var colName = dgvCart.Columns[e.ColumnIndex].Name;
+            if (colName == "colCartPlus")
             {
+                if (item.Quantity + 1 > item.MaxStock)
+                {
+                    Notify("Not enough stock for " + item.ProductName + ".", ToastTone.Warning);
+                    return;
+                }
                 item.Quantity += 1;
                 _pendingIdempotencyKey = null;
                 RefreshCartGrid();
             }
-        }
-
-        private void btnQtyMinus_Click(object sender, EventArgs e)
-        {
-            if (dgvCart.SelectedRows.Count == 0) return;
-            var item = dgvCart.SelectedRows[0].Tag as CartItem;
-            if (item != null)
+            else if (colName == "colCartMinus")
             {
                 if (item.Quantity > 1) item.Quantity -= 1;
                 else _cart.Remove(item);
                 _pendingIdempotencyKey = null;
                 RefreshCartGrid();
             }
-        }
-
-        private void btnRemoveItem_Click(object sender, EventArgs e)
-        {
-            RemoveSelectedCartLine();
+            else if (colName == "colCartRemove")
+            {
+                _cart.Remove(item);
+                _pendingIdempotencyKey = null;
+                RefreshCartGrid();
+            }
         }
 
         private async void btnShiftAction_Click(object sender, EventArgs e)

@@ -18,7 +18,7 @@ public interface IPurchasingService
 {
     Task<PagedResult<PurchaseOrderDto>> GetOrdersAsync(PagedRequest request, string? status, CancellationToken cancellationToken);
     Task<PurchaseOrderDto> GetOrderByIdAsync(int id, CancellationToken cancellationToken);
-    Task<PurchaseOrderDto> CreateOrderAsync(SavePurchaseOrderRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken);
+    Task<PurchaseOrderDto> CreateOrderAsync(SavePurchaseOrderRequest request, int actorUserId, string actorUsername, bool autoApprove, CancellationToken cancellationToken);
     Task<PurchaseOrderDto> UpdateOrderAsync(int id, SavePurchaseOrderRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken);
     Task<PurchaseOrderDto> SubmitOrderAsync(int id, int actorUserId, string actorUsername, CancellationToken cancellationToken);
     Task<PurchaseOrderDto> ApproveOrderAsync(int id, int actorUserId, string actorUsername, bool isManager, CancellationToken cancellationToken);
@@ -97,7 +97,7 @@ public sealed class PurchasingService : IPurchasingService
         return MapOrder(po);
     }
 
-    public async Task<PurchaseOrderDto> CreateOrderAsync(SavePurchaseOrderRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken)
+    public async Task<PurchaseOrderDto> CreateOrderAsync(SavePurchaseOrderRequest request, int actorUserId, string actorUsername, bool autoApprove, CancellationToken cancellationToken)
     {
         ValidateOrderRequest(request);
 
@@ -116,6 +116,7 @@ public sealed class PurchasingService : IPurchasingService
 
         await using var tx = await _db.Database.BeginTransactionAsync(cancellationToken);
 
+        var now = DateTime.UtcNow;
         var orderNumber = await _docNumbers.NextNumberAsync("PurchaseOrder", "PO-", cancellationToken);
 
         var po = new PurchaseOrder
@@ -123,9 +124,13 @@ public sealed class PurchasingService : IPurchasingService
             OrderNumber = orderNumber,
             SupplierId = supplier.Id,
             Supplier = supplier,
-            OrderDateUtc = DateTime.UtcNow,
+            OrderDateUtc = now,
             ExpectedDeliveryDateUtc = request.ExpectedDeliveryDateUtc,
-            Status = PurchaseOrderStatus.Draft,
+            Status = autoApprove ? PurchaseOrderStatus.Approved : PurchaseOrderStatus.Draft,
+            SubmittedByUserId = autoApprove ? actorUserId : null,
+            SubmittedAtUtc = autoApprove ? now : null,
+            ApprovedByUserId = autoApprove ? actorUserId : null,
+            ApprovedAtUtc = autoApprove ? now : null,
             Notes = string.IsNullOrWhiteSpace(request.Notes) ? null : request.Notes.Trim(),
             CreatedBy = actorUserId
         };
@@ -154,7 +159,7 @@ public sealed class PurchasingService : IPurchasingService
         po.TotalAmount = subtotal;
 
         _db.PurchaseOrders.Add(po);
-        _audit.AddLog(actorUserId, actorUsername, "Purchasing.CreatePO", nameof(PurchaseOrder), po.Id, null, new { po.OrderNumber, Supplier = supplier.Name, po.TotalAmount });
+        _audit.AddLog(actorUserId, actorUsername, "Purchasing.CreatePO", nameof(PurchaseOrder), po.Id, null, new { po.OrderNumber, Supplier = supplier.Name, po.TotalAmount, Status = po.Status.ToString() });
 
         await _db.SaveChangesAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
@@ -610,6 +615,10 @@ public sealed class PurchasingService : IPurchasingService
         if (request is null) throw new ArgumentException("Request body is required.");
         if (request.SupplierId == 0) throw new ArgumentException("Supplier is required.");
         if (request.Lines is null || request.Lines.Count == 0) throw new ArgumentException("At least one order line is required.");
+        if (request.ExpectedDeliveryDateUtc.HasValue && request.ExpectedDeliveryDateUtc.Value.Date < DateTime.UtcNow.Date)
+        {
+            throw new ArgumentException("Expected delivery date cannot be in the past.");
+        }
         if (request.Lines.Any(l => l.OrderedQuantity <= 0 || l.UnitCost < 0))
         {
             throw new ArgumentException("Each line must have a positive quantity and non-negative unit cost.");

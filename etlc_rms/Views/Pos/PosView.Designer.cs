@@ -26,11 +26,10 @@ namespace etlc_rms.Views.Pos
         private System.Windows.Forms.DataGridViewTextBoxColumn colCartQty;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCartPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCartTotal;
+        private System.Windows.Forms.DataGridViewButtonColumn colCartMinus;
+        private System.Windows.Forms.DataGridViewButtonColumn colCartPlus;
+        private System.Windows.Forms.DataGridViewButtonColumn colCartRemove;
         private System.Windows.Forms.Panel pnlCartFooter;
-        private System.Windows.Forms.FlowLayoutPanel flpCartTools;
-        private etlc_rms.Controls.RmsButton btnQtyPlus;
-        private etlc_rms.Controls.RmsButton btnQtyMinus;
-        private etlc_rms.Controls.RmsButton btnRemoveItem;
         private System.Windows.Forms.Label lblSubtotal;
         private System.Windows.Forms.Label lblSubtotalValue;
         private System.Windows.Forms.Label lblTotal;
@@ -53,6 +52,8 @@ namespace etlc_rms.Views.Pos
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle rowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle numStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle qtyBtnStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle removeBtnStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlShiftBar = new System.Windows.Forms.Panel();
             this.btnShiftAction = new etlc_rms.Controls.RmsButton();
             this.lblExpectedCash = new System.Windows.Forms.Label();
@@ -73,6 +74,9 @@ namespace etlc_rms.Views.Pos
             this.colCartQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCartPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCartTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartMinus = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.colCartPlus = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.colCartRemove = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlCartFooter = new System.Windows.Forms.Panel();
             this.btnPay = new etlc_rms.Controls.RmsButton();
             this.btnHold = new etlc_rms.Controls.RmsButton();
@@ -80,10 +84,6 @@ namespace etlc_rms.Views.Pos
             this.lblTotal = new System.Windows.Forms.Label();
             this.lblSubtotalValue = new System.Windows.Forms.Label();
             this.lblSubtotal = new System.Windows.Forms.Label();
-            this.flpCartTools = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnQtyPlus = new etlc_rms.Controls.RmsButton();
-            this.btnQtyMinus = new etlc_rms.Controls.RmsButton();
-            this.btnRemoveItem = new etlc_rms.Controls.RmsButton();
             this.pnlCustomerBar = new System.Windows.Forms.Panel();
             this.cmbCustomer = new System.Windows.Forms.ComboBox();
             this.lblCustomer = new System.Windows.Forms.Label();
@@ -99,7 +99,6 @@ namespace etlc_rms.Views.Pos
             this.pnlRightCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
             this.pnlCartFooter.SuspendLayout();
-            this.flpCartTools.SuspendLayout();
             this.pnlCustomerBar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -114,6 +113,16 @@ namespace etlc_rms.Views.Pos
             rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(228)))), ((int)(((byte)(230)))));
             rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(33)))), ((int)(((byte)(37)))));
             numStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            qtyBtnStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            qtyBtnStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(239)))), ((int)(((byte)(240)))));
+            qtyBtnStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            qtyBtnStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(33)))), ((int)(((byte)(37)))));
+            qtyBtnStyle.Padding = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            removeBtnStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            removeBtnStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(234)))), ((int)(((byte)(232)))));
+            removeBtnStyle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            removeBtnStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(57)))), ((int)(((byte)(43)))));
+            removeBtnStyle.Padding = new System.Windows.Forms.Padding(2, 4, 2, 4);
             // 
             // pnlShiftBar
             // 
@@ -166,7 +175,7 @@ namespace etlc_rms.Views.Pos
             this.splitPos.Panel1.Controls.Add(this.pnlLeftCard);
             this.splitPos.Panel2.Controls.Add(this.pnlRightCard);
             this.splitPos.Size = new System.Drawing.Size(952, 570);
-            this.splitPos.SplitterDistance = 560;
+            this.splitPos.SplitterDistance = 500;
             this.splitPos.SplitterWidth = 12;
             this.splitPos.TabIndex = 1;
             // 
@@ -332,7 +341,10 @@ namespace etlc_rms.Views.Pos
             this.colCartItem,
             this.colCartQty,
             this.colCartPrice,
-            this.colCartTotal});
+            this.colCartTotal,
+            this.colCartMinus,
+            this.colCartPlus,
+            this.colCartRemove});
             this.dgvCart.DefaultCellStyle = rowStyle;
             this.dgvCart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvCart.EnableHeadersVisualStyles = false;
@@ -342,35 +354,69 @@ namespace etlc_rms.Views.Pos
             this.dgvCart.RowHeadersVisible = false;
             this.dgvCart.RowTemplate.Height = 40;
             this.dgvCart.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCart.Size = new System.Drawing.Size(348, 304);
+            this.dgvCart.Size = new System.Drawing.Size(408, 348);
             this.dgvCart.TabIndex = 1;
+            this.dgvCart.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCart_CellContentClick);
             // 
             // colCartItem
             // 
-            this.colCartItem.FillWeight = 44F;
+            this.colCartItem.FillWeight = 38F;
             this.colCartItem.HeaderText = "Item";
             this.colCartItem.Name = "colCartItem";
             // 
             // colCartQty
             // 
             this.colCartQty.DefaultCellStyle = numStyle;
-            this.colCartQty.FillWeight = 14F;
+            this.colCartQty.FillWeight = 12F;
             this.colCartQty.HeaderText = "Qty";
             this.colCartQty.Name = "colCartQty";
             // 
             // colCartPrice
             // 
             this.colCartPrice.DefaultCellStyle = numStyle;
-            this.colCartPrice.FillWeight = 20F;
+            this.colCartPrice.FillWeight = 22F;
             this.colCartPrice.HeaderText = "Price";
             this.colCartPrice.Name = "colCartPrice";
             // 
             // colCartTotal
             // 
             this.colCartTotal.DefaultCellStyle = numStyle;
-            this.colCartTotal.FillWeight = 22F;
+            this.colCartTotal.FillWeight = 28F;
             this.colCartTotal.HeaderText = "Total";
             this.colCartTotal.Name = "colCartTotal";
+            // 
+            // colCartMinus
+            // 
+            this.colCartMinus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colCartMinus.DefaultCellStyle = qtyBtnStyle;
+            this.colCartMinus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colCartMinus.HeaderText = "";
+            this.colCartMinus.Name = "colCartMinus";
+            this.colCartMinus.Text = "-";
+            this.colCartMinus.UseColumnTextForButtonValue = true;
+            this.colCartMinus.Width = 32;
+            // 
+            // colCartPlus
+            // 
+            this.colCartPlus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colCartPlus.DefaultCellStyle = qtyBtnStyle;
+            this.colCartPlus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colCartPlus.HeaderText = "";
+            this.colCartPlus.Name = "colCartPlus";
+            this.colCartPlus.Text = "+";
+            this.colCartPlus.UseColumnTextForButtonValue = true;
+            this.colCartPlus.Width = 32;
+            // 
+            // colCartRemove
+            // 
+            this.colCartRemove.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colCartRemove.DefaultCellStyle = removeBtnStyle;
+            this.colCartRemove.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colCartRemove.HeaderText = "Actions";
+            this.colCartRemove.Name = "colCartRemove";
+            this.colCartRemove.Text = "Remove";
+            this.colCartRemove.UseColumnTextForButtonValue = true;
+            this.colCartRemove.Width = 68;
             // 
             // pnlCartFooter
             // 
@@ -380,62 +426,16 @@ namespace etlc_rms.Views.Pos
             this.pnlCartFooter.Controls.Add(this.lblTotal);
             this.pnlCartFooter.Controls.Add(this.lblSubtotalValue);
             this.pnlCartFooter.Controls.Add(this.lblSubtotal);
-            this.pnlCartFooter.Controls.Add(this.flpCartTools);
             this.pnlCartFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlCartFooter.Location = new System.Drawing.Point(16, 376);
+            this.pnlCartFooter.Location = new System.Drawing.Point(16, 420);
             this.pnlCartFooter.Name = "pnlCartFooter";
-            this.pnlCartFooter.Size = new System.Drawing.Size(348, 178);
+            this.pnlCartFooter.Size = new System.Drawing.Size(408, 134);
             this.pnlCartFooter.TabIndex = 2;
-            // 
-            // flpCartTools
-            // 
-            this.flpCartTools.Controls.Add(this.btnQtyPlus);
-            this.flpCartTools.Controls.Add(this.btnQtyMinus);
-            this.flpCartTools.Controls.Add(this.btnRemoveItem);
-            this.flpCartTools.Dock = System.Windows.Forms.DockStyle.Top;
-            this.flpCartTools.Location = new System.Drawing.Point(0, 0);
-            this.flpCartTools.Name = "flpCartTools";
-            this.flpCartTools.Padding = new System.Windows.Forms.Padding(0, 6, 0, 6);
-            this.flpCartTools.Size = new System.Drawing.Size(348, 44);
-            this.flpCartTools.TabIndex = 0;
-            // 
-            // btnQtyPlus
-            // 
-            this.btnQtyPlus.CornerRadius = 6;
-            this.btnQtyPlus.Location = new System.Drawing.Point(3, 9);
-            this.btnQtyPlus.Name = "btnQtyPlus";
-            this.btnQtyPlus.Size = new System.Drawing.Size(44, 32);
-            this.btnQtyPlus.TabIndex = 0;
-            this.btnQtyPlus.Text = "+";
-            this.btnQtyPlus.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
-            this.btnQtyPlus.Click += new System.EventHandler(this.btnQtyPlus_Click);
-            // 
-            // btnQtyMinus
-            // 
-            this.btnQtyMinus.CornerRadius = 6;
-            this.btnQtyMinus.Location = new System.Drawing.Point(53, 9);
-            this.btnQtyMinus.Name = "btnQtyMinus";
-            this.btnQtyMinus.Size = new System.Drawing.Size(44, 32);
-            this.btnQtyMinus.TabIndex = 1;
-            this.btnQtyMinus.Text = "-";
-            this.btnQtyMinus.Variant = etlc_rms.Controls.RmsButtonVariant.Secondary;
-            this.btnQtyMinus.Click += new System.EventHandler(this.btnQtyMinus_Click);
-            // 
-            // btnRemoveItem
-            // 
-            this.btnRemoveItem.CornerRadius = 6;
-            this.btnRemoveItem.Location = new System.Drawing.Point(103, 9);
-            this.btnRemoveItem.Name = "btnRemoveItem";
-            this.btnRemoveItem.Size = new System.Drawing.Size(108, 32);
-            this.btnRemoveItem.TabIndex = 2;
-            this.btnRemoveItem.Text = "Remove (Del)";
-            this.btnRemoveItem.Variant = etlc_rms.Controls.RmsButtonVariant.Ghost;
-            this.btnRemoveItem.Click += new System.EventHandler(this.btnRemoveItem_Click);
             // 
             // lblSubtotal
             // 
             this.lblSubtotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblSubtotal.Location = new System.Drawing.Point(0, 52);
+            this.lblSubtotal.Location = new System.Drawing.Point(0, 10);
             this.lblSubtotal.Name = "lblSubtotal";
             this.lblSubtotal.Size = new System.Drawing.Size(140, 22);
             this.lblSubtotal.TabIndex = 1;
@@ -444,7 +444,7 @@ namespace etlc_rms.Views.Pos
             // lblSubtotalValue
             // 
             this.lblSubtotalValue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblSubtotalValue.Location = new System.Drawing.Point(188, 52);
+            this.lblSubtotalValue.Location = new System.Drawing.Point(248, 10);
             this.lblSubtotalValue.Name = "lblSubtotalValue";
             this.lblSubtotalValue.Size = new System.Drawing.Size(160, 22);
             this.lblSubtotalValue.TabIndex = 2;
@@ -455,7 +455,7 @@ namespace etlc_rms.Views.Pos
             // 
             this.lblTotal.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(33)))), ((int)(((byte)(37)))));
-            this.lblTotal.Location = new System.Drawing.Point(0, 80);
+            this.lblTotal.Location = new System.Drawing.Point(0, 38);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(120, 34);
             this.lblTotal.TabIndex = 3;
@@ -466,7 +466,7 @@ namespace etlc_rms.Views.Pos
             this.lblTotalValue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTotalValue.Font = new System.Drawing.Font("Segoe UI Semibold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(123)))), ((int)(((byte)(30)))), ((int)(((byte)(43)))));
-            this.lblTotalValue.Location = new System.Drawing.Point(148, 76);
+            this.lblTotalValue.Location = new System.Drawing.Point(208, 34);
             this.lblTotalValue.Name = "lblTotalValue";
             this.lblTotalValue.Size = new System.Drawing.Size(200, 38);
             this.lblTotalValue.TabIndex = 4;
@@ -481,7 +481,7 @@ namespace etlc_rms.Views.Pos
             this.btnHold.FlatAppearance.BorderSize = 0;
             this.btnHold.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHold.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHold.Location = new System.Drawing.Point(0, 126);
+            this.btnHold.Location = new System.Drawing.Point(0, 82);
             this.btnHold.Name = "btnHold";
             this.btnHold.Size = new System.Drawing.Size(112, 44);
             this.btnHold.TabIndex = 5;
@@ -499,9 +499,9 @@ namespace etlc_rms.Views.Pos
             this.btnPay.FlatAppearance.BorderSize = 0;
             this.btnPay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPay.Location = new System.Drawing.Point(122, 126);
+            this.btnPay.Location = new System.Drawing.Point(122, 82);
             this.btnPay.Name = "btnPay";
-            this.btnPay.Size = new System.Drawing.Size(226, 44);
+            this.btnPay.Size = new System.Drawing.Size(286, 44);
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "Pay";
             this.btnPay.UseVisualStyleBackColor = false;
@@ -541,7 +541,6 @@ namespace etlc_rms.Views.Pos
             this.pnlRightCard.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).EndInit();
             this.pnlCartFooter.ResumeLayout(false);
-            this.flpCartTools.ResumeLayout(false);
             this.pnlCustomerBar.ResumeLayout(false);
             this.ResumeLayout(false);
         }

@@ -34,6 +34,7 @@ namespace etlc_rms.Views.Purchasing
             cmbProduct.DisplayMember = "Name";
             cmbProduct.ValueMember = "Id";
 
+            dtpExpected.MinDate = DateTime.Today;
             dtpExpected.Value = DateTime.Today.AddDays(7);
             UpdateProductCost();
         }
@@ -118,6 +119,12 @@ namespace etlc_rms.Views.Purchasing
                 lblError.Visible = true;
                 return;
             }
+            if (dtpExpected.Value.Date < DateTime.Today)
+            {
+                lblError.Text = "Expected delivery date cannot be in the past.";
+                lblError.Visible = true;
+                return;
+            }
             if (_lines.Count == 0)
             {
                 lblError.Text = "Add at least one product line.";
@@ -132,7 +139,7 @@ namespace etlc_rms.Views.Purchasing
                 var req = new SavePurchaseOrderRequest
                 {
                     SupplierId = (int)cmbSupplier.SelectedValue,
-                    ExpectedDeliveryDateUtc = dtpExpected.Value.ToUniversalTime(),
+                    ExpectedDeliveryDateUtc = DateTime.SpecifyKind(dtpExpected.Value.Date, DateTimeKind.Utc),
                     Notes = txtNotes.InputText.Trim(),
                     Lines = _lines.Select(l => new PurchaseOrderLineRequest
                     {

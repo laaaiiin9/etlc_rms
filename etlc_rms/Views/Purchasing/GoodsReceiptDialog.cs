@@ -41,6 +41,30 @@ namespace etlc_rms.Views.Purchasing
             }
         }
 
+        private void dgvLines_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            var row = dgvLines.Rows[e.RowIndex];
+            var poLine = row.Tag as PurchaseOrderLineDto;
+            if (poLine == null) return;
+
+            if (e.ColumnIndex == 4 || e.ColumnIndex == 5)
+            {
+                decimal damaged = Math.Max(0m, ParseDecimal(row.Cells[4].Value));
+                decimal missing = Math.Max(0m, ParseDecimal(row.Cells[5].Value));
+                decimal accepted = Math.Max(0m, poLine.PendingQuantity - damaged - missing);
+
+                row.Cells[3].Value = accepted.ToString("0");
+                row.Cells[4].Value = damaged.ToString("0");
+                row.Cells[5].Value = missing.ToString("0");
+            }
+            else if (e.ColumnIndex == 3)
+            {
+                decimal accepted = Math.Max(0m, ParseDecimal(row.Cells[3].Value));
+                row.Cells[3].Value = accepted.ToString("0");
+            }
+        }
+
         private async void btnSave_Click(object sender, EventArgs e)
         {
             await SaveAsync();
