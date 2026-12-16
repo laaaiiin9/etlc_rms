@@ -77,17 +77,49 @@ namespace etlc_rms.Views.Users
 
             btnAddUser.Visible = canManageUsers;
             btnEditUser.Visible = canManageUsers;
-            btnToggleActive.Visible = canManageUsers;
-            btnArchiveUser.Visible = canManageUsers;
-            btnRestoreUser.Visible = canManageUsers;
+            btnToggleActive.Visible = false;
+            btnArchiveUser.Visible = false;
+            btnRestoreUser.Visible = false;
+            chkShowArchivedUsers.Visible = false;
             btnResetPassword.Visible = canManageUsers;
             btnSavePermissions.Visible = canManageRoles;
             clbPermissions.Enabled = canManageRoles;
+
+            if (canManageUsers)
+            {
+                UiHelpers.AttachInlineStatusToggle<UserDto>(
+                    dgvUsers,
+                    "colUserToggle",
+                    u => u.IsActive && !u.IsDeleted,
+                    u => u.FullName,
+                    async u =>
+                    {
+                        try
+                        {
+                            await _usersService.DeactivateUserAsync(u.Id);
+                            Notify("User deactivated.", ToastTone.Success);
+                            await LoadUsersPageAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    },
+                    async u =>
+                    {
+                        try
+                        {
+                            if (u.IsDeleted) await _usersService.RestoreUserAsync(u.Id);
+                            else await _usersService.ActivateUserAsync(u.Id);
+                            Notify("User activated.", ToastTone.Success);
+                            await LoadUsersPageAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    });
+            }
         }
 
         private async Task LoadUsersPageAsync()
         {
-            var result = await _usersService.GetUsersAsync(_currentPage, _pageSize, _search, chkShowArchivedUsers.Checked);
+            bool includeArchived = cmbUserStatusFilter.SelectedIndex != 1;
+            var result = await _usersService.GetUsersAsync(_currentPage, _pageSize, _search, includeArchived);
             _users = result.Items ?? new List<UserDto>();
 
             if (cmbUserStatusFilter.SelectedIndex == 1)
@@ -96,7 +128,7 @@ namespace etlc_rms.Views.Users
             }
             else if (cmbUserStatusFilter.SelectedIndex == 2)
             {
-                _users = _users.Where(u => !u.IsActive && !u.IsDeleted).ToList();
+                _users = _users.Where(u => !u.IsActive || u.IsDeleted).ToList();
             }
 
             dgvUsers.Rows.Clear();

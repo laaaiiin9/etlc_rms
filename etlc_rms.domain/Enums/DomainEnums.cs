@@ -86,3 +86,35 @@ public enum SyncOperation
     Update = 2,
     Delete = 3
 }
+
+public enum CustomerTicketType
+{
+    Inquiry = 1,
+    Complaint = 2,
+    Feedback = 3
+}
+
+public enum CustomerTicketStatus
+{
+    Open = 1,
+    InProgress = 2,
+    Resolved = 3,
+    Closed = 4
+}
+
+public enum WarrantyStatus
+{
+    Active = 1,
+    Claimed = 2,
+    Expired = 3,
+    Voided = 4
+}
+
+public enum InstallmentPlanStatus
+{
+    Active = 1,
+    Completed = 2,
+    Overdue = 3,
+    Defaulted = 4,
+    Cancelled = 5
+}

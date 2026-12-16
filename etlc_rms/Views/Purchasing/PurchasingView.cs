@@ -89,8 +89,37 @@ namespace etlc_rms.Views.Purchasing
             btnReceiveGoods.Visible = canReceive;
             btnAddSupplier.Visible = canManageSuppliers;
             btnEditSupplier.Visible = canManageSuppliers;
-            btnArchiveSupplier.Visible = canManageSuppliers;
-            btnRestoreSupplier.Visible = canManageSuppliers;
+            btnArchiveSupplier.Visible = false;
+            btnRestoreSupplier.Visible = false;
+
+            if (canManageSuppliers)
+            {
+                UiHelpers.AttachInlineStatusToggle<SupplierDto>(
+                    dgvSuppliers,
+                    "colSupToggle",
+                    sup => sup.IsActive && !sup.IsDeleted,
+                    sup => sup.Name,
+                    async sup =>
+                    {
+                        try
+                        {
+                            await _suppliersService.ArchiveSupplierAsync(sup.Id);
+                            Notify("Supplier deactivated.", ToastTone.Success);
+                            await LoadSuppliersAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    },
+                    async sup =>
+                    {
+                        try
+                        {
+                            await _suppliersService.RestoreSupplierAsync(sup.Id);
+                            Notify("Supplier activated.", ToastTone.Success);
+                            await LoadSuppliersAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    });
+            }
         }
 
         private async Task LoadOrdersAsync()

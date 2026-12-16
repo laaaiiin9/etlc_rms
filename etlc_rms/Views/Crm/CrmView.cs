@@ -57,6 +57,7 @@ namespace etlc_rms.Views.Crm
                 {
                     await LoadPromotionsAsync();
                 }
+                await LoadExtendedTabsAsync();
             }
             catch (ApiException ex)
             {
@@ -72,19 +73,21 @@ namespace etlc_rms.Views.Crm
         {
             btnAddCustomer.Visible = _session != null && _session.HasPermission(Permissions.Customers.Create);
             btnEditCustomer.Visible = _session != null && _session.HasPermission(Permissions.Customers.Manage);
-            btnArchiveCustomer.Visible = _session != null && _session.HasPermission(Permissions.Customers.Manage);
-            btnRestoreCustomer.Visible = _session != null && _session.HasPermission(Permissions.Customers.Manage);
+            btnArchiveCustomer.Visible = false;
+            btnRestoreCustomer.Visible = false;
+            chkShowArchivedCustomers.Visible = false;
             btnAdjustPoints.Visible = _session != null && _session.HasPermission(Permissions.Loyalty.Adjust);
         }
 
         private async Task LoadCustomersAsync()
         {
             bool activeOnly = cmbCustStatusFilter.SelectedIndex == 1;
-            var result = await _crmService.GetCustomersAsync(_page, _pageSize, _search, activeOnly, chkShowArchivedCustomers.Checked);
+            bool includeArchived = !activeOnly;
+            var result = await _crmService.GetCustomersAsync(_page, _pageSize, _search, activeOnly, includeArchived);
             var items = result.Items ?? new List<CustomerDto>();
             if (cmbCustStatusFilter.SelectedIndex == 2)
             {
-                items = items.Where(c => !c.IsActive && !c.IsDeleted).ToList();
+                items = items.Where(c => !c.IsActive || c.IsDeleted).ToList();
             }
 
             dgvCustomers.Rows.Clear();

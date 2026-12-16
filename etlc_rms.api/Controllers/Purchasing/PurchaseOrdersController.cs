@@ -48,8 +48,12 @@ public sealed class PurchaseOrdersController : ControllerBase
         [FromBody] SavePurchaseOrderRequest request,
         CancellationToken cancellationToken)
     {
-        var result = await _purchasing.CreateOrderAsync(request, GetActorId(), GetActorName(), cancellationToken);
-        return Ok(ApiResponse<PurchaseOrderDto>.Ok(result, "Purchase order created."));
+        var isManager = User.IsInRole(Roles.Manager);
+        var result = await _purchasing.CreateOrderAsync(request, GetActorId(), GetActorName(), isManager, cancellationToken);
+        var message = isManager
+            ? "Purchase order created and automatically approved."
+            : "Purchase order created.";
+        return Ok(ApiResponse<PurchaseOrderDto>.Ok(result, message));
     }
 
     [HttpPut("{id:int}")]

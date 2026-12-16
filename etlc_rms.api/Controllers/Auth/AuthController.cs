@@ -24,8 +24,15 @@ public sealed class AuthController : ControllerBase
         [FromBody] LoginRequest request,
         CancellationToken cancellationToken)
     {
-        var result = await _authService.LoginAsync(request, cancellationToken);
-        return Ok(ApiResponse<LoginResponse>.Ok(result, "Signed in successfully."));
+        try
+        {
+            var result = await _authService.LoginAsync(request, cancellationToken);
+            return Ok(ApiResponse<LoginResponse>.Ok(result, "Signed in successfully."));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(ApiResponse<LoginResponse>.Fail(ex.Message));
+        }
     }
 
     [HttpPost("refresh")]
@@ -34,8 +41,15 @@ public sealed class AuthController : ControllerBase
         [FromBody] RefreshTokenRequest request,
         CancellationToken cancellationToken)
     {
-        var result = await _authService.RefreshAsync(request, cancellationToken);
-        return Ok(ApiResponse<LoginResponse>.Ok(result));
+        try
+        {
+            var result = await _authService.RefreshAsync(request, cancellationToken);
+            return Ok(ApiResponse<LoginResponse>.Ok(result));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(ApiResponse<LoginResponse>.Fail(ex.Message));
+        }
     }
 
     [HttpPost("logout")]

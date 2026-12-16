@@ -8,6 +8,7 @@ using etlc_rms.Controls;
 using etlc_rms.Services;
 using etlc_rms.Services.Http;
 using etlc_rms.Views.Auth;
+using etlc_rms.Views.Warranties;
 
 namespace etlc_rms.Views.Shell
 {
@@ -26,6 +27,8 @@ namespace etlc_rms.Views.Shell
         private ReportsApiService _reportsService;
         private SettingsApiService _settingsService;
         private AuditApiService _auditService;
+        private WarrantiesView _warrantiesView;
+        private SidebarButton _btnNavWarranties;
         private readonly Navigator _navigator = new Navigator();
 
         private bool _sidebarCollapsed;
@@ -105,6 +108,10 @@ namespace etlc_rms.Views.Shell
             productsView.Initialize(_inventoryService, _session, ShowToast);
             inventoryView.Initialize(_inventoryService, _session, ShowToast);
             crmView.Initialize(_crmService, _session, ShowToast);
+            crmView.SetInventoryService(_inventoryService);
+
+            EnsureWarrantiesModule();
+            _warrantiesView.Initialize(_crmService, _inventoryService, ShowToast);
             posView.Initialize(_posService, _inventoryService, _crmService, _session, ShowToast);
             purchasingView.Initialize(_purchasingService, _suppliersService, _inventoryService, _session, ShowToast);
             disbursementView.Initialize(_disbursementService, _purchasingService, _suppliersService, _session, ShowToast);
@@ -115,6 +122,7 @@ namespace etlc_rms.Views.Shell
             _navigator.Register("Dashboard", dashboardView, btnNavDashboard);
             _navigator.Register("Pos", posView, btnNavPos);
             _navigator.Register("Crm", crmView, btnNavCrm);
+            _navigator.Register("Warranties", _warrantiesView, _btnNavWarranties);
             _navigator.Register("Products", productsView, btnNavProducts);
             _navigator.Register("Inventory", inventoryView, btnNavInventory);
             _navigator.Register("Purchasing", purchasingView, btnNavPurchasing);
@@ -195,7 +203,10 @@ namespace etlc_rms.Views.Shell
             btnNavInventory.Visible = _session.HasAnyPermission(Permissions.Products.View, Permissions.StockAdjustments.View);
             btnNavPurchasing.Visible = _session.HasAnyPermission(Permissions.Suppliers.View, Permissions.PurchaseOrders.View, Permissions.GoodsReceipts.View);
             btnNavDisbursement.Visible = _session.HasAnyPermission(Permissions.Invoices.View, Permissions.Disbursements.View, Permissions.Expenses.View);
-            btnNavReports.Visible = _session.HasAnyPermission(
+            bool isManagerOrSupervisor = _session.CurrentUser != null
+                && (string.Equals(_session.CurrentUser.RoleName, "Manager", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(_session.CurrentUser.RoleName, "Supervisor", StringComparison.OrdinalIgnoreCase));
+            btnNavReports.Visible = isManagerOrSupervisor && _session.HasAnyPermission(
                 Permissions.Reports.Sales,
                 Permissions.Reports.OwnSales,
                 Permissions.Reports.Inventory,
@@ -207,6 +218,43 @@ namespace etlc_rms.Views.Shell
                 && _session.CurrentUser != null
                 && string.Equals(_session.CurrentUser.RoleName, "Manager", StringComparison.OrdinalIgnoreCase);
             btnNavSettings.Visible = _session.HasAnyPermission(Permissions.Settings.View, Permissions.Sync.View);
+            if (_btnNavWarranties != null)
+            {
+                _btnNavWarranties.Visible = _session.HasPermission(Permissions.Customers.View);
+            }
+        }
+
+        private void EnsureWarrantiesModule()
+        {
+            if (_warrantiesView != null)
+            {
+                return;
+            }
+
+            _warrantiesView = new WarrantiesView
+            {
+                Dock = DockStyle.Fill,
+                Visible = false
+            };
+            pnlContent.Controls.Add(_warrantiesView);
+
+            _btnNavWarranties = new SidebarButton
+            {
+                Text = "Warranties",
+                IconGlyph = "\uE730",
+                Dock = DockStyle.Top,
+                Height = 44,
+                AccessibleName = "Warranties"
+            };
+            _btnNavWarranties.Click += async (s, e) => await _navigator.NavigateAsync("Warranties");
+
+            if (btnNavCrm != null && btnNavCrm.Parent != null)
+            {
+                var parent = btnNavCrm.Parent;
+                int crmIdx = parent.Controls.GetChildIndex(btnNavCrm);
+                parent.Controls.Add(_btnNavWarranties);
+                parent.Controls.SetChildIndex(_btnNavWarranties, crmIdx);
+            }
         }
 
         private async Task NavigateToFirstPermittedModuleAsync()

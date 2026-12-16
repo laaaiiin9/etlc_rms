@@ -49,11 +49,12 @@ namespace etlc_rms.Controls
             // lblTitle
             // 
             this.lblTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.AutoEllipsis = true;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
             this.lblTitle.Location = new System.Drawing.Point(16, 16);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(166, 20);
+            this.lblTitle.Size = new System.Drawing.Size(164, 22);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Total Sales";
             // 
@@ -73,22 +74,24 @@ namespace etlc_rms.Controls
             // lblValue
             // 
             this.lblValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblValue.AutoEllipsis = true;
             this.lblValue.Font = new System.Drawing.Font("Segoe UI Semibold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(33)))), ((int)(((byte)(37)))));
-            this.lblValue.Location = new System.Drawing.Point(16, 44);
+            this.lblValue.Location = new System.Drawing.Point(16, 46);
             this.lblValue.Name = "lblValue";
-            this.lblValue.Size = new System.Drawing.Size(208, 34);
+            this.lblValue.Size = new System.Drawing.Size(208, 36);
             this.lblValue.TabIndex = 2;
             this.lblValue.Text = "₱0.00";
             // 
             // lblChange
             // 
-            this.lblChange.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblChange.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblChange.AutoEllipsis = true;
             this.lblChange.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChange.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(99)))), ((int)(((byte)(102)))));
-            this.lblChange.Location = new System.Drawing.Point(16, 86);
+            this.lblChange.Location = new System.Drawing.Point(16, 88);
             this.lblChange.Name = "lblChange";
-            this.lblChange.Size = new System.Drawing.Size(208, 20);
+            this.lblChange.Size = new System.Drawing.Size(208, 22);
             this.lblChange.TabIndex = 3;
             this.lblChange.Text = "vs previous period";
             // 
@@ -98,9 +101,9 @@ namespace etlc_rms.Controls
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.pnlCard);
-            this.MinimumSize = new System.Drawing.Size(200, 112);
+            this.MinimumSize = new System.Drawing.Size(200, 124);
             this.Name = "KpiCard";
-            this.Size = new System.Drawing.Size(240, 120);
+            this.Size = new System.Drawing.Size(240, 124);
             this.pnlCard.ResumeLayout(false);
             this.ResumeLayout(false);
         }

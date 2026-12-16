@@ -31,7 +31,7 @@ namespace etlc_rms.Views.Inventory
         {
             InitializeComponent();
             UiHelpers.ConfigureGridDefaults(dgvProducts);
-            cmbProdStatusFilter.SelectedIndex = 0; // Active
+            cmbProdStatusFilter.SelectedIndex = cmbProdStatusFilter.Items.Count > 2 ? 2 : 0; // All Status
         }
 
         public string PageTitle
@@ -76,8 +76,37 @@ namespace etlc_rms.Views.Inventory
 
             btnAddProduct.Visible = canManageProducts;
             btnEditProduct.Visible = canManageProducts;
-            btnArchiveProduct.Visible = canManageProducts;
-            btnRestoreProduct.Visible = canManageProducts;
+            btnArchiveProduct.Visible = false;
+            btnRestoreProduct.Visible = false;
+
+            if (canManageProducts)
+            {
+                UiHelpers.AttachInlineStatusToggle<ProductDto>(
+                    dgvProducts,
+                    "colProdToggle",
+                    p => p.IsActive && !p.IsDeleted,
+                    p => p.Name,
+                    async p =>
+                    {
+                        try
+                        {
+                            await _inventoryService.ArchiveProductAsync(p.Id);
+                            Notify("Product deactivated.", ToastTone.Success);
+                            await LoadProductsAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    },
+                    async p =>
+                    {
+                        try
+                        {
+                            await _inventoryService.RestoreProductAsync(p.Id);
+                            Notify("Product activated.", ToastTone.Success);
+                            await LoadProductsAsync();
+                        }
+                        catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    });
+            }
         }
 
         private async Task LoadSectionsAsync()
@@ -116,14 +145,16 @@ namespace etlc_rms.Views.Inventory
             var selSec = cmbFilterCategory.SelectedItem as CategoryDto;
             if (selSec != null && selSec.Id > 0) sectionId = selSec.Id;
 
-            bool activeOnly = cmbProdStatusFilter.SelectedIndex == 0;
-            bool includeArchived = cmbProdStatusFilter.SelectedIndex != 0;
+            string statusSel = (cmbProdStatusFilter.SelectedItem ?? string.Empty).ToString();
+            bool activeOnly = string.Equals(statusSel, "Active", StringComparison.OrdinalIgnoreCase);
+            bool inactiveOnly = string.Equals(statusSel, "Inactive", StringComparison.OrdinalIgnoreCase);
+            bool includeArchived = !activeOnly;
 
             var result = await _inventoryService.GetProductsAsync(
                 _prodPage, _prodPageSize, _prodSearch, sectionId, null, activeOnly, includeArchived);
             _products = result.Items ?? new List<ProductDto>();
 
-            if (cmbProdStatusFilter.SelectedIndex == 1)
+            if (inactiveOnly)
             {
                 _products = _products.Where(p => p.IsDeleted || !p.IsActive).ToList();
             }

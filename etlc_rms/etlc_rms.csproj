@@ -151,6 +151,7 @@
     <Compile Include="Services\ReportsApiService.cs" />
     <Compile Include="Services\SettingsApiService.cs" />
     <Compile Include="Services\SuppliersApiService.cs" />
+    <Compile Include="Services\SyncApiService.cs" />
     <Compile Include="Services\UsersApiService.cs" />
     <Compile Include="Views\Audit\AuditLogsView.cs">
       <SubType>UserControl</SubType>
@@ -178,6 +179,9 @@
     </Compile>
     <Compile Include="Views\Crm\CrmView.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\Crm\CrmView.ExtendedTabs.cs">
+      <DependentUpon>CrmView.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\Crm\CrmView.Designer.cs">
       <DependentUpon>CrmView.cs</DependentUpon>
@@ -325,6 +329,9 @@
     </Compile>
     <Compile Include="Views\Users\UsersView.Designer.cs">
       <DependentUpon>UsersView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Warranties\WarrantiesView.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <EmbeddedResource Include="Controls\EmptyState.resx">
       <DependentUpon>EmptyState.cs</DependentUpon>

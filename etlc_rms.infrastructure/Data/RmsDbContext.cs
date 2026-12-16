@@ -32,6 +32,10 @@ public class RmsDbContext : DbContext
     public DbSet<LoyaltyAccount> LoyaltyAccounts => Set<LoyaltyAccount>();
     public DbSet<LoyaltyTransaction> LoyaltyTransactions => Set<LoyaltyTransaction>();
     public DbSet<Promotion> Promotions => Set<Promotion>();
+    public DbSet<CustomerTicket> CustomerTickets => Set<CustomerTicket>();
+    public DbSet<WarrantyRecord> WarrantyRecords => Set<WarrantyRecord>();
+    public DbSet<InstallmentPlan> InstallmentPlans => Set<InstallmentPlan>();
+    public DbSet<InstallmentPayment> InstallmentPayments => Set<InstallmentPayment>();
 
     // Inventory
     public DbSet<Category> Categories => Set<Category>();

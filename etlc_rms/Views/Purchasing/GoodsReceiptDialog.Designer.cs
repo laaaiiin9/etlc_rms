@@ -81,6 +81,7 @@ namespace etlc_rms.Views.Purchasing
             this.dgvLines.RowHeadersVisible = false;
             this.dgvLines.Size = new System.Drawing.Size(672, 240);
             this.dgvLines.TabIndex = 4;
+            this.dgvLines.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLines_CellEndEdit);
             this.colGrProd.FillWeight = 34F; this.colGrProd.HeaderText = "Product"; this.colGrProd.Name = "colGrProd"; this.colGrProd.ReadOnly = true;
             this.colGrOrdered.FillWeight = 13F; this.colGrOrdered.HeaderText = "Ordered"; this.colGrOrdered.Name = "colGrOrdered"; this.colGrOrdered.ReadOnly = true;
             this.colGrPrev.FillWeight = 13F; this.colGrPrev.HeaderText = "Prev Recv"; this.colGrPrev.Name = "colGrPrev"; this.colGrPrev.ReadOnly = true;

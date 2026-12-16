@@ -10,6 +10,7 @@ namespace etlc_rms.api.Controllers.Reports;
 
 [ApiController]
 [Route("api/reports")]
+[Authorize(Roles = "Manager,Supervisor")]
 public sealed class ReportsController : ControllerBase
 {
     private readonly IReportsService _reports;

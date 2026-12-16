@@ -76,5 +76,72 @@ namespace etlc_rms.Services
             var resp = await _client.PostAsync<PromotionDto>("api/crm/promotions", request);
             return resp.Data;
         }
+
+        public async Task<List<CustomerTicketDto>> GetTicketsAsync(string search = null, string status = null)
+        {
+            string url = string.Format("api/crm/tickets?search={0}&status={1}",
+                Uri.EscapeDataString(search ?? string.Empty),
+                Uri.EscapeDataString(status ?? string.Empty));
+            var resp = await _client.GetAsync<List<CustomerTicketDto>>(url);
+            return resp.Data ?? new List<CustomerTicketDto>();
+        }
+
+        public async Task<CustomerTicketDto> CreateTicketAsync(CreateCustomerTicketRequest request)
+        {
+            var resp = await _client.PostAsync<CustomerTicketDto>("api/crm/tickets", request);
+            return resp.Data;
+        }
+
+        public async Task<CustomerTicketDto> UpdateTicketStatusAsync(int id, string status, string resolutionNotes)
+        {
+            var resp = await _client.PutAsync<CustomerTicketDto>(
+                "api/crm/tickets/" + id + "/status",
+                new UpdateCustomerTicketStatusRequest { Status = status, ResolutionNotes = resolutionNotes });
+            return resp.Data;
+        }
+
+        public async Task<List<WarrantyRecordDto>> GetWarrantiesAsync(string search = null, string status = null)
+        {
+            string url = string.Format("api/crm/warranties?search={0}&status={1}",
+                Uri.EscapeDataString(search ?? string.Empty),
+                Uri.EscapeDataString(status ?? string.Empty));
+            var resp = await _client.GetAsync<List<WarrantyRecordDto>>(url);
+            return resp.Data ?? new List<WarrantyRecordDto>();
+        }
+
+        public async Task<WarrantyRecordDto> CreateWarrantyAsync(CreateWarrantyRecordRequest request)
+        {
+            var resp = await _client.PostAsync<WarrantyRecordDto>("api/crm/warranties", request);
+            return resp.Data;
+        }
+
+        public async Task<WarrantyRecordDto> UpdateWarrantyStatusAsync(int id, string status, string claimNotes)
+        {
+            var resp = await _client.PutAsync<WarrantyRecordDto>(
+                "api/crm/warranties/" + id + "/status",
+                new UpdateWarrantyStatusRequest { Status = status, ClaimNotes = claimNotes });
+            return resp.Data;
+        }
+
+        public async Task<List<InstallmentPlanDto>> GetInstallmentPlansAsync(string search = null, string status = null)
+        {
+            string url = string.Format("api/crm/installments?search={0}&status={1}",
+                Uri.EscapeDataString(search ?? string.Empty),
+                Uri.EscapeDataString(status ?? string.Empty));
+            var resp = await _client.GetAsync<List<InstallmentPlanDto>>(url);
+            return resp.Data ?? new List<InstallmentPlanDto>();
+        }
+
+        public async Task<InstallmentPlanDto> CreateInstallmentPlanAsync(CreateInstallmentPlanRequest request)
+        {
+            var resp = await _client.PostAsync<InstallmentPlanDto>("api/crm/installments", request);
+            return resp.Data;
+        }
+
+        public async Task<InstallmentPlanDto> RecordInstallmentPaymentAsync(int planId, RecordInstallmentPaymentRequest request)
+        {
+            var resp = await _client.PostAsync<InstallmentPlanDto>("api/crm/installments/" + planId + "/payments", request);
+            return resp.Data;
+        }
     }
 }

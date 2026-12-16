@@ -29,6 +29,7 @@ namespace etlc_rms.Views.Inventory
         private System.Windows.Forms.DataGridViewTextBoxColumn colMCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMProd;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMBefore;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMDelta;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMAfter;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMCost;
@@ -89,6 +90,7 @@ namespace etlc_rms.Views.Inventory
             this.colMCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMProd = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMBefore = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMDelta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMAfter = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMCost = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -275,7 +277,7 @@ namespace etlc_rms.Views.Inventory
             this.dgvMovements.ColumnHeadersDefaultCellStyle = headerStyle;
             this.dgvMovements.ColumnHeadersHeight = 40;
             this.dgvMovements.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colMDate, this.colMCode, this.colMProd, this.colMType, this.colMDelta, this.colMAfter, this.colMCost, this.colMRef, this.colMNotes});
+            this.colMDate, this.colMCode, this.colMProd, this.colMType, this.colMBefore, this.colMDelta, this.colMAfter, this.colMCost, this.colMRef, this.colMNotes});
             this.dgvMovements.DefaultCellStyle = rowStyle;
             this.dgvMovements.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvMovements.EnableHeadersVisualStyles = false;
@@ -291,8 +293,9 @@ namespace etlc_rms.Views.Inventory
             this.colMDate.FillWeight = 14F; this.colMDate.HeaderText = "Date"; this.colMDate.Name = "colMDate";
             this.colMCode.FillWeight = 10F; this.colMCode.HeaderText = "Code"; this.colMCode.Name = "colMCode";
             this.colMProd.FillWeight = 18F; this.colMProd.HeaderText = "Product"; this.colMProd.Name = "colMProd";
-            this.colMType.FillWeight = 12F; this.colMType.HeaderText = "Type"; this.colMType.Name = "colMType";
-            this.colMDelta.DefaultCellStyle = numStyle; this.colMDelta.FillWeight = 8F; this.colMDelta.HeaderText = "Delta"; this.colMDelta.Name = "colMDelta";
+            this.colMType.FillWeight = 11F; this.colMType.HeaderText = "Type"; this.colMType.Name = "colMType";
+            this.colMBefore.DefaultCellStyle = numStyle; this.colMBefore.FillWeight = 8F; this.colMBefore.HeaderText = "Before"; this.colMBefore.Name = "colMBefore";
+            this.colMDelta.DefaultCellStyle = numStyle; this.colMDelta.FillWeight = 8F; this.colMDelta.HeaderText = "Changes"; this.colMDelta.Name = "colMDelta";
             this.colMAfter.DefaultCellStyle = numStyle; this.colMAfter.FillWeight = 8F; this.colMAfter.HeaderText = "After"; this.colMAfter.Name = "colMAfter";
             this.colMCost.DefaultCellStyle = numStyle; this.colMCost.FillWeight = 9F; this.colMCost.HeaderText = "Unit Cost"; this.colMCost.Name = "colMCost";
             this.colMRef.FillWeight = 11F; this.colMRef.HeaderText = "Reference"; this.colMRef.Name = "colMRef";
