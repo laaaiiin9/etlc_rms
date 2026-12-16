@@ -300,6 +300,18 @@ public sealed class InventoryService : IInventoryService
     public async Task<ProductDto> CreateProductAsync(SaveProductRequest request, int actorUserId, string actorUsername, CancellationToken cancellationToken)
     {
         ValidateProductRequest(request);
+        if (request.SellingPrice <= 0m)
+            throw new DomainException("Selling price must be greater than 0.00.");
+        if (request.AverageCost <= 0m)
+            throw new DomainException("Initial unit cost must be greater than 0.00.");
+        if (request.ReorderLevel <= 0m)
+            throw new DomainException("Reorder level must be greater than 0.");
+
+        var normalizedName = request.Name.Trim();
+        if (await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.Name.ToLower() == normalizedName.ToLower(), cancellationToken))
+        {
+            throw new DomainException($"Product name '{normalizedName}' already exists.", "CONFLICT");
+        }
         var code = string.IsNullOrWhiteSpace(request.ProductCode)
             ? "PRD-" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant()
             : request.ProductCode.Trim().ToUpperInvariant();
@@ -373,6 +385,19 @@ public sealed class InventoryService : IInventoryService
         if (await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.ProductCode == code && p.Id != id, cancellationToken))
         {
             throw new DomainException($"Product code '{code}' already exists.", "CONFLICT");
+        }
+
+        if (request.SellingPrice <= 0m)
+            throw new DomainException("Selling price must be greater than 0.00.");
+        if (request.AverageCost <= 0m)
+            throw new DomainException("Initial unit cost must be greater than 0.00.");
+        if (request.ReorderLevel <= 0m)
+            throw new DomainException("Reorder level must be greater than 0.");
+
+        var normalizedUpdateName = request.Name.Trim();
+        if (await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.Name.ToLower() == normalizedUpdateName.ToLower() && p.Id != id, cancellationToken))
+        {
+            throw new DomainException($"Product name '{normalizedUpdateName}' already exists.", "CONFLICT");
         }
 
         if (barcode is not null && await _db.Products.IgnoreQueryFilters().AnyAsync(p => p.Barcode == barcode && p.Id != id, cancellationToken))

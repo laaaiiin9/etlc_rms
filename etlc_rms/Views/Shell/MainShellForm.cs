@@ -199,8 +199,10 @@ namespace etlc_rms.Views.Shell
             btnNavDashboard.Visible = _session.HasPermission(Permissions.Dashboard.View);
             btnNavPos.Visible = _session.HasAnyPermission(Permissions.Pos.View, Permissions.Pos.Sell, Permissions.Shifts.ManageOwn);
             btnNavCrm.Visible = _session.HasAnyPermission(Permissions.Customers.View, Permissions.Loyalty.View, Permissions.Promotions.View);
-            btnNavProducts.Visible = _session.HasAnyPermission(Permissions.Products.View, Permissions.Categories.View);
-            btnNavInventory.Visible = _session.HasAnyPermission(Permissions.Products.View, Permissions.StockAdjustments.View);
+            bool isCashier = _session.CurrentUser != null
+                && string.Equals(_session.CurrentUser.RoleName, "Cashier", StringComparison.OrdinalIgnoreCase);
+            btnNavProducts.Visible = !isCashier && _session.HasAnyPermission(Permissions.Products.View, Permissions.Categories.View);
+            btnNavInventory.Visible = !isCashier && _session.HasAnyPermission(Permissions.Products.View, Permissions.StockAdjustments.View);
             btnNavPurchasing.Visible = _session.HasAnyPermission(Permissions.Suppliers.View, Permissions.PurchaseOrders.View, Permissions.GoodsReceipts.View);
             btnNavDisbursement.Visible = _session.HasAnyPermission(Permissions.Invoices.View, Permissions.Disbursements.View, Permissions.Expenses.View);
             bool isManagerOrSupervisor = _session.CurrentUser != null

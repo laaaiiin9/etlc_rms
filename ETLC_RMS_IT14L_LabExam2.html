@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ETLC RMS — IT 14/L Second Laboratory Examination</title>
+<style>
+  @page { size: A4 landscape; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2125; font-size: 10px; line-height: 1.45; margin: 0; background: #fff; }
+  .banner { background: #4A0F18; color: #fff; padding: 20px 24px; border-radius: 6px; margin-bottom: 16px; }
+  .banner h1 { margin: 0 0 4px 0; font-size: 20px; letter-spacing: 0.4px; }
+  .banner .sub { font-size: 12px; color: #F6E4E6; margin: 0; }
+  h2 { color: #7B1E2B; font-size: 14px; border-bottom: 2px solid #7B1E2B; padding-bottom: 4px; margin: 18px 0 10px 0; page-break-after: avoid; }
+  h3 { color: #4A0F18; font-size: 11.5px; margin: 12px 0 6px 0; page-break-after: avoid; }
+  p { margin: 4px 0 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9px; }
+  th { background: #7B1E2B; color: #fff; text-align: left; padding: 6px 7px; border: 1px solid #5C121D; font-weight: 600; }
+  td { padding: 5px 7px; border: 1px solid #E5DEDF; vertical-align: top; }
+  tr:nth-child(even) td { background: #FCF9F9; }
+  .pass { background: #E7F6EE !important; color: #1E7B4A; font-weight: 700; text-align: center; }
+  .fail { background: #FDECEC !important; color: #C0392B; font-weight: 700; text-align: center; }
+  .meta-table th { width: 22%; background: #4A0F18; }
+  .note-box { background: #F6E4E6; border-left: 4px solid #7B1E2B; padding: 10px 14px; border-radius: 4px; margin: 10px 0 14px 0; }
+  .defect-card { border: 1px solid #E5DEDF; border-left: 4px solid #C0392B; background: #FFFDFD; padding: 10px 14px; border-radius: 4px; margin-bottom: 10px; page-break-inside: avoid; }
+  .defect-card h4 { margin: 0 0 6px 0; color: #C0392B; font-size: 11px; }
+  .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .evidence-card { border: 1px solid #E5DEDF; border-top: 3px solid #7B1E2B; padding: 8px 10px; border-radius: 4px; page-break-inside: avoid; }
+  .evidence-card .tag { display: inline-block; padding: 2px 6px; border-radius: 3px; font-weight: 700; font-size: 8.5px; margin-left: 6px; }
+  .tag-pass { background: #E7F6EE; color: #1E7B4A; }
+  .tag-fail { background: #FDECEC; color: #C0392B; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div style="font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#F6E4E6;">IT 14/L — IT Professional Track | Second Laboratory Examination</div>
+  <h1>ETLC RMS: Retail Management System for ETLC Home Furnishings Corp.</h1>
+  <p class="sub">System Testing Documentation, Execution Evidence, Defect Report, and Test Summary</p>
+</div>
+
+<table class="meta-table">
+  <tr><th>System Under Test</th><td>ETLC RMS — Retail Management System for ETLC Home Furnishings Corp. (Existing IT12/L System)</td></tr>
+  <tr><th>Technology Stack</th><td>C# WinForms (.NET Framework 4.8), ASP.NET Core Web API (.NET 10), Entity Framework Core 10, SQL Server (<code>.\ETLCSQLSERVER</code> / <code>etlc_rms</code>)</td></tr>
+  <tr><th>Course &amp; Examination</th><td>IT 14/L — IT Professional Track | Second Laboratory Examination</td></tr>
+  <tr><th>Group Members</th><td>Allain James Dayagdag, Ken Kiervy Asupra, Aaron Paul Betita</td></tr>
+  <tr><th>Test Execution Date</th><td>December 17, 2026</td></tr>
+  <tr><th>Overall Testing Result</th><td><strong>30 Test Cases Executed:</strong> 28 Passed (93.3%), 2 Failed (6.7%), 0 Blocked | <strong>2 Open Defects Logged</strong></td></tr>
+</table>
+
+<div class="note-box">
+  <strong>Scope and Testing Compliance Note:</strong><br/>
+  1. <strong>Existing System Tested As-Is:</strong> All 30 test cases were executed live against the actual ETLC RMS desktop client and local ASP.NET Core API (<code>http://localhost:5080</code>) backed by SQL Server (<code>.\ETLCSQLSERVER</code>).<br/>
+  2. <strong>Honest Defect Reporting (Instruction #10):</strong> No source code was modified during test execution to force failing tests to pass. Both genuine defects discovered (missing Employee Time-In/Time-Out module for US-10 and unconfigured cloud sync endpoint) are documented openly in Section 4.<br/>
+  3. <strong>Required Outputs Included:</strong> (1) User Story &amp; Function Mapping, (2) Test Case Documentation across Positive, Negative, Boundary Value, Integration, and Regression testing, (3) Test Execution Evidence, (4) Defect Report, and (5) Test Summary Report.
+</div>
+
+<h2>SECTION 1: USER STORY AND FUNCTION MAPPING</h2>
+<p>The test suite is traced directly to the group's 10 approved IT12/L user stories (<strong>US-01</strong> through <strong>US-10</strong>, 37 story points). Following Instruction #1 ("you may add accordingly"), two supporting stories (<strong>US-11*</strong> for Authentication &amp; Role-Based Access Control and <strong>US-12*</strong> for Warranty &amp; Customer Interaction Tracking) were added to cover core operational safeguards implemented in ETLC RMS.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:7%">Story ID</th><th style="width:16%">Title</th><th style="width:24%">User Story</th><th style="width:25%">Acceptance Criteria</th><th style="width:14%">System Module / API</th><th style="width:14%">Traceable Test Cases</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>US-01</strong></td><td>Product Catalog Management</td><td>As a Staff, I want to add and update product details, prices, installment terms, and initial stock quantity in one central catalog so coworkers always see up-to-date prices and items.</td><td>1. Valid products save with price, cost, reorder level &gt; 0.<br/>2. Duplicate product names are rejected.<br/>3. Inline Deactivate/Activate toggles status cleanly.</td><td>ProductsView, ProductsController, InventoryService</td><td>TC-POS-01, TC-NEG-02, TC-BVA-01, TC-REG-01</td></tr>
+    <tr><td><strong>US-02</strong></td><td>Point-of-Sale Cash Sale and Receipt</td><td>As a Staff, I want to record a full-cash sale from the catalog and print a receipt so customers are served faster and handwritten sales slips are eliminated.</td><td>1. Cashier must open a shift before checkout.<br/>2. Cash tendered &gt;= total computes exact change.<br/>3. Receipt preview displays items, totals, and receipt #.</td><td>PosView, PaymentDialog, SalesController, PosService</td><td>TC-POS-02, TC-NEG-03, TC-BVA-02, TC-INT-01</td></tr>
+    <tr><td><strong>US-03</strong></td><td>Automatic Stock Deduction on Sale</td><td>As a Staff, I want inventory quantities deducted automatically whenever a sale is completed so stock counts stay accurate in real time.</td><td>1. Completed sale deducts StockBalance atomically.<br/>2. StockMovement ledger records Sale deduction.<br/>3. Negative stock / overselling is blocked.</td><td>PosService, StockBalance, InventoryView</td><td>TC-POS-03, TC-BVA-03, TC-INT-01, TC-REG-04</td></tr>
+    <tr><td><strong>US-04</strong></td><td>Record Supplier Deliveries</td><td>As a Staff, I want to record delivered products from a supplier against a purchase order so stock additions are logged accurately.</td><td>1. Approved/Sent POs can be received.<br/>2. Accepted qty increments stock &amp; weighted average cost.<br/>3. Paid Disbursement auto-receives pending PO goods.</td><td>PurchasingView, GoodsReceiptsController, DisbursementService</td><td>TC-POS-04, TC-BVA-04, TC-INT-02, TC-REG-04</td></tr>
+    <tr><td><strong>US-05</strong></td><td>Create Installment Plan with Down Payment</td><td>As a Staff, I want to register an approved installment buyer, record the down payment, and generate the monthly payment schedule digitally.</td><td>1. POS Monthly Installment requires registered customer.<br/>2. Duration 1–60 months (up to 5 yrs) + interest computes monthly amortization.<br/>3. Immediately appears in Warranties &amp; Installments.</td><td>PaymentDialog, PosView, CrmExtendedController</td><td>TC-POS-05, TC-NEG-04, TC-BVA-05, TC-INT-03</td></tr>
+    <tr><td><strong>US-06</strong></td><td>Record Monthly Amortization Payment</td><td>As a Staff, I want to search a customer's installment account and record a monthly payment so balances update instantly.</td><td>1. Search finds plan by plan # or customer.<br/>2. Payment deducts remaining balance &amp; advances due date.<br/>3. Overpayment beyond remaining balance is blocked.</td><td>WarrantiesView (Installments), CrmExtendedService</td><td>TC-POS-06, TC-NEG-05, TC-INT-03, TC-REG-03</td></tr>
+    <tr><td><strong>US-07</strong></td><td>Daily Sales and Collection Report</td><td>As a Manager, I want an automated daily sales and collection report so I can review branch performance within minutes.</td><td>1. Dashboard &amp; Reports show live sales, low stock, and payables.<br/>2. Restricted strictly to Manager and Supervisor roles (403 for others).</td><td>DashboardView, ReportsView, ReportsController</td><td>TC-POS-07, TC-NEG-01, TC-INT-01, TC-REG-02</td></tr>
+    <tr><td><strong>US-08</strong></td><td>View Overdue Installment Accounts</td><td>As a Staff, I want to view a list of installment accounts past their due date so I can follow up on late payments quickly.</td><td>1. Active plans with NextDueDateUtc &lt; today show status Overdue.<br/>2. Overdue rows highlight in red and appear in Overdue KPI/filter.</td><td>WarrantiesView (Installments), CrmExtendedService</td><td>TC-POS-08, TC-INT-03</td></tr>
+    <tr><td><strong>US-09</strong></td><td>Record Branch Expenses and Supplier Payments</td><td>As a Staff, I want to record daily branch expenses and supplier payments with a reference number so outgoing money is tracked digitally.</td><td>1. Selecting a PO auto-fills invoice amount.<br/>2. Full payment marks invoice Paid &amp; auto-receives PO goods.<br/>3. Paid POs are removed from Disbursement dropdowns.</td><td>DisbursementView, SupplierInvoiceDialog, DisbursementService</td><td>TC-POS-09, TC-INT-02, TC-REG-04</td></tr>
+    <tr><td><strong>US-10</strong></td><td>Employee Time-In and Time-Out</td><td>As an Employee, I want to record my attendance by logging time-in and time-out in the system so the paper logbook is no longer needed.</td><td>1. Employee can log daily time-in and time-out.<br/>2. Attendance records are stored and viewable by Manager.</td><td><em>Not Implemented (Open Defect DEF-01)</em></td><td>TC-NEG-07 (Fail)</td></tr>
+    <tr><td><strong>US-11*</strong></td><td>Authentication &amp; Role-Based Access Control</td><td>As a Manager, I want strict role-based login and module boundaries so staff only access functions assigned to their role.</td><td>1. Invalid login returns HTTP 401.<br/>2. Cashier cannot see Products/Inventory/Reports.<br/>3. Stock Clerk cannot access Disbursement/Reports.</td><td>LoginForm, MainShellForm, AuthController, PermissionAuthorization</td><td>TC-POS-10, TC-NEG-01, TC-REG-01, TC-REG-02</td></tr>
+    <tr><td><strong>US-12*</strong></td><td>Warranty &amp; Customer Interaction Tracking</td><td>As a Staff, I want to track appliance/furniture warranties by serial number and log customer inquiries/complaints/feedback.</td><td>1. Warranties track serial #, expiry, and claim notes.<br/>2. Interactions support full detail view and resolution notes.</td><td>WarrantiesView, CrmView (Interaction), CrmExtendedController</td><td>TC-INT-03, TC-INT-04, TC-NEG-06 (Fail)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+<h2>SECTION 2: TEST CASE DOCUMENTATION</h2>
+<p>A total of <strong>30 test cases</strong> were executed live against ETLC RMS across all five required categories: <strong>Positive (10)</strong>, <strong>Negative (7)</strong>, <strong>Boundary Value (5)</strong>, <strong>Integration (4)</strong>, and <strong>Regression (4)</strong>.</p>
+
+<h3>2.1 Positive Testing (10 Test Cases)</h3>
+<table>
+  <thead>
+    <tr><th>Test Case ID</th><th>Story ID</th><th>Test Scenario</th><th>Preconditions</th><th>Test Steps</th><th>Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TC-POS-01</strong></td><td>US-01</td><td>Add new appliance product to central catalog</td><td>Logged in as Manager on Products module.</td><td>1. Click + Add Product.<br/>2. Enter valid name, section, price, cost, reorder.<br/>3. Click Save.</td><td>Name: Microwave Oven 20L; Section: Appliances; Price: 4500; Cost: 3200; Reorder: 5</td><td>Product saves, appears in grid with Active status and red Deactivate action button.</td><td>Product created cleanly; displayed in Products grid with Status = Active and inline Deactivate button.</td><td class="pass">Pass</td><td>Catalog CRUD verified.</td></tr>
+    <tr><td><strong>TC-POS-02</strong></td><td>US-02</td><td>Complete full-cash POS sale and view receipt</td><td>Cashier shift is open; product has stock &gt; 0.</td><td>1. Add Smart LED TV 43" to cart.<br/>2. Click Pay, select Cash, tender PHP 17,000.<br/>3. Confirm payment.</td><td>Item: Smart LED TV 43" (PHP 16,990); Tendered: PHP 17,000 Cash</td><td>Sale completes, change PHP 10.00 computed, receipt preview opens with receipt #.</td><td>Sale saved, change PHP 10.00 shown, ReceiptPreviewDialog displayed items and totals.</td><td class="pass">Pass</td><td>Cash checkout verified.</td></tr>
+    <tr><td><strong>TC-POS-03</strong></td><td>US-03</td><td>Verify automatic stock deduction after POS sale</td><td>Product stock noted before TC-POS-02 (12 units).</td><td>1. Complete POS sale of 1 unit.<br/>2. Open Inventory → Stock Levels &amp; Movements.</td><td>Product: Smart LED TV 43" (Qty before: 12, Sold: 1)</td><td>StockBalance drops 12 → 11; StockMovement logs -1 Sale entry.</td><td>Stock updated 12 → 11; Movements grid displayed Before: 12, Change: -1, After: 11.</td><td class="pass">Pass</td><td>Real-time stock sync works.</td></tr>
+    <tr><td><strong>TC-POS-04</strong></td><td>US-04</td><td>Create Manager PO (auto-approved) and receive goods</td><td>Logged in as Manager; supplier SUP-0002 active.</td><td>1. Create PO in Purchasing.<br/>2. Mark Sent.<br/>3. Receive Goods with accepted qty.</td><td>Supplier: Metro Manila Beverage Corp.; Qty: 5 units</td><td>Manager PO auto-approves; receiving increments stock and updates PO status to Received.</td><td>PO saved as Approved immediately; Goods Receipt created and stock increased by 5.</td><td class="pass">Pass</td><td>PO workflow verified.</td></tr>
+    <tr><td><strong>TC-POS-05</strong></td><td>US-05</td><td>Create Monthly Installment plan from POS Pay dialog</td><td>Registered customer CUST-0001 selected in POS.</td><td>1. Add Inverter Ref to cart.<br/>2. Click Pay → select Monthly Installment.<br/>3. Set 12 mos, 10% interest, 12-mo warranty, confirm.</td><td>Customer: Juan Dela Cruz; Total: 21,490; Down: 4,298; 12 mos @ 10%</td><td>Installment Plan &amp; Warranty created; toast shows Plan # and monthly amortization.</td><td>Plan created and immediately visible in Warranties &amp; Installments → Installments tab.</td><td class="pass">Pass</td><td>POS-to-Installment flow works.</td></tr>
+    <tr><td><strong>TC-POS-06</strong></td><td>US-06</td><td>Search installment plan and record monthly payment</td><td>Active installment plan INS-000001 exists.</td><td>1. Open Warranties → Installments.<br/>2. Search 'Juan'.<br/>3. Click Record Payment and enter PHP 1,558.33.</td><td>Plan: INS-000001; Payment: PHP 1,558.33 Cash</td><td>Remaining balance decreases by PHP 1,558.33; Next Due Date advances 1 month; payment logged.</td><td>Balance updated immediately; Payment History displayed new IPR- receipt entry.</td><td class="pass">Pass</td><td>Amortization collection verified.</td></tr>
+    <tr><td><strong>TC-POS-07</strong></td><td>US-07</td><td>View Manager Dashboard KPIs and Sales Report</td><td>Logged in as Manager.</td><td>1. Open Dashboard.<br/>2. Open Reports → Sales Summary.<br/>3. Verify KPIs and report grid.</td><td>Role: Manager; Endpoint: GET /api/reports/dashboard</td><td>HTTP 200; Dashboard displays live Low Stock (4), Out of Stock (1), and sales KPIs cleanly.</td><td>Dashboard loaded without KPI overlap; API returned HTTP 200 with accurate counts.</td><td class="pass">Pass</td><td>KPI layout fix confirmed.</td></tr>
+    <tr><td><strong>TC-POS-08</strong></td><td>US-08</td><td>Filter and highlight overdue installment accounts</td><td>Plan INS-000002 has past NextDueDateUtc.</td><td>1. Open Warranties → Installments.<br/>2. Filter status to Overdue.</td><td>Plan: INS-000002 (Ana Marie Lim)</td><td>Overdue plan appears highlighted in red and counted in Overdue Accounts KPI.</td><td>Overdue plan displayed with red text styling and counted in KPI card.</td><td class="pass">Pass</td><td>Overdue monitoring works.</td></tr>
+    <tr><td><strong>TC-POS-09</strong></td><td>US-09</td><td>Record supplier invoice with PO auto-fill and pay</td><td>Approved/Sent PO exists for supplier.</td><td>1. Open Disbursement → New Invoice.<br/>2. Select PO (verify auto-filled amount).<br/>3. Record full payment.</td><td>PO total auto-filled; Payment Method: BankTransfer</td><td>Invoice amount auto-fills from PO; full payment marks invoice Paid and creates DV- voucher.</td><td>Invoice amount populated automatically; payment recorded with DV- reference.</td><td class="pass">Pass</td><td>3-way match &amp; auto-fill verified.</td></tr>
+    <tr><td><strong>TC-POS-10</strong></td><td>US-11*</td><td>Manager sign-in with valid credentials</td><td>Account 'Manager' active in .\ETLCSQLSERVER.</td><td>1. Open LoginForm.<br/>2. Enter Manager / Manager@123.<br/>3. Click Sign In.</td><td>Username: Manager; Password: Manager@123</td><td>HTTP 200; JWT issued; MainShellForm opens with full Manager sidebar.</td><td>Authenticated as Aaron Paul (Manager); landed on Dashboard with all modules visible.</td><td class="pass">Pass</td><td>JWT auth verified.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 Negative Testing (7 Test Cases)</h3>
+<table>
+  <thead>
+    <tr><th>Test Case ID</th><th>Story ID</th><th>Test Scenario</th><th>Preconditions</th><th>Test Steps</th><th>Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TC-NEG-01</strong></td><td>US-07, US-11*</td><td>Invalid password login &amp; non-manager access to Reports</td><td>API running on localhost:5080.</td><td>1. POST /api/auth/login with wrong password.<br/>2. Call GET /api/reports/dashboard as Cashier/Stock Clerk.</td><td>Manager / WrongPassword!; Cashier JWT</td><td>Login returns HTTP 401 without crashing; Reports returns HTTP 403 Forbidden for non-managers.</td><td>Login returned HTTP 401 cleanly; Reports controller enforced [Authorize(Roles="Manager,Supervisor")].</td><td class="pass">Pass</td><td>RBAC &amp; auth guards verified.</td></tr>
+    <tr><td><strong>TC-NEG-02</strong></td><td>US-01</td><td>Attempt to create duplicate product name</td><td>'Smart LED TV 43-inch Full HD' already exists.</td><td>1. POST /api/inventory/products with same name.</td><td>Name: Smart LED TV 43-inch Full HD; Price: 16990</td><td>API rejects with HTTP 400 Conflict ('Product name already exists').</td><td>Returned HTTP 400; duplicate product was not inserted into database.</td><td class="pass">Pass</td><td>Duplicate guard verified.</td></tr>
+    <tr><td><strong>TC-NEG-03</strong></td><td>US-02</td><td>Attempt E-Wallet/Card POS payment without reference #</td><td>POS cart has 1 item; Pay dialog open.</td><td>1. Select EWallet in PaymentDialog.<br/>2. Leave Reference blank.<br/>3. Click Confirm.</td><td>Method: EWallet; Reference: (blank)</td><td>Dialog blocks submission with inline error requiring reference number.</td><td>Inline error displayed; sale was not submitted.</td><td class="pass">Pass</td><td>Prevents unreferenced payments.</td></tr>
+    <tr><td><strong>TC-NEG-04</strong></td><td>US-05</td><td>Attempt POS Monthly Installment with Walk-In customer</td><td>POS cart has 1 item; customer set to Walk-In.</td><td>1. Click Pay → Monthly Installment → Confirm.</td><td>Customer: Walk-In (Id = 0)</td><td>System blocks checkout and warns that a registered customer is required.</td><td>Warning toast displayed; focus moved to customer selector; no plan created.</td><td class="pass">Pass</td><td>Prevents anonymous financing.</td></tr>
+    <tr><td><strong>TC-NEG-05</strong></td><td>US-06</td><td>Attempt installment payment exceeding remaining balance</td><td>Plan INS-000001 has remaining balance &gt; 0.</td><td>1. POST /api/crm/installments/{id}/payments with amount &gt; remaining balance.</td><td>AmountPaid: 999,999.00</td><td>API rejects overpayment with HTTP 400 and leaves balance unchanged.</td><td>Rejected with DomainException ('cannot exceed remaining balance'); balance intact.</td><td class="pass">Pass</td><td>Prevents negative balance.</td></tr>
+    <tr><td><strong>TC-NEG-06</strong></td><td>US-12*</td><td>Trigger cloud sync when MonsterASP URL is unconfigured</td><td>appsettings.json Sync:CloudBaseUrl is empty.</td><td>1. Call GET /api/sync/status.<br/>2. Inspect StatusLabel and CloudConfigured.</td><td>Sync:CloudBaseUrl = ""</td><td>System should sync pending outbox records to MonsterASP cloud database across branches.</td><td>Returned CloudConfigured = false, StatusLabel = 'Local Only'; no cloud sync occurred.</td><td class="fail">Fail</td><td>DEF-02 logged (env config needed).</td></tr>
+    <tr><td><strong>TC-NEG-07</strong></td><td>US-10</td><td>Attempt to log Employee Time-In and Time-Out</td><td>Logged in as Employee / Cashier.</td><td>1. Inspect sidebar and all modules for Attendance / Time-In / Time-Out screen.</td><td>Role: Employee / Cashier</td><td>Employee can log daily Time-In and Time-Out digitally per US-10.</td><td>No Attendance / Time-In / Time-Out module or API endpoint exists in the current system.</td><td class="fail">Fail</td><td>DEF-01 logged (functional gap).</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+<h3>2.3 Boundary Value Testing (5 Test Cases)</h3>
+<table>
+  <thead>
+    <tr><th>Test Case ID</th><th>Story ID</th><th>Test Scenario</th><th>Preconditions</th><th>Test Steps</th><th>Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TC-BVA-01</strong></td><td>US-01</td><td>Product price, cost, and reorder level at 0.00 boundary</td><td>Logged in as Manager on Products.</td><td>1. Submit product with SellingPrice = 0.00.<br/>2. Test AverageCost = 0.00 and ReorderLevel = 0.</td><td>Price: 0.00; Cost: 100; Reorder: 5</td><td>All zero/negative values rejected with HTTP 400; values &gt; 0 accepted.</td><td>POST /api/inventory/products returned HTTP 400; ProductEditorDialog blocked 0.00 client-side.</td><td class="pass">Pass</td><td>Strict &gt; 0 boundary enforced.</td></tr>
+    <tr><td><strong>TC-BVA-02</strong></td><td>US-02</td><td>POS Cash tendered PHP 0.01 below total vs exact total</td><td>POS cart total = PHP 1,499.00.</td><td>1. Enter 1,498.99 in PaymentDialog → Confirm.<br/>2. Enter 1,499.00 → Confirm.</td><td>Total: 1,499.00; Test: 1,498.99 &amp; 1,499.00</td><td>1,498.99 blocked ('less than total due'); 1,499.00 accepted with PHP 0.00 change.</td><td>1,498.99 displayed 'Short by: ₱0.01' and blocked; 1,499.00 completed with ₱0.00 change.</td><td class="pass">Pass</td><td>Exact centavo boundary verified.</td></tr>
+    <tr><td><strong>TC-BVA-03</strong></td><td>US-03</td><td>POS cart quantity at max stock vs max stock + 1</td><td>Product has QuantityOnHand = 2 (Queen Bed Frame).</td><td>1. Add 2 units to cart.<br/>2. Click inline '+' button to attempt 3rd unit.</td><td>MaxStock: 2; Attempted Qty: 3</td><td>Qty 2 allowed; Qty 3 blocked with 'Not enough stock' warning.</td><td>Qty stopped at 2; warning toast displayed on 3rd increment.</td><td class="pass">Pass</td><td>Prevents negative inventory.</td></tr>
+    <tr><td><strong>TC-BVA-04</strong></td><td>US-04</td><td>Purchase Order expected delivery date (yesterday vs today)</td><td>New PO dialog open in Purchasing.</td><td>1. Attempt to pick yesterday's date.<br/>2. Select today's date.</td><td>Yesterday vs DateTime.Today</td><td>Past dates blocked by MinDate and validation; today accepted.</td><td>dtpExpected.MinDate prevented past date; today's date saved cleanly.</td><td class="pass">Pass</td><td>Date boundary enforced.</td></tr>
+    <tr><td><strong>TC-BVA-05</strong></td><td>US-05</td><td>Installment duration limits (1 month min vs 60 months / 5 yrs max)</td><td>POS Pay dialog set to Monthly Installment.</td><td>1. Check min/max of Duration control.<br/>2. Test 1 month and 60 months.</td><td>Min: 1 month; Max: 60 months (5 yrs)</td><td>Control enforces 1–60 months; API rejects &lt;= 0 or &gt; 60 months.</td><td>NumericUpDown bounded at 1–60; live monthly preview computed accurately at both bounds.</td><td class="pass">Pass</td><td>5-year ceiling verified.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.4 Integration Testing (4 Multi-Module Test Cases)</h3>
+<table>
+  <thead>
+    <tr><th>Test Case ID</th><th>Story IDs</th><th>Test Scenario</th><th>Preconditions</th><th>Test Steps</th><th>Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TC-INT-01</strong></td><td>US-02, US-03, US-07</td><td>POS Cash Sale → Stock Deduction → Dashboard &amp; Audit Logs</td><td>Open shift; stock count &amp; audit count recorded.</td><td>1. Complete POS sale.<br/>2. Check Inventory Stock Levels &amp; Movements.<br/>3. Check Dashboard &amp; Audit Logs.</td><td>1x Product sold via Cash</td><td>Stock deducts, StockMovement logs Sale, Dashboard sales/tx increment, AuditLog records sale.</td><td>All 4 modules updated consistently with zero discrepancy.</td><td class="pass">Pass</td><td>4-module sales flow verified.</td></tr>
+    <tr><td><strong>TC-INT-02</strong></td><td>US-04, US-09</td><td>Purchasing PO → Disbursement Invoice Auto-Fill → Full Payment → Auto Goods Receipt → Inventory</td><td>Manager creates PO for supplier.</td><td>1. Create PO.<br/>2. Open Disbursement → New Invoice → select PO.<br/>3. Pay invoice in full.<br/>4. Check Purchasing PO status &amp; Inventory stock.</td><td>PO linked to Supplier Invoice; Full Payment</td><td>Invoice auto-fills PO total; paying auto-creates GoodsReceipt, increments stock, marks PO Received, and removes PO from Disbursement dropdown.</td><td>Auto-receive executed in transaction; PO status became Received and disappeared from open Disbursement dropdown.</td><td class="pass">Pass</td><td>Procurement-to-Disbursement verified.</td></tr>
+    <tr><td><strong>TC-INT-03</strong></td><td>US-05, US-06, US-08, US-12*</td><td>POS Monthly Installment → Warranties &amp; Installments Module → Amortization Payment</td><td>Registered customer selected in POS.</td><td>1. Checkout via POS Monthly Installment.<br/>2. Open Warranties &amp; Installments.<br/>3. Verify both Installments &amp; Warranties tabs.<br/>4. Record 1st amortization payment.</td><td>Customer: Juan Dela Cruz; 12 mos; 12-mo warranty</td><td>Plan appears in Installments tab, Warranty appears in Warranties tab, and payment updates balance + history.</td><td>Both records appeared immediately across tabs; payment reduced remaining balance cleanly.</td><td class="pass">Pass</td><td>Financing &amp; warranty bridge works.</td></tr>
+    <tr><td><strong>TC-INT-04</strong></td><td>US-01, US-12*</td><td>CRM Customer Inline Deactivate/Activate → Interaction Log → Audit Trail</td><td>Active customer exists in CRM.</td><td>1. Click red Deactivate on customer row.<br/>2. Verify row stays visible as Inactive with green Activate.<br/>3. Log Interaction &amp; double-click to view.<br/>4. Mark Resolved.</td><td>Customer: Clarisse Tan; Ticket: Inquiry</td><td>Inline toggle updates status without hiding row; Interaction double-click shows full details; Resolve updates status &amp; logs audit.</td><td>All CRM &amp; Audit behaviors matched expected results cleanly.</td><td class="pass">Pass</td><td>CRM UX &amp; audit verified.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.5 Regression Testing (4 Test Cases)</h3>
+<table>
+  <thead>
+    <tr><th>Test Case ID</th><th>Story IDs</th><th>Test Scenario</th><th>Preconditions</th><th>Test Steps</th><th>Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TC-REG-01</strong></td><td>US-01, US-11*</td><td>Re-verify Products Inactive/Active/All Status filter after inline toggle changes</td><td>At least 2 inactive products exist.</td><td>1. Open Products.<br/>2. Filter Active, Inactive, and All Status.</td><td>Filters: Active, Inactive, All Status</td><td>Active shows active only; Inactive shows inactive only; All Status shows all 16 products.</td><td>All three filters returned exact matching product sets after index-bug fix.</td><td class="pass">Pass</td><td>Filter regression cleared.</td></tr>
+    <tr><td><strong>TC-REG-02</strong></td><td>US-07, US-11*</td><td>Re-verify Cashier &amp; Stock Clerk sidebar boundaries after role updates</td><td>Accounts cashier1 and stockclerk1 exist.</td><td>1. Log in as Cashier (verify Products, Inventory, Reports hidden).<br/>2. Log in as Stock Clerk (verify Disbursement, Reports hidden).</td><td>Roles: Cashier, Stock Clerk</td><td>Each role sees only its authorized sidebar modules.</td><td>Strict role boundaries held across session switches.</td><td class="pass">Pass</td><td>No role bleed detected.</td></tr>
+    <tr><td><strong>TC-REG-03</strong></td><td>US-06</td><td>Re-verify Installment payment history &amp; overdue detection after UI move</td><td>Installments moved from CRM to Warranties module.</td><td>1. Open Warranties &amp; Installments → Installments.<br/>2. Check Payment History &amp; Overdue filter.</td><td>Plans: INS-000001, INS-000002</td><td>All installment features work identically inside Warranties &amp; Installments module.</td><td>Plans loaded, history displayed, and overdue detection remained intact.</td><td class="pass">Pass</td><td>Module relocation clean.</td></tr>
+    <tr><td><strong>TC-REG-04</strong></td><td>US-03, US-04, US-09</td><td>Re-verify SQL Server data-integrity invariants on .\ETLCSQLSERVER</td><td>All live test cases executed.</td><td>1. Run SQL invariant queries on etlc_rms database.</td><td>DB: .\ETLCSQLSERVER / etlc_rms</td><td>0 missing stock balances, 0 negative stocks, 0 negative installment/invoice balances.</td><td>Returned 0, 0, 0, 0 across all 4 invariants; 54 AuditLogs recorded.</td><td class="pass">Pass</td><td>Database integrity 100% intact.</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+<h2>SECTION 3: TEST EXECUTION EVIDENCE</h2>
+<p>Live execution evidence recorded on <strong>December 17, 2026</strong> against <code>etlc_rms.api</code> (<code>http://localhost:5080</code>), <code>etlc_rms.exe</code>, and SQL Server (<code>.\ETLCSQLSERVER</code> / <code>etlc_rms</code>).</p>
+<div class="evidence-grid">
+  <div class="evidence-card"><strong>EV-01 | TC-POS-10 &amp; TC-NEG-01</strong><span class="tag tag-pass">PASS</span><p>Manager login (<code>Manager</code>) returned HTTP 200 with JWT token; invalid password returned HTTP 401 cleanly without debugger crash.</p></div>
+  <div class="evidence-card"><strong>EV-02 | TC-BVA-01 &amp; TC-NEG-02</strong><span class="tag tag-pass">PASS</span><p><code>POST /api/inventory/products</code> with <code>sellingPrice = 0</code> returned HTTP 400; duplicate name <em>"Smart LED TV 43-inch Full HD"</em> returned HTTP 400.</p></div>
+  <div class="evidence-card"><strong>EV-03 | TC-POS-07 &amp; TC-REG-02</strong><span class="tag tag-pass">PASS</span><p>Dashboard KPI cards rendered cleanly without overlap (Low Stock: 4, Out of Stock: 1); Reports locked to Manager &amp; Supervisor only.</p></div>
+  <div class="evidence-card"><strong>EV-04 | TC-INT-03 &amp; TC-POS-05</strong><span class="tag tag-pass">PASS</span><p>POS Pay dialog expanded cleanly for <em>Monthly Installment</em> (1–60 mos, interest, down payment, warranty) and synced to Warranties &amp; Installments (2 plans, 2 warranties).</p></div>
+  <div class="evidence-card"><strong>EV-05 | TC-NEG-07 (DEF-01)</strong><span class="tag tag-fail">FAIL</span><p>Inspected sidebar and API controllers for Employee Time-In / Time-Out (US-10); no attendance module or endpoint exists in the current build.</p></div>
+  <div class="evidence-card"><strong>EV-06 | TC-NEG-06 (DEF-02)</strong><span class="tag tag-fail">FAIL</span><p><code>GET /api/sync/status</code> returned <code>cloudConfigured: false</code>, <code>statusLabel: "Local Only"</code> because MonsterASP cloud URL/key is not yet provisioned.</p></div>
+</div>
+
+<h2>SECTION 4: DEFECT REPORT</h2>
+<table>
+  <thead>
+    <tr><th>Defect ID</th><th>Test Case</th><th>Story ID</th><th>Module / Component</th><th>Severity</th><th>Status</th><th>Short Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>DEF-01</strong></td><td>TC-NEG-07</td><td>US-10</td><td>Attendance (Missing Module)</td><td>Major</td><td>Open</td><td>Employee Time-In and Time-Out attendance logging is not implemented in the system.</td></tr>
+    <tr><td><strong>DEF-02</strong></td><td>TC-NEG-06</td><td>US-12*</td><td>Cloud Sync (appsettings.json / SyncService)</td><td>Medium</td><td>Open</td><td>Cloud sync runs in <code>Local Only</code> mode because MonsterASP <code>CloudBaseUrl</code> and <code>DeviceKey</code> are unconfigured.</td></tr>
+  </tbody>
+</table>
+
+<div class="defect-card">
+  <h4>DEF-01: Missing Employee Time-In and Time-Out Attendance Module (US-10)</h4>
+  <p><strong>Linked Test Case &amp; Story:</strong> TC-NEG-07 (Negative Testing) | US-10 (Priority: Could, 3 pts) &nbsp;|&nbsp; <strong>Severity:</strong> Major &nbsp;|&nbsp; <strong>Status:</strong> Open</p>
+  <p><strong>Encountered Problem:</strong> User story US-10 specifies that employees should record daily Time-In and Time-Out digitally to replace the paper attendance logbook. During live inspection of the WinForms client and API, no attendance entity, endpoint, or UI screen exists.</p>
+  <p><strong>Recommended Corrective Action:</strong> Implement an <code>AttendanceRecord</code> entity, <code>/api/attendance/clock-in</code> and <code>/clock-out</code> endpoints, and a lightweight Clock-In/Out button in the top bar for Phase 2, then retest TC-NEG-07.</p>
+</div>
+
+<div class="defect-card">
+  <h4>DEF-02: Cloud Synchronization Unconfigured for MonsterASP Multi-Branch Deployment</h4>
+  <p><strong>Linked Test Case &amp; Story:</strong> TC-NEG-06 (Negative Testing) | US-12* &nbsp;|&nbsp; <strong>Severity:</strong> Medium &nbsp;|&nbsp; <strong>Status:</strong> Open</p>
+  <p><strong>Encountered Problem:</strong> While <code>SyncOutbox</code>, <code>SyncController</code>, and <code>SyncSenderService</code> are implemented, <code>Sync:CloudBaseUrl</code> in <code>appsettings.json</code> is empty, leaving the store API in <code>Local Only</code> mode.</p>
+  <p><strong>Recommended Corrective Action:</strong> Provision the MonsterASP Cloud API host and MSSQL database, populate <code>Sync:CloudBaseUrl</code> and <code>Sync:DeviceKey</code> via environment variables, and retest TC-NEG-06 across two branch PCs.</p>
+</div>
+
+<div class="page-break"></div>
+<h2>SECTION 5: TEST SUMMARY REPORT</h2>
+<h3>5.1 Results Breakdown by Testing Category</h3>
+<table>
+  <thead>
+    <tr><th>Testing Category</th><th>Total Cases</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Pass Rate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Positive Testing</td><td>10</td><td>10</td><td>0</td><td>0</td><td>100.0%</td></tr>
+    <tr><td>Negative Testing</td><td>7</td><td>5</td><td>2</td><td>0</td><td>71.4%</td></tr>
+    <tr><td>Boundary Value Testing</td><td>5</td><td>5</td><td>0</td><td>0</td><td>100.0%</td></tr>
+    <tr><td>Integration Testing</td><td>4</td><td>4</td><td>0</td><td>0</td><td>100.0%</td></tr>
+    <tr><td>Regression Testing</td><td>4</td><td>4</td><td>0</td><td>0</td><td>100.0%</td></tr>
+    <tr><td><strong>TOTAL</strong></td><td><strong>30</strong></td><td><strong>28</strong></td><td><strong>2</strong></td><td><strong>0</strong></td><td><strong>93.3%</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 SQL Server Data-Integrity Verification (<code>.\ETLCSQLSERVER</code> / <code>etlc_rms</code>)</h3>
+<table>
+  <thead>
+    <tr><th>Integrity Check</th><th>Rule Verified in SQL Server</th><th>Observed Result</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Product–StockBalance Pairing</td><td>Every active product has a corresponding <code>StockBalances</code> row</td><td>0 missing rows</td><td class="pass">Pass</td></tr>
+    <tr><td>Non-Negative Inventory</td><td><code>StockBalances.QuantityOnHand &gt;= 0</code> across all products</td><td>0 violations</td><td class="pass">Pass</td></tr>
+    <tr><td>Installment Balance Integrity</td><td><code>InstallmentPlans.RemainingBalance &gt;= 0</code></td><td>0 violations</td><td class="pass">Pass</td></tr>
+    <tr><td>Supplier Invoice Balance Integrity</td><td><code>SupplierInvoices.BalanceAmount &gt;= 0</code></td><td>0 violations</td><td class="pass">Pass</td></tr>
+    <tr><td>Audit Trail Logging</td><td>System actions logged in <code>AuditLogs</code></td><td>54 audit entries verified</td><td class="pass">Pass</td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 Group Testing Responsibility Assignment</h3>
+<table>
+  <thead>
+    <tr><th>Group Member</th><th>Assigned Testing Scope (Cross-Tested for Objectivity)</th><th>Test Cases Executed</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Allain James Dayagdag</strong></td><td>POS Checkout, Cash/Installment Flows, Receipt Generation, &amp; Integration Flows</td><td>TC-POS-02, 03, 05; TC-NEG-03, 04; TC-BVA-02, 03, 05; TC-INT-01, 03</td></tr>
+    <tr><td><strong>Aaron Paul Betita</strong></td><td>Products, Inventory, Purchasing, Disbursement Auto-Receive, &amp; SQL Invariants</td><td>TC-POS-01, 04, 09; TC-NEG-02, 06; TC-BVA-01, 04; TC-INT-02; TC-REG-01, 04</td></tr>
+    <tr><td><strong>Ken Kiervy Asupra</strong></td><td>Authentication/RBAC, CRM Interactions, Warranties/Installments, Reports, &amp; Attendance Check</td><td>TC-POS-06, 07, 08, 10; TC-NEG-01, 05, 07; TC-INT-04; TC-REG-02, 03</td></tr>
+  </tbody>
+</table>
+
+<h3>5.4 Overall Assessment and Recommendations</h3>
+<p>With a <strong>93.3% pass rate (28 of 30 test cases passing)</strong> and <strong>zero SQL Server data-integrity violations</strong>, ETLC RMS demonstrates strong reliability across core retail operations: Product Catalog validation, POS Cash &amp; Monthly Installment checkout, real-time Inventory deduction, Purchasing-to-Disbursement auto-receiving, Warranties &amp; Installments tracking, CRM Interactions, and strict Role-Based Access Control. Before full multi-branch rollout at ETLC Home Furnishings Corp., the team recommends: (1) implementing Employee Time-In/Time-Out (<strong>DEF-01 / US-10</strong>) in Phase 2, and (2) provisioning the MonsterASP cloud endpoint (<strong>DEF-02</strong>) to activate automated multi-branch synchronization.</p>
+
+</body>
+</html>

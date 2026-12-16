@@ -261,6 +261,9 @@
     <Compile Include="Views\Pos\PosView.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="Views\Pos\PosView.Installment.cs">
+      <DependentUpon>PosView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\Pos\PosView.Designer.cs">
       <DependentUpon>PosView.cs</DependentUpon>
     </Compile>

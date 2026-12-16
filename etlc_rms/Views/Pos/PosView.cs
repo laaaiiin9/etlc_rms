@@ -366,6 +366,64 @@ namespace etlc_rms.Views.Pos
                 var customer = cmbCustomer.SelectedItem as CustomerDto;
                 int? customerId = customer != null && customer.Id != 0 ? (int?)customer.Id : null;
 
+                if (payDlg.IsInstallment)
+                {
+                    if (!customerId.HasValue)
+                    {
+                        Notify("Please select a registered customer for a Monthly Installment order.", ToastTone.Warning);
+                        cmbCustomer.Focus();
+                        return;
+                    }
+
+                    btnPay.Enabled = false;
+                    loadingOverlay.ShowLoading("Creating installment plan and warranty...");
+                    try
+                    {
+                        string itemsDesc = string.Join(", ", _cart.Select(i => i.Quantity > 1 ? (i.Quantity.ToString("0") + "x " + i.ProductName) : i.ProductName));
+                        var plan = await _crmService.CreateInstallmentPlanAsync(new CreateInstallmentPlanRequest
+                        {
+                            CustomerId = customerId.Value,
+                            ProductDescription = itemsDesc,
+                            TotalAmount = estimatedTotal,
+                            DownPayment = payDlg.DownPayment,
+                            InterestRatePercent = payDlg.InterestRatePercent,
+                            TermMonths = payDlg.TermMonths,
+                            StartDateUtc = DateTime.UtcNow,
+                            Notes = "Created from POS Monthly Installment checkout"
+                        });
+
+                        int idx = 1;
+                        foreach (var item in _cart)
+                        {
+                            string sn = _cart.Count > 1 ? (payDlg.SerialNumber + "-" + idx) : payDlg.SerialNumber;
+                            await _crmService.CreateWarrantyAsync(new CreateWarrantyRecordRequest
+                            {
+                                CustomerId = customerId.Value,
+                                ProductId = item.ProductId,
+                                SerialNumber = sn,
+                                PurchaseDateUtc = DateTime.UtcNow,
+                                WarrantyMonths = payDlg.WarrantyMonths
+                            });
+                            idx++;
+                        }
+
+                        _cart.Clear();
+                        _resumedHeldSaleId = null;
+                        _pendingIdempotencyKey = null;
+                        RefreshCartGrid();
+
+                        Notify(string.Format("Installment {0} & Warranty created! Monthly: ₱{1:N2} ({2} mos). View in Warranties & Installments.",
+                            plan.PlanNumber, plan.MonthlyAmortization, plan.TermMonths), ToastTone.Success);
+                    }
+                    catch (ApiException ex) { Notify(ex.Message, ToastTone.Error); }
+                    finally
+                    {
+                        loadingOverlay.HideLoading();
+                        btnPay.Enabled = _currentShift != null && _cart.Count > 0;
+                    }
+                    return;
+                }
+
                 var request = new CheckoutRequest
                 {
                     IdempotencyKey = _pendingIdempotencyKey,

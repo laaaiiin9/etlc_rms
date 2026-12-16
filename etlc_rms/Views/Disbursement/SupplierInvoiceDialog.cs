@@ -61,13 +61,20 @@ namespace etlc_rms.Views.Disbursement
                 dtpDueDate.Value = dtpInvoiceDate.Value.AddDays(sup.PaymentTermsDays > 0 ? sup.PaymentTermsDays : 30);
 
                 var poList = new List<PurchaseOrderDto> { new PurchaseOrderDto { Id = 0, OrderNumber = "(None)" } };
-                poList.AddRange(_allOrders.Where(o => o.SupplierId == sup.Id));
+                poList.AddRange(_allOrders.Where(o =>
+                    o.SupplierId == sup.Id &&
+                    !string.Equals(o.Status, "Received", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(o.Status, "Closed", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(o.Status, "Cancelled", StringComparison.OrdinalIgnoreCase)));
                 cmbPo.DataSource = poList;
                 cmbPo.DisplayMember = "OrderNumber";
                 cmbPo.ValueMember = "Id";
 
+                var openPoIds = new HashSet<int>(poList.Where(p => p.Id > 0).Select(p => p.Id));
                 var grList = new List<GoodsReceiptDto> { new GoodsReceiptDto { Id = 0, ReceiptNumber = "(None)" } };
-                grList.AddRange(_allReceipts.Where(r => string.Equals(r.SupplierName, sup.Name, StringComparison.OrdinalIgnoreCase)));
+                grList.AddRange(_allReceipts.Where(r =>
+                    string.Equals(r.SupplierName, sup.Name, StringComparison.OrdinalIgnoreCase) &&
+                    openPoIds.Contains(r.PurchaseOrderId)));
                 cmbGr.DataSource = grList;
                 cmbGr.DisplayMember = "ReceiptNumber";
                 cmbGr.ValueMember = "Id";
@@ -83,6 +90,14 @@ namespace etlc_rms.Views.Disbursement
         private void cmbPo_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_syncingDropdowns) return;
+            var po = cmbPo.SelectedItem as PurchaseOrderDto;
+            if (po != null && po.Id > 0 && po.TotalAmount > 0m)
+            {
+                decimal amt = po.TotalAmount;
+                if (amt < numAmount.Minimum) amt = numAmount.Minimum;
+                if (amt > numAmount.Maximum) amt = numAmount.Maximum;
+                numAmount.Value = amt;
+            }
             UpdateMatchSummary();
         }
 

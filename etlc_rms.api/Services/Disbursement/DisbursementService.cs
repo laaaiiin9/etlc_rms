@@ -292,6 +292,80 @@ public sealed class DisbursementService : IDisbursementService
         invoice.BalanceAmount = Math.Max(0m, decimal.Round(invoice.AcceptedPayableAmount - invoice.PaidAmount, 2));
         invoice.Status = invoice.BalanceAmount <= 0m ? SupplierInvoiceStatus.Paid : SupplierInvoiceStatus.PartiallyPaid;
 
+        if (invoice.Status == SupplierInvoiceStatus.Paid && invoice.PurchaseOrderId.HasValue)
+        {
+            var po = await _db.PurchaseOrders
+                .Include(p => p.Lines)
+                .FirstOrDefaultAsync(p => p.Id == invoice.PurchaseOrderId.Value, cancellationToken);
+
+            if (po != null && po.Status != PurchaseOrderStatus.Received && po.Status != PurchaseOrderStatus.Closed && po.Status != PurchaseOrderStatus.Cancelled)
+            {
+                var pendingLines = po.Lines.Where(l => l.OrderedQuantity - l.ReceivedQuantity > 0m).ToList();
+                if (pendingLines.Count > 0)
+                {
+                    var grNo = await _docNumbers.NextNumberAsync("GoodsReceipt", "GR-", cancellationToken);
+                    var now = DateTime.UtcNow;
+                    var receipt = new domain.Entities.Purchasing.GoodsReceipt
+                    {
+                        ReceiptNumber = grNo,
+                        PurchaseOrderId = po.Id,
+                        ReceivedDateUtc = now,
+                        ReceivedByUserId = actorUserId,
+                        DeliveryNoteNumber = "AUTO-PAID-" + voucherNo,
+                        Notes = "Auto-received upon full disbursement payment.",
+                        CreatedBy = actorUserId
+                    };
+
+                    foreach (var line in pendingLines)
+                    {
+                        var qty = line.OrderedQuantity - line.ReceivedQuantity;
+                        receipt.Lines.Add(new domain.Entities.Purchasing.GoodsReceiptLine
+                        {
+                            PurchaseOrderLineId = line.Id,
+                            ProductId = line.ProductId,
+                            AcceptedQuantity = qty,
+                            DamagedQuantity = 0m,
+                            MissingQuantity = 0m,
+                            UnitCost = line.UnitCost,
+                            CreatedBy = actorUserId
+                        });
+
+                        line.ReceivedQuantity += qty;
+
+                        var balance = await _db.StockBalances.FirstOrDefaultAsync(b => b.ProductId == line.ProductId, cancellationToken);
+                        if (balance != null)
+                        {
+                            var beforeQty = balance.QuantityOnHand;
+                            var newQty = beforeQty + qty;
+                            if (newQty > 0m)
+                            {
+                                balance.AverageUnitCost = decimal.Round(((beforeQty * balance.AverageUnitCost) + (qty * line.UnitCost)) / newQty, 2);
+                            }
+                            balance.QuantityOnHand = newQty;
+
+                            _db.StockMovements.Add(new domain.Entities.Inventory.StockMovement
+                            {
+                                ProductId = line.ProductId,
+                                MovementType = StockMovementType.GoodsReceipt,
+                                QuantityDelta = qty,
+                                QuantityAfter = newQty,
+                                UnitCost = line.UnitCost,
+                                ReferenceType = "GoodsReceipt",
+                                ReferenceNumber = grNo,
+                                Notes = "Auto-received via Disbursement " + voucherNo,
+                                CreatedBy = actorUserId
+                            });
+                        }
+                    }
+
+                    _db.GoodsReceipts.Add(receipt);
+                }
+
+                po.Status = PurchaseOrderStatus.Received;
+                po.UpdatedAtUtc = DateTime.UtcNow;
+            }
+        }
+
         _db.Disbursements.Add(disbursement);
         _audit.AddLog(actorUserId, actorUsername, "Disbursement.CreatePayment", nameof(domain.Entities.Disbursement.Disbursement), disbursement.Id, null,
             new { disbursement.DisbursementNumber, invoice.InvoiceNumber, disbursement.Amount, PaymentMethod = method.ToString() });

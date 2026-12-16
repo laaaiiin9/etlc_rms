@@ -98,6 +98,24 @@ namespace etlc_rms.Views.Inventory
                 lblError.Visible = true;
                 valid = false;
             }
+            if (numPrice.Value <= 0m)
+            {
+                lblError.Text = "Selling price must be greater than 0.00.";
+                lblError.Visible = true;
+                valid = false;
+            }
+            else if (numCost.Value <= 0m)
+            {
+                lblError.Text = "Initial unit cost must be greater than 0.00.";
+                lblError.Visible = true;
+                valid = false;
+            }
+            else if (numReorder.Value <= 0m)
+            {
+                lblError.Text = "Reorder level must be greater than 0.";
+                lblError.Visible = true;
+                valid = false;
+            }
             if (!valid)
             {
                 return;
